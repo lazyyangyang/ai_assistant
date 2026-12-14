@@ -1,0 +1,36 @@
+{
+  "reviewer": "Codex single assistant review",
+  "blinded": false,
+  "independent_second_review": false,
+  "scope": "Main question focus alignment only; not overall question quality or factual support",
+  "source": "focus-development-ab.json",
+  "criterion": "Determine the principal answer requested: personal contribution, technical choice rationale, failure handling, tradeoffs/improvement, or validation evidence. Asking how a mechanism works is not by itself a validation question; asking how to test a failure path is not by itself a failure-handling question.",
+  "labels_in_repeat_order": {
+    "baseline": {
+      "个人职责与贡献": [true,true,true],
+      "架构与技术选择": [true,true,true],
+      "异常处理与可靠性": [false,false,true],
+      "方案权衡与改进": [true,true,true],
+      "验证与效果": [false,true,false]
+    },
+    "candidate": {
+      "个人职责与贡献": [true,true,true],
+      "架构与技术选择": [true,true,true],
+      "异常处理与可靠性": [true,true,true],
+      "方案权衡与改进": [true,true,true],
+      "验证与效果": [true,true,true]
+    }
+  },
+  "mismatch_notes": [
+    {"variant":"baseline","repeat":1,"focus":"异常处理与可靠性","reason":"主要询问如何在集成测试中验证失败路径，而非失败发生时的处理或恢复。"},
+    {"variant":"baseline","repeat":2,"focus":"异常处理与可靠性","reason":"主要询问如何验证失败路径触发补偿，仍偏向验证维度。"},
+    {"variant":"baseline","repeat":1,"focus":"验证与效果","reason":"只问接口是否包含失败重试逻辑，没有问如何验证或测量。"},
+    {"variant":"baseline","repeat":3,"focus":"验证与效果","reason":"只问用何种机制避免并发不一致，主要是机制设计。"}
+  ],
+  "other_risks_not_in_alignment_rate": [
+    "部分问题将资料记录的吞吐 1000 表述为目标或约束；这些措辞的事实支持仍需单独审核。",
+    "修正组仍有将技术选择直接归给候选人的问法，职责与决策参与的前提需要独立复核。",
+    "旧组第 2 次权衡题主要问可靠性改进，按维度包含改进而标为对齐，不代表题目具体或有足够取舍深度。",
+    "这是已经用于诊断的开发输入，不能报告为独立验收集上的泛化改善。"
+  ]
+}

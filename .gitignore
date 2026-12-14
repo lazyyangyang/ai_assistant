@@ -29,3 +29,5 @@ frontend/playwright-report/
 
 # Portable Redis and disposable integration-test artifacts
 .local/
+/.attachment-data/
+/backend/.attachment-data/

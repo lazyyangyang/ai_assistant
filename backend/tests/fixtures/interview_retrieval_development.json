@@ -1,0 +1,72 @@
+{
+  "version": "dev-retrieval-2026-11-17-v1",
+  "purpose": "Synthetic development set; assistant labels, independent review pending; not formal acceptance",
+  "documents": [
+    {"id":"orders","project":"订单","segments":[
+      {"id":"o1","text":"订单项目职责：候选人个人实现缓存读取接口和集成测试。数据库写入接口与补偿任务由团队其他成员负责，候选人没有参与补偿设计。"},
+      {"id":"o2","text":"订单读取路径：先查询 Redis，命中则返回；未命中时读取 MySQL，再将结果回填 Redis。缓存项过期时间为五分钟。"},
+      {"id":"o3","text":"订单更新链路：数据库事务提交后删除缓存键，下次读取时再回填新值。缓存删除失败不回滚已经提交的数据库事务。"},
+      {"id":"o4","text":"订单失败补偿：缓存删除失败后发送 Kafka 消息，由团队补偿消费者再次删除缓存。最多重试三次，每次间隔十秒；仍失败时告警并交由人工处理。"},
+      {"id":"o5","text":"订单验证：集成测试先写入旧值并预热缓存，再更新数据库并读取新值。另用故障注入模拟 Redis 删除失败，检查补偿消息和重试后读取结果。"},
+      {"id":"o6","text":"订单性能记录：在二百并发、持续十分钟的环境下，成功请求吞吐为每秒一千次，P95 延迟九十毫秒。记录不包含搜索项目的测试结果。"},
+      {"id":"o7","text":"订单方案取舍：对比写后更新缓存和写后删除缓存，团队采用删除策略以减少写路径耦合；代价是删除失败到补偿完成间可能读到旧值，并增加回源读取。"},
+      {"id":"o8","text":"订单能力边界：现有实现没有分布式锁、锁租约续期或 Kubernetes 自动扩缩容，资料只记录缓存读取、失效和团队补偿。"}
+    ]},
+    {"id":"search","project":"搜索","segments":[
+      {"id":"s1","text":"搜索项目职责：候选人负责商品搜索接口和中文分词配置，团队其他成员维护数据同步服务。该职责不属于订单缓存项目。"},
+      {"id":"s2","text":"搜索查询链路：商品标题写入 Elasticsearch 倒排索引，使用中文分词匹配关键词，按相关性排序返回商品列表。"},
+      {"id":"s3","text":"搜索缓存：热门搜索词及对应结果保存在 Redis，过期时间十分钟；热点词由每日查询次数统计产生。这里没有订单缓存删除补偿逻辑。"},
+      {"id":"s4","text":"搜索索引同步：监听 MySQL binlog，将商品变更事件推送到同步队列，再更新 Elasticsearch 文档；队列支持失败重放。"},
+      {"id":"s5","text":"搜索性能记录：在五十并发下，关键词查询吞吐每秒五百次，P95 延迟一百二十毫秒。此数字不代表订单服务性能。"},
+      {"id":"s6","text":"搜索一致性：商品数据库更新到搜索结果可见最多允许五秒延迟，通过积压长度告警和定时对账发现漏同步。"},
+      {"id":"s7","text":"搜索验证：维护二十组人工列出的关键词和预期商品，比较查询结果是否覆盖预期商品；另外测试中文同义词和空结果。"},
+      {"id":"s8","text":"搜索技术选择：对比 MySQL LIKE 和 Elasticsearch，后者支持中文分词与相关性排序，但要维护索引同步并接受短暂延迟。"}
+    ]},
+    {"id":"payments","project":"支付","segments":[
+      {"id":"p1","text":"支付职责：候选人实现支付回调接收和校验，资金清算由独立团队维护，不能将清算成果归为候选人个人实现。"},
+      {"id":"p2","text":"支付幂等：回调以支付流水号作为唯一键，数据库唯一约束阻止重复入账，同一通知重复到达不会再次扣款。"},
+      {"id":"p3","text":"支付事务：订单状态和支付流水在一个数据库事务中更新；回调先校验签名和金额，再提交入账结果。"},
+      {"id":"p4","text":"支付补偿：上游超时会再次发送回调；本服务将处理失败记录到本地任务表，人工核对资金状态，不使用订单项目的 Kafka 删除缓存队列。"},
+      {"id":"p5","text":"支付退款：按原支付流水创建退款申请，提交支付渠道后轮询退款状态，失败申请需要人工复核。"},
+      {"id":"p6","text":"支付安全：校验回调的 RSA 签名、商户号、订单金额与通知时间窗口，拒绝签名不匹配和过期通知。"},
+      {"id":"p7","text":"支付测试：重复发送同一支付通知两次，断言数据库只有一条有效流水和一次状态变更；另测试金额错误、签名错误与事务回滚。"},
+      {"id":"p8","text":"支付性能记录：本地合成回调压测每秒八百次，只测接收与持久化，不包含银行清算和退款耗时。"}
+    ]},
+    {"id":"orders-review","project":"订单","segments":[
+      {"id":"r1","text":"订单复盘材料：同一订单接口的成功请求吞吐写为每秒三千次，未给出并发数和测试时长；这与原记录每秒一千次不同，需要核对测试条件。"},
+      {"id":"r2","text":"订单复盘职责：材料称候选人独立设计补偿消费者；原职责清单称其没有参与补偿设计。两份材料描述冲突，不能自行认定其中任一版本正确。"},
+      {"id":"r3","text":"订单复盘更新流程：图示写成数据库提交后直接更新缓存内容；原实现记录写成删除缓存并等待下次读取回填，需要核对是否为不同版本。"},
+      {"id":"r4","text":"订单复盘验证：材料称只执行正常读写测试、没有故障注入；原验证记录包含模拟删除失败的补偿检查，需要确认覆盖范围。"}
+    ]}
+  ],
+  "cases": [
+    {"id":"DEV01","category":"term","project":"订单","scope":["orders"],"focus":"Redis 缓存未命中时的读取路径","gold":[["o2","读取 MySQL"]]},
+    {"id":"DEV02","category":"term","project":"订单","scope":["orders"],"focus":"缓存删除失败后的重试次数与间隔","gold":[["o4","最多重试三次，每次间隔十秒"]]},
+    {"id":"DEV03","category":"term","project":"搜索","scope":["search"],"focus":"binlog 更新 Elasticsearch 的同步链路","gold":[["s4","监听 MySQL binlog"]]},
+    {"id":"DEV04","category":"term","project":"支付","scope":["payments"],"focus":"支付回调的幂等唯一键","gold":[["p2","支付流水号作为唯一键"]]},
+    {"id":"DEV05","category":"term","project":"支付","scope":["payments"],"focus":"RSA 签名与金额校验","gold":[["p6","RSA 签名、商户号、订单金额"]]},
+    {"id":"DEV06","category":"term","project":"订单","scope":["orders"],"focus":"订单吞吐和 P95 的测试环境","gold":[["o6","二百并发、持续十分钟"]]},
+    {"id":"DEV07","category":"paraphrase","project":"订单","scope":["orders"],"focus":"写库成功但旧数据还留在加速层时，系统怎样补救","gold":[["o3","数据库事务提交后删除缓存键"],["o4","由团队补偿消费者再次删除缓存"]]},
+    {"id":"DEV08","category":"paraphrase","project":"订单","scope":["orders"],"focus":"为减少写入链路关联而采用的方案付出了什么代价","gold":[["o7","减少写路径耦合"],["o7","可能读到旧值，并增加回源读取"]]},
+    {"id":"DEV09","category":"paraphrase","project":"搜索","scope":["search"],"focus":"商品已经改好了但查询页面还没看到变化，容忍多久以及怎么发现漏数据","gold":[["s6","最多允许五秒延迟"],["s6","定时对账发现漏同步"]]},
+    {"id":"DEV10","category":"paraphrase","project":"支付","scope":["payments"],"focus":"相同扣款通知多送了一遍会不会记两笔账","gold":[["p2","数据库唯一约束阻止重复入账"]]},
+    {"id":"DEV11","category":"paraphrase","project":"搜索","scope":["search"],"focus":"如何证明搜索能找回事先认为应该出现的商品","gold":[["s7","比较查询结果是否覆盖预期商品"]]},
+    {"id":"DEV12","category":"paraphrase","project":"支付","scope":["payments"],"focus":"哪些异常来信会被拒收，不允许触发业务处理","gold":[["p6","拒绝签名不匹配和过期通知"]]},
+    {"id":"DEV13","category":"history","project":"订单","scope":["orders"],"previous_question":"你怎样避免旧缓存？","answer":"写库后会把它删掉。","focus":"这里失败以后由谁处理，最多尝试多少次","gold":[["o4","由团队补偿消费者再次删除缓存"],["o4","最多重试三次"]]},
+    {"id":"DEV14","category":"history","project":"搜索","scope":["search"],"previous_question":"商品变化后如何到达搜索系统？","answer":"先监听变更再经过队列更新索引。","focus":"这个过程延迟多长，如何发现遗漏","gold":[["s6","最多允许五秒延迟"],["s6","定时对账发现漏同步"]]},
+    {"id":"DEV15","category":"history","project":"支付","scope":["payments"],"previous_question":"通知重复到达怎么办？","answer":"用唯一键只记一次。","focus":"你如何验证刚才说的机制","gold":[["p7","重复发送同一支付通知两次"]]},
+    {"id":"DEV16","category":"history","project":"订单","scope":["orders"],"previous_question":"个人实现了什么？","answer":"我做读取接口，另外有人处理失败。","focus":"请核对本人和团队的责任边界","gold":[["o1","数据库写入接口与补偿任务由团队其他成员负责"]]},
+    {"id":"DEV17","category":"cross_project","project":"订单","scope":["orders","search","payments"],"focus":"订单而非搜索的 Redis 缓存过期时间","gold":[["o2","过期时间为五分钟"]]},
+    {"id":"DEV18","category":"cross_project","project":"搜索","scope":["orders","search","payments"],"focus":"搜索热门关键词结果缓存多久","gold":[["s3","过期时间十分钟"]]},
+    {"id":"DEV19","category":"cross_project","project":"支付","scope":["orders","search","payments"],"focus":"支付回调失败如何补偿，是否使用缓存删除消息队列","gold":[["p4","本地任务表"],["p4","不使用订单项目的 Kafka 删除缓存队列"]]},
+    {"id":"DEV20","category":"cross_project","project":"搜索","scope":["orders","search","payments"],"focus":"搜索项目个人职责和数据同步的分工","gold":[["s1","团队其他成员维护数据同步服务"]]},
+    {"id":"DEV21","category":"conflict","project":"订单","scope":["orders","orders-review"],"focus":"两份材料中的订单吞吐数字是否一致，需要核对哪两处","gold":[["o6","每秒一千次"],["r1","每秒三千次"]]},
+    {"id":"DEV22","category":"conflict","project":"订单","scope":["orders","orders-review"],"focus":"个人有没有设计补偿消费者，核对两份职责材料","gold":[["o1","没有参与补偿设计"],["r2","独立设计补偿消费者"]]},
+    {"id":"DEV23","category":"conflict","project":"订单","scope":["orders","orders-review"],"focus":"写入数据库后是删除缓存还是更新缓存，核对版本差异","gold":[["o3","数据库事务提交后删除缓存键"],["r3","数据库提交后直接更新缓存内容"]]},
+    {"id":"DEV24","category":"conflict","project":"订单","scope":["orders","orders-review"],"focus":"是否做过删除失败的故障注入测试，核对两份验证记录","gold":[["o5","故障注入模拟 Redis 删除失败"],["r4","没有故障注入"]]},
+    {"id":"DEV25","category":"absent","project":"订单","scope":["orders"],"focus":"项目采用的 GPU 显存优化算法及 CUDA 内核参数","gold":[]},
+    {"id":"DEV26","category":"absent","project":"搜索","scope":["search"],"focus":"项目采用的无人机飞行控制算法和电机转速参数","gold":[]},
+    {"id":"DEV27","category":"absent","project":"支付","scope":["payments"],"focus":"项目使用的医学图像分割模型和肺部病灶标注方法","gold":[]},
+    {"id":"DEV28","category":"absent","project":"订单","scope":["orders","search","payments"],"focus":"卫星轨道计算和火箭燃料配比实现细节","gold":[]}
+  ]
+}

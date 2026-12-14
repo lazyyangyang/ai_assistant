@@ -6,12 +6,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import { useToast } from '@/contexts/ToastContext'
-import { useStreamChat } from '@/hooks/useStreamChat'
-import { useJDRun } from '@/hooks/useJDRun'
-import { rememberedJDSession, rememberJDSession } from '@/lib/jdRuns'
-import { apiGetChatSessionMessages, apiGetChatSessions, apiSynthesizeTts } from '@/lib/api'
+import { useChatRun } from '@/hooks/useChatRun'
+import { rememberedChatSession, rememberChatSession } from '@/lib/chatRuns'
+import { apiDeleteChatSession, apiGetChatSessionMessages, apiGetChatSessions, apiSynthesizeTts } from '@/lib/api'
 import { t } from '@/lib/i18n'
 import type { ChatSessionStatus, ChatSessionSummary, JDStructuredResult } from '@/types/chat'
+import type { AttachmentTurn } from '@/types/chat'
+import type { SelectedAttachment } from '@/components/chat/AttachmentCard'
 
 export interface ChatPanelProps {
   title: string
@@ -65,10 +66,11 @@ export function useChatPanel({
   const ttsSequence = useRef(0)
   const playbackTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const [sessions, setSessions] = useState<ChatSessionSummary[]>([])
-  const [activeSessionId, setActiveSessionId] = useState<string | null>(() => agentType === 'jd' ? rememberedJDSession() : null)
+  const [activeSessionId, setActiveSessionId] = useState<string | null>(() => rememberedChatSession(agentType))
   const [input, setInput] = useState('')
+  const pendingTurn = useRef<{ signature: string; id: string } | null>(null)
   const navigate = useNavigate()
-  const latestSessionIdRef = useRef<string | null>(null)
+  const latestSessionIdRef = useRef<string | null>(activeSessionId)
   const viewportRef = useRef<HTMLDivElement | null>(null)
 
   const handleSessionChange = useCallback((id: string) => {
@@ -76,20 +78,12 @@ export function useChatPanel({
     setActiveSessionId(id)
   }, [])
 
-  const streamChat =
-    useStreamChat({
-      agentType: agentType === 'jd' ? null : agentType,
-      systemGreeting,
-      sessionId: activeSessionId,
-      resumeId: contextStarted ? contextResumeId : selectedResumeId,
-      jdContext: selectedJdContext,
-      onSessionChange: handleSessionChange,
-    })
-
   const isJDChat = agentType === 'jd'
-  useEffect(() => { if (isJDChat) rememberJDSession(activeSessionId) }, [isJDChat, activeSessionId])
-  const jdChat = useJDRun(isJDChat, activeSessionId, handleSessionChange, data => onStructuredData?.(data))
-  const { messages, isLoading, sendMessage, stopGeneration, replaceMessages, resetMessages } = isJDChat ? jdChat : streamChat
+  useEffect(() => { rememberChatSession(agentType, activeSessionId) }, [agentType, activeSessionId])
+  const runChat = useChatRun({ agentType, sessionId: activeSessionId, onSession: handleSessionChange,
+    onStructured: data => onStructuredData?.(data), systemGreeting,
+    resumeId: contextStarted ? contextResumeId : selectedResumeId, jdContext: selectedJdContext })
+  const { messages, isLoading, sendMessage, stopGeneration, replaceMessages, resetMessages } = runChat
 
   const latestAssistantMessage = useMemo(() => {
     for (let i = messages.length - 1; i >= 0; i--) {
@@ -239,7 +233,7 @@ export function useChatPanel({
 
   useEffect(() => {
     loadSessions().catch(() => {})
-  }, [loadSessions])
+  }, [loadSessions, isLoading])
 
   useEffect(() => {
     if (isLoading) return
@@ -259,6 +253,8 @@ export function useChatPanel({
             id: msg.id,
             role: msg.role,
             content: msg.content,
+            attachments: msg.attachments,
+            generationStatus: msg.generation_status,
             createdAt: Date.parse(msg.created_at),
           })),
         )
@@ -291,7 +287,7 @@ export function useChatPanel({
   }, [input, loadSessions, sendMessage, canSend, contextStarted, selectedResumeId])
 
   const handleNewChat = useCallback(() => {
-    if (!isJDChat) stopGeneration()
+    pendingTurn.current = null
     historySequence.current++
     setContextResumeId(selectedResumeId ?? null)
     setContextStarted(false)
@@ -299,16 +295,36 @@ export function useChatPanel({
     latestSessionIdRef.current = null
     resetMessages()
     onStructuredData?.(null)
-  }, [onStructuredData, resetMessages, stopGeneration, selectedResumeId, isJDChat])
+  }, [onStructuredData, resetMessages, selectedResumeId])
+
+  async function sendAttachments(files: SelectedAttachment[], historyId?: string) {
+    if (!canSend || isLoading || isSessionCompleted) throw new Error('当前会话暂不能发送附件')
+    const text = input.trim()
+    const signature = JSON.stringify([authSession.captureIdentity(), activeSessionId, agentType, runChat.mode,
+      contextStarted ? contextResumeId : selectedResumeId, selectedJdContext, text, files, historyId])
+    if (pendingTurn.current?.signature !== signature) pendingTurn.current = { signature, id: crypto.randomUUID() }
+    const turn: AttachmentTurn = { client_request_id: pendingTurn.current.id, context_mode: 'full_text',
+      attachment_ids: files.map(f => f.id), attachment_versions: Object.fromEntries(files.map(f => [f.id, f.version])),
+      accepted_partial_versions: Object.fromEntries(files.filter(f => f.acceptedPartial).map(f => [f.id, f.version])),
+      history_attachment_message_id: historyId }
+    const operation = begin()
+    try {
+      if (!contextStarted) { setContextStarted(true); setContextResumeId(selectedResumeId ?? null) }
+      await sendMessage(text, turn)
+      if (!operation.current() || pendingTurn.current?.signature !== signature) return
+      pendingTurn.current = null
+      setInput(old => old.trim() === text ? '' : old)
+      loadSessions().catch(() => {})
+    } finally { operation.release() }
+  }
 
   const handleEndInterview = useCallback(async () => {
-    if (isLoading || !canSend) return
+    if (isLoading || !canSend || isSessionCompleted) return
     const operation = begin()
-    if (isSessionCompleted) return
     setInput('')
-    await sendMessage(t('ChatPanel.endInterview'))
+    const result = await sendMessage(t('ChatPanel.endInterview'), undefined, true)
     const sid = latestSessionIdRef.current
-    if (sid && operation.current()) navigate(`/interview/end/${sid}`)
+    if (sid && operation.current() && result?.status === 'succeeded' && result.session_id === sid) navigate(`/interview/end/${sid}`)
     operation.release()
   }, [isLoading, isSessionCompleted, navigate, sendMessage, canSend, begin])
 
@@ -331,15 +347,29 @@ export function useChatPanel({
     })
   }, [enableVoiceOutput, latestAssistantMessage, synthesizeVoiceForMessage, toast])
 
+  async function handleDeleteChat() {
+    const id = activeSessionId
+    if (!id || isLoading || !window.confirm('永久删除这段对话及其消息？其他对话引用的附件会保留。')) return
+    const operation = begin()
+    try {
+      await apiDeleteChatSession(id, { signal: operation.signal })
+      if (!operation.current()) return
+      setSessions(current => current.filter(session => session.id !== id))
+      if (latestSessionIdRef.current === id) handleNewChat()
+    } catch (error) {
+      if (operation.current()) toast({ title: '删除对话失败', message: String(error), variant: 'error' })
+    } finally { operation.release() }
+  }
+
   return {
-    runStatus: isJDChat ? jdChat.runStatus : '',
-    jdMode: isJDChat ? jdChat.mode : null,
-    setJdMode: jdChat.setMode,
+    runStatus: runChat.runStatus,
+    jdMode: isJDChat ? runChat.mode : null,
+    setJdMode: runChat.setMode,
     sessions,
     activeSessionId,
     setActiveSessionId: (id: string) => {
-      if (isJDChat) resetMessages()
-      else stopGeneration()
+      pendingTurn.current = null
+      resetMessages()
       historySequence.current++
       setContextStarted(true)
       setContextResumeId(sessions.find(session => session.id === id)?.resumeId ?? null)
@@ -360,7 +390,9 @@ export function useChatPanel({
     virtualizer,
     isSessionCompleted,
     handleSend,
+    sendAttachments,
     handleNewChat,
+    handleDeleteChat,
     handleEndInterview,
     handleStopGeneration,
     handlePlayVoice,

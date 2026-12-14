@@ -1,0 +1,176 @@
+{
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.5",
+    "browser": "Microsoft Edge via Playwright",
+    "model": "local HTTP fixture; no semantic or real embedding quality claim"
+  },
+  "run_directory": "..\\frontend\\test-results\\interview-6c45b71d-e81e-4af8-8168-ee510e39711b",
+  "scenarios": [
+    {
+      "name": "real browser, Redis and independent workers: eight questions, report, reload and owner boundaries",
+      "status": "passed",
+      "duration_ms": 31146,
+      "coverage": {
+        "questions": 8,
+        "answered": 8,
+        "assessed": 7,
+        "dimensions": 5
+      },
+      "valid_question_runs": 8
+    },
+    {
+      "name": "cancel, worker death, invalid report, Redis outage and explicit recovery",
+      "status": "passed",
+      "duration_ms": 66122,
+      "terminal": {
+        "id": "776d7cb0c02f4b61b45b616260afb8d8",
+        "session_id": "f1398d2bd12f4dd099b25dea1d1e7abc",
+        "status": "succeeded",
+        "phase": "completed",
+        "cancel_requested": false,
+        "result_text": "资料面试报告已生成，请查看逐题回答评价和资料建议。",
+        "structured_json": "{\"coverage\":{\"answered\":3,\"assessed\":2,\"dimensions\":2,\"questions\":3},\"dimensions\":[{\"id\":\"ownership\",\"name\":\"个人职责与贡献\",\"reason\":null,\"score\":6.0},{\"id\":\"design\",\"name\":\"架构与技术选择\",\"reason\":null,\"score\":6.0},{\"id\":\"reliability\",\"name\":\"异常处理与可靠性\",\"reason\":\"未考察或回答依据不足\",\"score\":null},{\"id\":\"tradeoffs\",\"name\":\"方案权衡与改进\",\"reason\":\"未考察或回答依据不足\",\"score\":null},{\"id\":\"validation\",\"name\":\"验证与效果\",\"reason\":\"未考察或回答依据不足\",\"score\":null}],\"evidence\":[{\"attachment_id\":\"6899cf848a504c41abae7d333e676c2a\",\"evidence_id\":\"286b53fe088746509d044246b74c79a6\",\"filename\":\"订单.md\",\"index_config_hash\":\"5f35531303d9ffa839cbda230a53ad73cdce420fd9dc1a363d4d392032ca9b19\",\"index_id\":\"db33e95d7aa44702a419a06623ad55e6\",\"ordinal\":0,\"question_id\":\"79f9a341d8644684a06016fa29a37d92\",\"result_version\":1,\"score\":1.0,\"sources\":[{\"end\":50,\"ordinal\":0,\"page\":null,\"section\":\"字符 1 起\",\"segment_id\":\"71a22b20cf2e41fba9ae9fcd3801eea2\",\"start\":0}],\"state\":\"submitted\",\"text\":\"# 订单\\n个人负责缓存接口；数据库写后失效，失败进入团队补偿任务。吞吐 1000。没有分布式锁经历。\",\"text_hash\":\"b504a9e2e1a4c2d04989e23a07fa1e0da93da64b142c7a7919278bb28f6fe7b0\"},{\"attachment_id\":\"6899cf848a504c41abae7d333e676c2a\",\"evidence_id\":\"d067878a5ae04f8a8c4635e424c19f0f\",\"filename\":\"订单.md\",\"index_config_hash\":\"5f35531303d9ffa839cbda230a53ad73cdce420fd9dc1a363d4d392032ca9b19\",\"index_id\":\"db33e95d7aa44702a419a06623ad55e6\",\"ordinal\":0,\"question_id\":\"487b8f1445ae4dcabd80eb619b32bc36\",\"result_version\":1,\"score\":1.0,\"sources\":[{\"end\":50,\"ordinal\":0,\"page\":null,\"section\":\"字符 1 起\",\"segment_id\":\"71a22b20cf2e41fba9ae9fcd3801eea2\",\"start\":0}],\"state\":\"submitted\",\"text\":\"# 订单\\n个人负责缓存接口；数据库写后失效，失败进入团队补偿任务。吞吐 1000。没有分布式锁经历。\",\"text_hash\":\"b504a9e2e1a4c2d04989e23a07fa1e0da93da64b142c7a7919278bb28f6fe7b0\"}],\"items\":[{\"answer\":\"取消测试：我负责缓存接口。\",\"answer_id\":\"d41346a37d3d4cf5908a91c65a208da7\",\"dimension\":null,\"question\":\"模拟第 1 题：请说明本项目中你的具体实践与验证过程？\",\"question_id\":\"a9ca2e6974b74d3598a84419bff3dda8\",\"reason\":\"本轮未考察固定评分维度\",\"score\":null,\"spans\":[],\"status\":\"not_assessed\",\"turn_number\":1},{\"answer\":\"中断测试：我使用集成测试验证缓存更新。\",\"answer_id\":\"526fb5f32b87464692bee98184c61b48\",\"dimension\":\"ownership\",\"question\":\"模拟第 2 题：请说明本项目中你的具体实践与验证过程？\",\"question_id\":\"79f9a341d8644684a06016fa29a37d92\",\"reason\":\"模拟评分：回答描述了具体实践。\",\"score\":6,\"spans\":[{\"end\":19,\"quote\":\"中断测试：我使用集成测试验证缓存更新。\",\"start\":0}],\"status\":\"assessed\",\"turn_number\":2},{\"answer\":\"我负责缓存接口，用测试验证更新。\",\"answer_id\":\"e4929b8f650a42d1a745deff8d84e64e\",\"dimension\":\"design\",\"question\":\"模拟第 3 题：请说明本项目中你的具体实践与验证过程？\",\"question_id\":\"487b8f1445ae4dcabd80eb619b32bc36\",\"reason\":\"模拟评分：回答描述了具体实践。\",\"score\":6,\"spans\":[{\"end\":16,\"quote\":\"我负责缓存接口，用测试验证更新。\",\"start\":0}],\"status\":\"assessed\",\"turn_number\":3}],\"limitation\":\"仅评价实际回答的表达与论证，不提供权威技术判分；资料建议不参与评分。\",\"model\":\"http-fixture\",\"overall_score\":6.0,\"prompt_version\":\"answer-only-report-v1\",\"rubric\":{\"0\":\"明确表示不会或没有作答该考察点\",\"10\":\"过程、理由、局限和验证均有具体说明\",\"2\":\"仅给结论，缺少过程\",\"4\":\"说明部分步骤，关键解释不足\",\"6\":\"过程与理由基本清楚\",\"8\":\"有具体过程、理由及局限\"},\"schema_version\":\"interview-report-v1\",\"suggestions\":[{\"advice\":\"模拟建议：核对团队资料与自己的职责。\",\"evidence_ids\":[\"286b53fe088746509d044246b74c79a6\"],\"question_id\":\"79f9a341d8644684a06016fa29a37d92\"}]}",
+        "error_code": null,
+        "attempt": 1,
+        "assistant_message_id": "0a05c04c82e243b2b7eb1c328397a86a"
+      }
+    },
+    {
+      "name": "1, 5 and 10 simultaneous owners retain scoped evidence and durable completion",
+      "status": "passed",
+      "duration_ms": 47344,
+      "observations": [
+        {
+          "concurrent_owners": 1,
+          "results": [
+            {
+              "run_id": "19c16a8fd30b4e25a0f4637486dc3a09",
+              "status": "succeeded",
+              "observed_ms": 924
+            }
+          ],
+          "poll_observed_ms": {
+            "p50": 924,
+            "p95": 924
+          }
+        },
+        {
+          "concurrent_owners": 5,
+          "results": [
+            {
+              "run_id": "ce528cc441ab419586cb4233d0c92d66",
+              "status": "succeeded",
+              "observed_ms": 2074
+            },
+            {
+              "run_id": "ffeae246b47d4b2b866cb437b404d1db",
+              "status": "succeeded",
+              "observed_ms": 452
+            },
+            {
+              "run_id": "e0edc0711dc6462993deeb17cb9194e5",
+              "status": "succeeded",
+              "observed_ms": 3117
+            },
+            {
+              "run_id": "6c42b2def3dc4655ac444c29107abb34",
+              "status": "succeeded",
+              "observed_ms": 463
+            },
+            {
+              "run_id": "0e3aca3b2bc74e67b60de157abedc52a",
+              "status": "succeeded",
+              "observed_ms": 2024
+            }
+          ],
+          "poll_observed_ms": {
+            "p50": 2024,
+            "p95": 3117
+          }
+        },
+        {
+          "concurrent_owners": 10,
+          "results": [
+            {
+              "run_id": "f8149fd279ab4619bb0693552c1d3e9f",
+              "status": "succeeded",
+              "observed_ms": 2087
+            },
+            {
+              "run_id": "a4c70843990d44d68835b716946c95b6",
+              "status": "succeeded",
+              "observed_ms": 3198
+            },
+            {
+              "run_id": "c55e77111842415290c2076af113bfff",
+              "status": "succeeded",
+              "observed_ms": 2125
+            },
+            {
+              "run_id": "b8dc081f4ea44201ad52fb7371336c62",
+              "status": "succeeded",
+              "observed_ms": 1007
+            },
+            {
+              "run_id": "e984cc2d47bc4f3ab635d66cd6be8ecd",
+              "status": "succeeded",
+              "observed_ms": 1005
+            },
+            {
+              "run_id": "90f231e68e2b439e90e3e3b1ef59dc72",
+              "status": "succeeded",
+              "observed_ms": 4342
+            },
+            {
+              "run_id": "0edf67a5800e4b388c94647876b1eaef",
+              "status": "succeeded",
+              "observed_ms": 3211
+            },
+            {
+              "run_id": "1c454c8940b54f199990c6d4d3e734ec",
+              "status": "succeeded",
+              "observed_ms": 4340
+            },
+            {
+              "run_id": "ea8ae780b8984f1dbda1a449d697e6a7",
+              "status": "succeeded",
+              "observed_ms": 5671
+            },
+            {
+              "run_id": "02cfd01bb1d445f8bda8896f98bae246",
+              "status": "succeeded",
+              "observed_ms": 5501
+            }
+          ],
+          "poll_observed_ms": {
+            "p50": 3198,
+            "p95": 5671
+          }
+        }
+      ]
+    }
+  ],
+  "cleanup": {
+    "redis": {
+      "pid": 17452,
+      "returncode": 1
+    },
+    "provider": {
+      "pid": 20592,
+      "returncode": 1
+    },
+    "attachments": {
+      "pid": 17476,
+      "returncode": 1
+    },
+    "indexes": {
+      "pid": 11952,
+      "returncode": 1
+    },
+    "runs": {
+      "pid": 5340,
+      "returncode": 1
+    }
+  }
+}

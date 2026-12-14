@@ -1,5 +1,7 @@
 # AI Career 平台 — 项目架构说明
 
+聊天附件从浏览器 Web Worker 增量哈希开始，经受认证的 HTTP 分片上传写入私有目录。SQLite 保存上传清单、配额、任务租约、版本化文本和消息关联；独立附件 Worker 完成整文件校验与受限子进程解析。聊天按用户、版本和上下文预算复核附件，JD、简历和面试统一提交异步任务，由独立 Worker 执行，SSE 仅负责观察。部署与当前验收范围分别见 [README](README.md) 和[附件验收记录](docs/verification/chat-attachments-2026-11-01.md)。
+
 ## 一、项目概览
 
 AI 驱动的求职辅助平台，采用**前后端分离**架构。通过集成大语言模型，构建了 **JD 智能解析**、**简历深度诊断与重写**、**沉浸式 Mock Interview** 三大核心 Agent，为求职者提供全链路智能辅助。
@@ -234,31 +236,20 @@ ai-career/
 
 ## 六、核心数据流
 
-### 1. 流式对话（SSE）
+### 1. 聊天异步任务（SSE 观察）
 
+```text
+用户输入 → useChatPanel → useChatRun → POST /api/chat/runs
+  → 认证与归属校验 → 短事务保存输入快照、消息、chat_runs
+  → 独立 Worker 领取任务 → 按 jd / resume / interview 调用模型
+  → 定期保存文字与租约，Redis Streams 发布片段
+  → GET /api/chat/runs/{id}/events → 前端更新消息
+  → Worker 原子保存终态 → 前端查询持久化状态确认完成
 ```
-用户输入
-  │
-  ▼
-前端 useStreamChat Hook
-  │  Axios（Fetch 适配器）POST /api/chat/stream，携带 Bearer Token
-  │  body: { agent_type, messages[] }
-  ▼
-FastAPI chat router
-  │  调用 agents.stream_agent_response()
-  ▼
-LangChain ChatOpenAI.astream()
-  │  system prompt (prompts.py) + 历史消息
-  │  连接配置的模型服务（OpenAI 兼容接口）
-  ▼
-逐 token 返回 SSE:
-  event: token  data: {"content": "你"}
-  event: token  data: {"content": "好"}
-  event: done   data: [DONE]
-  │
-  ▼
-前端实时追加到消息气泡，Markdown 渲染
-```
+
+JD 新分析/更新另提取结构化卡片；结束面试生成评价并原子标记会话完成。
+断开 SSE 只停止观察，停止按钮请求取消任务。旧流式接口兼容未使用任务的简历/面试会话。
+实现和启用条件见 [聊天任务说明](docs/jd-runs-implementation.md)。
 
 ### 2. 用户认证
 

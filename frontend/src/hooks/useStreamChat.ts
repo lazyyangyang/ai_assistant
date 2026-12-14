@@ -4,7 +4,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import { apiStreamChat } from '@/lib/api'
 import { t } from '@/lib/i18n'
-import type { AgentType, ChatMessage, JDStructuredResult } from '@/types/chat'
+import type { AgentType, AttachmentTurn, ChatMessage, JDStructuredResult } from '@/types/chat'
 
 let nextId = 1
 function genId() {
@@ -64,8 +64,11 @@ export function useStreamChat({
   }, [])
 
   const sendMessage = useCallback(
-    async (userText: string) => {
-      if (!agentType || !userText.trim() || isLoading || abortRef.current || !authSession.canRequest()) return
+    async (userText: string, turn?: AttachmentTurn) => {
+      if (!agentType || (!turn && !userText.trim()) || isLoading || abortRef.current || !authSession.canRequest()) {
+        if (turn) throw new Error('当前无法发送附件')
+        return
+      }
       const sequence = ++operationSequence.current
       const identity = authSession.captureIdentity()
       const current = () => mounted.current && sequence === operationSequence.current && authSession.isCurrent(identity)
@@ -112,7 +115,8 @@ export function useStreamChat({
 
         const res = await apiStreamChat({
           agent_type: agentType,
-          messages: historyForApi,
+          messages: turn ? [{ role: 'user', content: userText.trim() }] : historyForApi,
+          ...turn,
           session_id: sessionId ?? undefined,
           resume_id: resumeId ?? undefined,
           jd_context: jdContext ?? undefined,
@@ -150,6 +154,12 @@ export function useStreamChat({
                 if (assistantContent) commitAssistantContent()
                 return
               }
+              if (eventType === 'error') throw new Error(JSON.parse(raw).message || '回答生成失败')
+              if (eventType === 'attachment_context') {
+                const usage = JSON.parse(raw)
+                setMessages(prev => prev.map(m => m.id === userMsg.id ? { ...m, attachments: usage.sources } : m))
+                continue
+              }
               try {
                 if (eventType === 'token') {
                   const parsed = JSON.parse(raw) as { content: string }
@@ -168,11 +178,20 @@ export function useStreamChat({
         }
 
         // Flush the remaining buffered content.
+        if (turn) throw new Error('连接中断，请查看会话历史或重试')
         if (assistantContent) {
           commitAssistantContent()
         }
       } catch (err) {
         if (!current()) return
+        if (turn && axios.isAxiosError(err) && err.response?.status === 409) {
+          const detail = err.response.data?.detail
+          if (typeof detail?.session_id === 'string') {
+            onSessionChange?.(detail.session_id)
+            if (detail.generation_status === 'succeeded') return
+            throw new Error(detail.generation_status === 'running' ? '请求已提交，请查看会话历史' : '本次回答未完成，请在历史消息上发起新的追问')
+          }
+        }
         if (axios.isAxiosError(err) && err.response?.status === 401) {
           setMessages((prev) => prev.filter((m) => m.id !== assistantMsgId))
           navigate('/login', { replace: true, state: { from: location } })
@@ -183,6 +202,7 @@ export function useStreamChat({
             assistantContent || t('useStreamChat.requestFailure')
           commitAssistantContent()
         }
+        if (turn) throw err
       } finally {
         if (reader) {
           try { await reader.cancel() } catch { /* Stream may already be closed. */ }

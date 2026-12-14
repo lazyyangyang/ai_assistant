@@ -18,6 +18,8 @@ TEST_DB_PATH = os.path.join(tempfile.gettempdir(), f"ai_career_test_{uuid.uuid4(
 os.environ["DATABASE_URL"] = f"sqlite+aiosqlite:///{TEST_DB_PATH}"
 os.environ["OPENAI_API_KEY"] = "test-no-external-service"
 os.environ["OPENAI_BASE_URL"] = "http://127.0.0.1:1"
+os.environ["EMBEDDING_BASE_URL"] = ""
+os.environ["EMBEDDING_API_KEY"] = ""
 os.environ["STT_TRANSCRIBE_URL"] = "http://127.0.0.1:1/transcriptions"
 os.environ["TTS_SPEECH_URL"] = "http://127.0.0.1:1/speech"
 

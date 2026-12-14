@@ -2,9 +2,20 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button'
 import { useInterviewEndPage } from '@/hooks/InterviewEndPage/useInterviewEndPage'
 import { t } from '@/lib/i18n'
+import { useSyncExternalStore } from 'react'
+import { useParams } from 'react-router-dom'
+import { authSession } from '@/lib/authSession'
+import { ProjectReportView } from '@/components/chat/ProjectInterviewReport'
 
 export function InterviewEndPage() {
-  const { loading, feedback, rawFeedback, overallScore, goBackToInterview } = useInterviewEndPage()
+  const identity = useSyncExternalStore(authSession.subscribe, authSession.getSnapshot)
+  const { sessionId } = useParams()
+  if (identity.phase !== 'authenticated') return null
+  return <InterviewEndContent key={`${identity.epoch}:${identity.requestGeneration}:${sessionId}`} />
+}
+
+function InterviewEndContent() {
+  const { loading, feedback, rawFeedback, overallScore, goBackToInterview, projectReport, error } = useInterviewEndPage()
 
   return (
     <div className="space-y-4 p-4">
@@ -20,7 +31,7 @@ export function InterviewEndPage() {
 
       {loading ? (
         <div className="text-sm text-muted-foreground">{t('InterviewEndPage.loading')}</div>
-      ) : !rawFeedback ? (
+      ) : error ? <p role="alert">报告读取失败：{error}</p> : projectReport ? <ProjectReportView value={projectReport} /> : !rawFeedback ? (
         <Card>
           <CardHeader>
             <CardTitle>{t('InterviewEndPage.emptyTitle')}</CardTitle>

@@ -1,0 +1,148 @@
+{
+  "development_only": true,
+  "human_review_status": "one unblinded assistant review, no independent second reviewer",
+  "raw_sha256": {
+    "focus-development-ab.json": "9fe3c6f6c1ce8292387b768c6d0e864c1cb2021c9e604b1139f0af91ed538dd6",
+    "focus-development-review.json": "bc15b52655df8a7f46f4dff3799dae6f02402c4028af61181f6d251aee5e79d3",
+    "score-development-repeat.json": "341844e34290e56ca93533b2b340583180a687e1941dd2450338b1d9cb3c4cec",
+    "retrieval-development-results.json": "d22ac88ae1cf207f3747cb15c906e203b4ac26f4b300f7948964a792ffddb19b"
+  },
+  "alignment": {
+    "baseline": {
+      "n": 15,
+      "aligned": 11,
+      "rate": 0.7333333333333333,
+      "structure_valid": 15
+    },
+    "candidate": {
+      "n": 15,
+      "aligned": 15,
+      "rate": 1.0,
+      "structure_valid": 15
+    }
+  },
+  "score_repeats": {
+    "baseline": {
+      "calls": 3,
+      "valid": 3,
+      "aligned_answer_scores": [
+        6,
+        4,
+        6
+      ],
+      "mismatch_scores": [
+        null,
+        null,
+        2
+      ],
+      "mismatch_reasons": [
+        "回答只描述了吞吐的测量方式，没有涉及任何方案权衡、替代选择或改进措施，因此无法评价“方案权衡与改进”维度。",
+        "回答说明了压测时长和记录每秒成功请求数，但未讨论任何方案权衡、取舍或改进，指定维度缺少可评价依据。",
+        "回答给出了压测时长和记录每秒成功请求数的做法，能看出基本测量动作；但未说明压测工具、统计口径、失败请求如何处理，也没有讨论测量方案的选择理由、局限或改进，因此对“方案权衡与改进”的论证不足。"
+      ]
+    },
+    "candidate": {
+      "calls": 3,
+      "valid": 3,
+      "aligned_answer_scores": [
+        4,
+        6,
+        6
+      ],
+      "mismatch_scores": [
+        null,
+        null,
+        null
+      ],
+      "mismatch_reasons": [
+        "指定维度是“方案权衡与改进”，但问题只问吞吐如何测量，未实际考察方案权衡或改进；回答仅描述压测与记录步骤，不能据此评价该维度。",
+        "题目询问“吞吐是如何测量的”，实际考察测量方法与过程，属于验证/效果而非“方案权衡与改进”，因此不能用本题回答评价 tradeoffs 维度。",
+        "题目询问吞吐的测量方法，并未实际考察“方案权衡与改进”维度；回答也未涉及权衡或改进内容，故按 insufficient 处理。"
+      ]
+    }
+  },
+  "retrieval": {
+    "positive_cases": 24,
+    "macro_recall": 1.0,
+    "micro_recall": 1.0,
+    "gold_groups": 34,
+    "covered_groups": 34,
+    "by_category": {
+      "term": {
+        "n": 6,
+        "macro_recall": 1.0
+      },
+      "paraphrase": {
+        "n": 6,
+        "macro_recall": 1.0
+      },
+      "history": {
+        "n": 4,
+        "macro_recall": 1.0
+      },
+      "cross_project": {
+        "n": 4,
+        "macro_recall": 1.0
+      },
+      "conflict": {
+        "n": 4,
+        "macro_recall": 1.0
+      }
+    },
+    "absent_cases": 4,
+    "absent_nonempty": 4,
+    "failed_case_ids": []
+  },
+  "threshold_development_grid": [
+    {
+      "threshold": 0.0,
+      "macro_recall": 1.0,
+      "absent_empty": 0,
+      "partial_or_missed_case_ids": []
+    },
+    {
+      "threshold": 0.3,
+      "macro_recall": 1.0,
+      "absent_empty": 0,
+      "partial_or_missed_case_ids": []
+    },
+    {
+      "threshold": 0.45,
+      "macro_recall": 1.0,
+      "absent_empty": 2,
+      "partial_or_missed_case_ids": []
+    },
+    {
+      "threshold": 0.55,
+      "macro_recall": 0.9166666666666666,
+      "absent_empty": 4,
+      "partial_or_missed_case_ids": [
+        "DEV11",
+        "DEV12"
+      ]
+    },
+    {
+      "threshold": 0.65,
+      "macro_recall": 0.7291666666666666,
+      "absent_empty": 4,
+      "partial_or_missed_case_ids": [
+        "DEV07",
+        "DEV08",
+        "DEV11",
+        "DEV12",
+        "DEV20",
+        "DEV21",
+        "DEV22",
+        "DEV24"
+      ]
+    }
+  ],
+  "chat_usage_provider_reported": {
+    "completion_tokens": 20916,
+    "prompt_tokens": 47582,
+    "total_tokens": 68498,
+    "prompt_cache_hit_tokens": 33792,
+    "prompt_cache_miss_tokens": 13790
+  },
+  "chat_calls": 38
+}

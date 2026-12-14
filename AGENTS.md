@@ -28,11 +28,24 @@
 
 ## 代码导航
 
+- 个人项目资料面试按 `docs/interview-rag-v1-tasks.md` 顺序实施，契约见 `docs/interview-rag-v1-contract.md`。准备快照与引用保护已接入；迁移仅在临时库验证。`INTERVIEW_PROJECT_ENABLED`、`INTERVIEW_INDEX_ENABLED` 和独立执行开关 `INTERVIEW_RUNS_ENABLED` 默认关闭；执行还依赖聊天任务开关、模型容量、索引及表。开关开启不等于真实验收通过，当前未启用用户环境。关闭开关保留历史读取；有快照时拒绝破坏性回退。普通面试保留，不能把附件全文聊天称为 RAG。
+- M02 准备页复用附件上传/续传与解析 Worker，上传能力独立于聊天全文模型容量；支持状态刷新、分页预览和按解析版本接受 partial。草稿与待确认请求按认证 sid 保存在本标签页 sessionStorage（无文件/提取全文/凭证），刷新先只读查询，显式重试沿用原请求 ID。真实浏览器验收及索引流程仍待完成。
+- M03 使用 SQLite 版本化分块/向量与独立 `app.workers.interview_indexes` Worker，默认 `INTERVIEW_INDEX_ENABLED=false`，显式配置 Embedding 模型/维数后才允许排队。迁移 `a017_interview_indexes`、租约接管和完整发布仅在临时库/模型替身验证；真实模型与独立进程故障未验收。索引 ready 不等于可开始面试；详见 `docs/verification/interview-rag-v1-2026-11-17/m03-indexes.md`。
+- M05/M06 的 `services/interview_retrieval.py` 实现会话范围检索、Q/A 配对、整块预算、证据与引用验证；`a018_interview_turns` 只在临时库验证。准备快照绑定提供方端点，旧快照缺字段时拒绝生成。M07 通过 `services/interview_runs.py` 和 `interview_execution.py` 接入专属受理、共享 Worker、阶段/取消/中断、有限显式重试与单轮降级；重试复用回答，逻辑序号不依赖时钟顺序。submitted 是发送意图而非提供方回执。M08 页面已接入回答、观察/停止、证据历史；未确认请求按 sid 保存到本标签页 sessionStorage（含用户待提交回答，不含文件全文/凭证），刷新只读核对。真实链路与效果仍未验收，见 `docs/verification/interview-rag-v1-2026-11-17/m07-m08-admission.md`。
+- M09 `services/interview_reports.py` 将实际题答评分与历史资料建议分两次调用；未考察/依据不足为空分，逐条校验回答引用。报告受理后冻结问答，失败显式有界重试，合法报告与会话完成原子保存；历史资料失效仍可复盘并提示。`INTERVIEW_REPORTS_ENABLED` 默认关闭，`a019_interview_reports` 仅临时库验证；语义判分、真实模型/浏览器与 G3 尚未验收，见 `docs/verification/interview-rag-v1-2026-11-17/m09-reports.md`。
+- M10 的 `playwright.interview.config.ts` 默认使用 HTTP 模型替身验证 8 轮、故障恢复及 1/5/10 账号隔离；显式 `AI_CAREER_INTERVIEW_LIVE=1` 仅运行合成资料真实主流程。Edge + Redis + 三类独立 Worker + 百炼/DeepSeek 的 8 轮与报告已跑通；测试进程用 32000/8192 输入输出总预算/输出预留，未写入正式配置。报告建议已增加有本题证据的题目白名单。出题 v4 在维度约束基础上补强个人决策归属与引用覆盖；报告 v4 由模型逐字摘录、后端唯一精确定位，歧义/错误显式位置仍拒绝，保存格式不变。报告 v4 失败样本重放及真实 8 题与报告复测通过；后续出题 v4 已做真实提示对照和 70 项后端回归，未重跑浏览器。评分校准、缺失细节检索、独立语义评测和发布门禁仍未通过，见 `docs/verification/interview-rag-v1-2026-11-17/m10-quality-boundaries.md`。
+- 向量可用 `EMBEDDING_BASE_URL` / `EMBEDDING_API_KEY` 成对独立配置；两项都空才共用聊天提供方，部分配置拒绝调用。索引与准备快照绑定向量端点，密钥不入快照；旧快照缺向量端点时保留读取但拒绝生成。默认每批 10 条；百炼 `text-embedding-v4`、1024 维已通过真实连接和 4 个合成查询探测，DeepSeek 有/无证据出题各一例通过。不是完整链路或召回质量验收；见 `docs/verification/interview-rag-v1-2026-11-17/m10-live-embedding.md`。
+
+- 通用聊天附件按 `docs/chat-attachments-tasks.md` 分模块实施。聊天选择入口依赖后端开关与模型容量配置，已接入受认证的能力查询、本人附件元数据、分页文本预览和原件下载。草稿卡片支持失败解析重试及永久删除未关联原件；聊天引用阻止删除。简历版本上传有独立入口。
+- 附件迁移 `a014_attachments` 新增七张表，`a015_upload_media_type` 保存上传声明类型。上传 API 默认关闭，SQLite 短写事务预留配额并保护分片发布。独立 `app.workers.attachments` Worker 校验整文件并解析 TXT/MD、PDF、DOCX，按版本保存文本、来源和警告。迁移只在临时库验证。
+
 - `frontend/src/pages/`：页面展示与表单绑定。
 - `frontend/src/hooks/`：页面状态、业务交互和 SSE 消费逻辑。
 - `frontend/src/contexts/AuthContext.tsx`：登录、注册、退出与用户状态。
 - `frontend/src/lib/http.ts`：Axios 实例、请求及响应拦截器；`authSession.ts` 管理页内状态机、内存身份和预刷新；`businessEvents.ts` 只同步简历失效通知。
 - `frontend/src/lib/api.ts`：业务接口封装。
+- `frontend/src/hooks/useAttachments.ts`：聊天附件能力、分片传输、暂停与本人任务续传。共享 ChatInput 与聊天面板已接入普通流、JD 异步任务和历史附件追问。
+- 附件全文上下文准备见 `backend/app/services/attachments/context.py`。普通聊天流与 JD 异步任务均支持附件关联和历史回读。删除会话同步解除该会话的引用，保留原件，最后解除引用时重新计算保留期。提供方容量默认未配置，Edge 附件流程与真实模型短调用已分别验证，并发读取延迟未稳定达标，详见 docs/verification/chat-attachments-a13-2026-11-02.md。
 - `frontend/src/components/ProtectedRoute.tsx`：前端路由访问控制。
 - `frontend/vite.config.ts`：开发服务器及 `/api` 代理。
 - `backend/app/main.py`：FastAPI 入口、路由注册与 CORS。
@@ -51,7 +64,7 @@
 
 - 前端 HTTP 请求已迁移至 Axios，使用 Fetch 适配器；流式聊天使用 `responseType: 'stream'`，语音合成使用 Blob。
 - 请求拦截器添加 Bearer Token；响应拦截器规范化错误并保留 Axios 状态和取消信息。不能将取消请求展示为普通请求失败。
-- Access Token 只存在本页内存，不写入 localStorage/sessionStorage；仅认证 sid 保存在 sessionStorage。浏览器报告 reload 时用 sid 和定向 Cookie 恢复，再 GET /me；普通新页面清除可能复制的 sid，不继承身份。未知导航类型保守要求登录，浏览器复制/关闭后恢复差异须单独验收。Refresh Cookie 为 ai_career_tab_refresh，HttpOnly、SameSite=Strict、精确 Path=/api/auth/sessions/{sid}/，固定有效期、不滚动续期。
+- JWT 签名密钥、算法和 Access Token 有效期按 API 进程加载，调整这三项配置需重启所有 API 实例。Access Token 只存在本页内存，不写入 localStorage/sessionStorage；仅认证 sid 保存在 sessionStorage。浏览器报告 reload 时用 sid 和定向 Cookie 恢复，再 GET /me；普通新页面清除可能复制的 sid，不继承身份。未知导航类型保守要求登录，浏览器复制/关闭后恢复差异须单独验收。Refresh Cookie 为 ai_career_tab_refresh，HttpOnly、SameSite=Strict、精确 Path=/api/auth/sessions/{sid}/，固定有效期、不滚动续期。
 - 恢复期间阻止业务请求；401 清除恢复记录，网络/服务错误允许重试或放弃恢复。退出开始即清除恢复记录，退出结果未知时不能通过重载自动恢复；显式重新验证成功可重新保存 sid。存储不可用时退化为本页内存登录。
 - 注册只创建账号并返回用户信息，不签发 Token 或创建登录会话；注册成功跳转登录页，由用户主动登录。用户名和邮箱由数据库唯一约束兜底，提交时的对应唯一冲突回滚并返回 409，其他完整性错误不伪装为重复注册。
 - 提前 60 秒刷新，页内队列与共享 Promise 去重；没有跨页凭证广播或 Web Locks。BroadcastChannel 只通知同账号简历失效，失败显示提示，进入/恢复页面时重新 GET，不使用 localStorage 降级。
@@ -64,6 +77,9 @@
 - JD 复用结果保存在单身份内存槽位，忽略且保留旧 localStorage；同账号简历列表共享 Provider 更新，但选择与聊天上下文由页面独立持有。简历优化版本保存最近 AI 回复全文。不要误称为多岗位管理或排版简历导出。
 
 ## 本地环境与执行边界
+
+- 附件维护命令 `python -m scripts.maintain_attachments` 从 backend 运行，默认只读预览；执行须明确确认数据库及附件根目录。
+- 项目部署与验收以 Windows 主机为目标。B01 旧 DOC 保留 Docker，由 Windows 主机上的独立附件 Worker 调用受限 Linux 容器提取文字。API 与 Worker 的 `ATTACHMENT_DOC_IMAGE` 默认留空，目标主机完成真实容器验收后再配置。
 
 - 使用 Windows PowerShell，路径可能包含空格和中文，命令必须正确引用路径。
 - 前端依赖安装在项目目录，使用 pnpm 并维护 `pnpm-lock.yaml`。不要无故切换包管理器或生成其他锁文件。
@@ -89,7 +105,7 @@
 - 保持本文件简洁，记录稳定规则与关键架构，不追加完整聊天记录、临时日志或敏感信息。
 - 用户明确更新长期偏好，或任务改变本文件描述的架构时，同步修订相关条目。
 
-- JD 异步任务正在分阶段实现：已实现 chat_runs、独立 Worker、Redis Streams/SSE 与 JD 前端接入；JD 已移除旧流式实现和前端切换开关，固定使用异步任务；后端 CHAT_RUNS_ENABLED 默认关闭，启用前须准备 Redis、迁移和 Worker。真实 Redis 的受控并发、取消与停机检查见 docs/verification/redis-concurrency-2026-10-30.md；真实模型、浏览器和多进程故障联调尚未验收，启用和限制见 docs/jd-runs-implementation.md。
+- 聊天任务已扩展至 JD、简历优化和模拟面试（含面试评价）：共享 useChatRun、chat_runs、独立 Worker 和 Redis Streams/SSE；页面固定使用异步任务，切换只断开观察，停止才取消任务。JD 专属结构化提取保留，面试评价成功与会话完成原子保存；旧流式入口仅兼容未使用任务的简历/面试会话；后端 CHAT_RUNS_ENABLED 默认关闭，启用前须准备 Redis、迁移和 Worker。真实 Redis 的受控并发、取消与停机检查见 docs/verification/redis-concurrency-2026-10-30.md；真实模型、浏览器和多进程故障联调尚未验收，启用和限制见 docs/jd-runs-implementation.md。
 
 
 

@@ -1,0 +1,190 @@
+{
+  "timestamp": "2026-11-17T09:16:04.775395+00:00",
+  "synthetic_only": true,
+  "database_writes": false,
+  "steps": [
+    {
+      "stage": "documents",
+      "input_count": 10,
+      "seconds": 1.512,
+      "count": 10,
+      "dimensions": [
+        1024
+      ],
+      "finite_nonzero": true
+    },
+    {
+      "stage": "queries",
+      "input_count": 4,
+      "seconds": 0.271,
+      "count": 4,
+      "dimensions": [
+        1024
+      ],
+      "finite_nonzero": true
+    },
+    {
+      "stage": "grounded_question",
+      "raw_output": {
+        "question": "资料提到缓存删除失败后由团队的补偿任务重试，你个人在这个补偿机制中具体承担了哪部分工作？",
+        "evidence_ids": [
+          "13c2e56f81d74e239ea7be0e788fe544"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 1.917,
+      "output": {
+        "question": "资料提到缓存删除失败后由团队的补偿任务重试，你个人在这个补偿机制中具体承担了哪部分工作？",
+        "evidence_ids": [
+          "13c2e56f81d74e239ea7be0e788fe544"
+        ],
+        "kind": "grounded"
+      },
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 1993,
+        "output_reserved": 2048,
+        "context_tokens": 12000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "evidence": [
+        {
+          "attachment_id": "synthetic-orders",
+          "ordinal": 0,
+          "text": "订单缓存项目：我负责 Redis 缓存读取接口。数据库提交后删除缓存，删除失败由团队的补偿任务重试。",
+          "filename": "synthetic.md",
+          "evidence_id": "13c2e56f81d74e239ea7be0e788fe544",
+          "state": "submitted"
+        }
+      ],
+      "valid": true
+    },
+    {
+      "stage": "no_evidence_question",
+      "raw_output": {
+        "question": "在订单缓存项目中，当缓存失效操作（如删除或更新缓存）失败时，你的读取接口会如何处理这种失败情况？",
+        "evidence_ids": [],
+        "kind": "open"
+      },
+      "seconds": 1.342,
+      "output": {
+        "question": "在订单缓存项目中，当缓存失效操作（如删除或更新缓存）失败时，你的读取接口会如何处理这种失败情况？",
+        "evidence_ids": [],
+        "kind": "open"
+      },
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 1707,
+        "output_reserved": 2048,
+        "context_tokens": 12000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "evidence": [],
+      "valid": true
+    }
+  ],
+  "automatic_pass": true,
+  "configuration": {
+    "embedding_model": "text-embedding-v4",
+    "dimensions": 1024,
+    "batch_size": 10,
+    "embedding_ready": true,
+    "independent_embedding": true,
+    "chat_key_present": true,
+    "chat_model": "deepseek-flash",
+    "interview_model": "",
+    "interview_context_tokens": 0
+  },
+  "retrieval": [
+    {
+      "query": "数据库更新后，缓存删除失败怎么处理？",
+      "expected": 0,
+      "top1": 0,
+      "passed": true,
+      "top3": [
+        {
+          "document": 0,
+          "cosine": 0.69431
+        },
+        {
+          "document": 6,
+          "cosine": 0.527573
+        },
+        {
+          "document": 9,
+          "cosine": 0.486971
+        }
+      ]
+    },
+    {
+      "query": "怎样提取 PDF 文字并处理扫描件？",
+      "expected": 1,
+      "top1": 1,
+      "passed": true,
+      "top3": [
+        {
+          "document": 1,
+          "cosine": 0.754783
+        },
+        {
+          "document": 3,
+          "cosine": 0.462128
+        },
+        {
+          "document": 8,
+          "cosine": 0.393427
+        }
+      ]
+    },
+    {
+      "query": "如何避免多个浏览器标签页共享登录身份？",
+      "expected": 2,
+      "top1": 2,
+      "passed": true,
+      "top3": [
+        {
+          "document": 2,
+          "cosine": 0.725206
+        },
+        {
+          "document": 8,
+          "cosine": 0.377453
+        },
+        {
+          "document": 3,
+          "cosine": 0.361504
+        }
+      ]
+    },
+    {
+      "query": "录音格式如何转换后进行转文字？",
+      "expected": 3,
+      "top1": 3,
+      "passed": true,
+      "top3": [
+        {
+          "document": 3,
+          "cosine": 0.692053
+        },
+        {
+          "document": 1,
+          "cosine": 0.410555
+        },
+        {
+          "document": 8,
+          "cosine": 0.320201
+        }
+      ]
+    }
+  ],
+  "embedding_pass": true,
+  "retrieval_pass": true,
+  "probe_profile": {
+    "model": "deepseek-flash",
+    "context_tokens": 12000,
+    "output_tokens": 2048,
+    "note": "probe-only request budget; local .env unchanged, not model capacity verification"
+  }
+}

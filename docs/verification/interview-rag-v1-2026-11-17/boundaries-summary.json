@@ -1,0 +1,33 @@
+{
+  "paired_identical": 16,
+  "chat_calls": 42,
+  "successful_calls": 42,
+  "validated_score_items": 80,
+  "validated_spans": 81,
+  "input_tokens": 40485.0,
+  "output_tokens": 37265.0,
+  "baseline_score_input_hash_count": 1,
+  "opaque_score_input_hash_count": 1,
+  "source_hashes": [
+    {
+      "Path": "C:\\Users\\Jiajun Eleen\\Documents\\ChatGPT\\Ai求职助手项目\\docs\\verification\\interview-rag-v1-2026-11-17\\boundaries-v1\\generation-results.json",
+      "Hash": "883A4A41855CEAF4B68D521FB5BF638BDA5ADE950D3BA192A62355AC4A519373"
+    },
+    {
+      "Path": "C:\\Users\\Jiajun Eleen\\Documents\\ChatGPT\\Ai求职助手项目\\docs\\verification\\interview-rag-v1-2026-11-17\\boundaries-question-v4\\generation-results.json",
+      "Hash": "A1EAE406E83B3831D0F82807E8A1023E807979042D6AB4E3826983CC545F5BE0"
+    },
+    {
+      "Path": "C:\\Users\\Jiajun Eleen\\Documents\\ChatGPT\\Ai求职助手项目\\docs\\verification\\interview-rag-v1-2026-11-17\\boundaries-score-opaque\\generation-results.json",
+      "Hash": "6C9C83DEE41EFF55370B66A55E8A6A12D3D0305346907CD5107D32AEF805A6E7"
+    },
+    {
+      "Path": "C:\\Users\\Jiajun Eleen\\Documents\\ChatGPT\\Ai求职助手项目\\docs\\verification\\interview-rag-v1-2026-11-17\\boundaries-v1\\retrieval-results.json",
+      "Hash": "76005A315CD70208FB701B17FBF8E7721B402C21B85ADD2A2217423E18644187"
+    },
+    {
+      "Path": "C:\\Users\\Jiajun Eleen\\Documents\\ChatGPT\\Ai求职助手项目\\docs\\verification\\interview-rag-v1-2026-11-17\\boundaries-review.json",
+      "Hash": "AF1A1941B4AE492086D51F87E1A071E122EE78CDA30614E05353805A9292249D"
+    }
+  ]
+}

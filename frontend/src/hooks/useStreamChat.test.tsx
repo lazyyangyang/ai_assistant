@@ -10,6 +10,21 @@ vi.mock('@/lib/api', () => ({ apiStreamChat: vi.fn() }))
 vi.mock('react-router-dom', () => ({ useNavigate: () => navigate, useLocation: () => ({ pathname: '/jd' }) }))
 beforeEach(() => vi.clearAllMocks())
 
+it('sends a versioned attachment without text and applies server-confirmed sources', async () => {
+  const sources = [{ attachment_id: 'a', result_version: 3, filename: 'one.md', segments: [], warnings: [] }]
+  const data = new Response('event: attachment_context\ndata: ' + JSON.stringify({ sources }) +
+    '\n\nevent: done\ndata: [DONE]\n\n').body!
+  vi.mocked(apiStreamChat).mockResolvedValue({ data, status: 200, statusText: 'OK',
+    headers: {}, config: { headers: new AxiosHeaders() } })
+  const { result } = renderHook(() => useStreamChat({ agentType: 'interview' }))
+  const turn = { client_request_id: 'retry-id', context_mode: 'full_text' as const,
+    attachment_ids: ['a'], attachment_versions: { a: 3 }, accepted_partial_versions: { a: 3 } }
+  await act(async () => { await result.current.sendMessage('', turn) })
+  expect(apiStreamChat).toHaveBeenCalledWith(expect.objectContaining({ ...turn,
+    messages: [{ role: 'user', content: '' }] }), expect.anything())
+  expect(result.current.messages[0].attachments).toEqual(sources)
+})
+
 it('renders split UTF-8 SSE tokens, completing on DONE', async () => {
   let source!: ReadableStreamDefaultController<Uint8Array>
   const cancel = vi.fn()

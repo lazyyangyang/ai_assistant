@@ -12,6 +12,7 @@ interface UseChatInputOptions {
   onSend: () => void
   disabled?: boolean
   enableVoiceInput?: boolean
+  canSend?: boolean
 }
 
 function pickSupportedMimeType() {
@@ -33,6 +34,7 @@ export function useChatInput({
   onSend,
   disabled = false,
   enableVoiceInput = false,
+  canSend = Boolean(value.trim()),
 }: UseChatInputOptions) {
   const begin = useOperationGuard()
   const textareaRef = useRef<HTMLTextAreaElement>(null)
@@ -161,9 +163,10 @@ export function useChatInput({
   }
 
   const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.nativeEvent?.isComposing || e.nativeEvent?.keyCode === 229) return
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault()
-      if (!busy && value.trim() && authSession.canRequest()) onSend()
+      if (!busy && canSend && authSession.canRequest()) onSend()
     }
   }
 

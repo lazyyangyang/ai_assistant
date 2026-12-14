@@ -215,4 +215,12 @@ pnpm run test
 
 如需开源发布，建议补充 `LICENSE` 文件（如 MIT）。
 
-JD 异步生成的启用步骤、验证边界与配置说明见 [docs/jd-runs-implementation.md](docs/jd-runs-implementation.md)。默认保留原聊天路径，启用后 JD 使用独立 Worker 与 Redis Streams。
+JD 异步生成的启用步骤、验证边界与配置说明见 [docs/jd-runs-implementation.md](docs/jd-runs-implementation.md)。JD、简历诊断、模拟面试和面试评价统一使用独立 Worker 与 Redis Streams；需启用 CHAT_RUNS_ENABLED 并启动聊天 Worker，未启用时返回 503。
+### 聊天附件运行说明
+
+聊天附件支持 TXT、Markdown、DOCX 和文字型 PDF。扫描页会提示可能需要 OCR。默认关闭；启用前应核对[验收记录](docs/verification/chat-attachments-2026-11-01.md)及未通过的发布门槛。
+
+1. 确认 SQLite 和私有附件目录属于同一部署。停写并完成一致备份（使用 SQLite 在线备份，或停止所有写入进程后备份数据库与附件目录）。仅对确认的目标库在 backend 目录执行 Alembic 升级，附件表需要至少 `a015_upload_media_type`。
+2. 为 API 与附件 Worker 配置同一 DATABASE_URL、ATTACHMENT_STORAGE_ROOT 和限额。按真实提供方实测结果设置 ATTACHMENT_VERIFIED_BASE_URL、ATTACHMENT_VERIFIED_MODEL、ATTACHMENT_CONTEXT_TOKENS 和输出预留，再设置 CHAT_ATTACHMENTS_ENABLED=true。能力接口只核对配置；需单独检查 Worker 和队列。
+3. 从 backend 运行 `.\.venv\Scripts\python.exe -m app.workers.attachments`。三个聊天场景另需 Redis 与聊天 Worker。代理应允许至少一个分片及其协议开销。
+4. 关闭功能时先停止新上传，处理在途任务后停止 Worker。保留数据库和文件以便历史回读；数据库降级会移除新增表。清理前先运行 `.\.venv\Scripts\python.exe -m scripts.maintain_attachments` 查看待处理量。

@@ -20,15 +20,21 @@ async def get_current_user(
     db: AsyncSession = Depends(get_db),
 ) -> User:
     claims = decode_access_claims(credentials.credentials) if credentials else None
-    session = await db.get(AuthSession, claims["sid"]) if claims else None
-    if (not claims or not session or session.user_id != claims["sub"]
-            or session.expires_at <= time.time()):
+    identity = None
+    if claims:
+        result = await db.execute(
+            select(AuthSession.expires_at, User)
+            .select_from(AuthSession)
+            .outerjoin(User, User.id == AuthSession.user_id)
+            .where(AuthSession.id == claims["sid"], AuthSession.user_id == claims["sub"])
+        )
+        identity = result.one_or_none()
+    if identity is None or identity.expires_at <= time.time():
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="无效或已过期的 Token",
         )
-    result = await db.execute(select(User).where(User.id == claims["sub"]))
-    user = result.scalar_one_or_none()
+    _, user = identity
     if user is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,

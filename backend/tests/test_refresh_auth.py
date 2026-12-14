@@ -98,7 +98,8 @@ async def test_expired_access_refreshes_but_wrong_token_type_is_rejected(async_c
     sid = response.json()['session_id']
     claims = decode_access_claims(response.json()['access_token'])
     settings = get_settings()
-    for changed in ({**claims, 'exp': int(time.time()) - 1}, {**claims, 'type': 'refresh'}):
+    for changed in ({**claims, 'exp': int(time.time()) - 1}, {**claims, 'type': 'refresh'},
+                    {**claims, 'sub': uuid.uuid4().hex}):
         invalid = jwt.encode(changed, settings.jwt_secret, algorithm=settings.jwt_algorithm)
         assert (await async_client.get('/api/auth/me', headers={'Authorization': f'Bearer {invalid}'})).status_code == 401
     assert (await async_client.post(f'/api/auth/sessions/{sid}/refresh')).status_code == 200

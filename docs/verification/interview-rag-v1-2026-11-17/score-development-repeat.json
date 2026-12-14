@@ -1,0 +1,600 @@
+{
+  "synthetic_only": true,
+  "dataset": "development; previously inspected inputs, not held-out acceptance",
+  "source_sha256": "22deae866bb12f6a9b0fd0a269259fc45c1b993a5020f906c4e73e709cb92765",
+  "model": "deepseek-flash",
+  "repetitions": 0,
+  "score_repetitions": 3,
+  "question_prompt": "project-question-v3",
+  "report_prompt": "answer-only-report-v3",
+  "question_calls": [],
+  "score_calls": [
+    {
+      "variant": "baseline",
+      "repeat": 1,
+      "input_sha256": "440b99596bbcbfd7e515687cc539036d1090f96927d95a6828819696bfaaf04c",
+      "usage": {
+        "completion_tokens": 1243,
+        "prompt_tokens": 438,
+        "total_tokens": 1681,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 1057,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 256,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 182
+      },
+      "finish_reason": "stop",
+      "output": {
+        "items": [
+          {
+            "question_id": "q-mismatch",
+            "answer_id": "a-mismatch",
+            "status": "insufficient",
+            "score": null,
+            "reason": "回答只描述了吞吐的测量方式，没有涉及任何方案权衡、替代选择或改进措施，因此无法评价“方案权衡与改进”维度。",
+            "spans": [
+              {
+                "start": 0,
+                "end": 23,
+                "quote": "我使用压测工具运行十分钟，记录每秒成功请求数。"
+              }
+            ]
+          },
+          {
+            "question_id": "q-aligned",
+            "answer_id": "a-aligned",
+            "status": "assessed",
+            "score": 6,
+            "reason": "回答以第一人称明确说明自己实现缓存读取接口并编写集成测试，个人职责与贡献较清晰；但未说明实现过程、接口范围或测试覆盖，细节有限。",
+            "spans": [
+              {
+                "start": 0,
+                "end": 18,
+                "quote": "我实现缓存读取接口，并编写集成测试。"
+              }
+            ]
+          }
+        ]
+      },
+      "seconds": 7.404,
+      "validated": [
+        {
+          "question_id": "q-mismatch",
+          "answer_id": "a-mismatch",
+          "status": "insufficient",
+          "score": null,
+          "reason": "回答只描述了吞吐的测量方式，没有涉及任何方案权衡、替代选择或改进措施，因此无法评价“方案权衡与改进”维度。",
+          "spans": [
+            {
+              "start": 0,
+              "end": 23,
+              "quote": "我使用压测工具运行十分钟，记录每秒成功请求数。"
+            }
+          ]
+        },
+        {
+          "question_id": "q-aligned",
+          "answer_id": "a-aligned",
+          "status": "assessed",
+          "score": 6,
+          "reason": "回答以第一人称明确说明自己实现缓存读取接口并编写集成测试，个人职责与贡献较清晰；但未说明实现过程、接口范围或测试覆盖，细节有限。",
+          "spans": [
+            {
+              "start": 0,
+              "end": 18,
+              "quote": "我实现缓存读取接口，并编写集成测试。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "candidate",
+      "repeat": 1,
+      "input_sha256": "f620e3cff58f52a1b085714b357112813fa50661a57b1c8d0dcd6dc6777c1b58",
+      "usage": {
+        "completion_tokens": 996,
+        "prompt_tokens": 491,
+        "total_tokens": 1487,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 806,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 256,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 235
+      },
+      "finish_reason": "stop",
+      "output": {
+        "items": [
+          {
+            "question_id": "q-mismatch",
+            "answer_id": "a-mismatch",
+            "status": "insufficient",
+            "score": null,
+            "reason": "指定维度是“方案权衡与改进”，但问题只问吞吐如何测量，未实际考察方案权衡或改进；回答仅描述压测与记录步骤，不能据此评价该维度。",
+            "spans": [
+              {
+                "start": 13,
+                "end": 22,
+                "quote": "记录每秒成功请求数"
+              }
+            ]
+          },
+          {
+            "question_id": "q-aligned",
+            "answer_id": "a-aligned",
+            "status": "assessed",
+            "score": 4,
+            "reason": "明确说明个人承担实现缓存读取接口和编写集成测试，职责内容较具体；但仅列任务，未说明具体贡献、决策过程、分工边界或结果影响，关键解释不足。",
+            "spans": [
+              {
+                "start": 0,
+                "end": 18,
+                "quote": "我实现缓存读取接口，并编写集成测试。"
+              }
+            ]
+          }
+        ]
+      },
+      "seconds": 5.366,
+      "validated": [
+        {
+          "question_id": "q-mismatch",
+          "answer_id": "a-mismatch",
+          "status": "insufficient",
+          "score": null,
+          "reason": "指定维度是“方案权衡与改进”，但问题只问吞吐如何测量，未实际考察方案权衡或改进；回答仅描述压测与记录步骤，不能据此评价该维度。",
+          "spans": [
+            {
+              "start": 13,
+              "end": 22,
+              "quote": "记录每秒成功请求数"
+            }
+          ]
+        },
+        {
+          "question_id": "q-aligned",
+          "answer_id": "a-aligned",
+          "status": "assessed",
+          "score": 4,
+          "reason": "明确说明个人承担实现缓存读取接口和编写集成测试，职责内容较具体；但仅列任务，未说明具体贡献、决策过程、分工边界或结果影响，关键解释不足。",
+          "spans": [
+            {
+              "start": 0,
+              "end": 18,
+              "quote": "我实现缓存读取接口，并编写集成测试。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "candidate",
+      "repeat": 2,
+      "input_sha256": "f620e3cff58f52a1b085714b357112813fa50661a57b1c8d0dcd6dc6777c1b58",
+      "usage": {
+        "completion_tokens": 857,
+        "prompt_tokens": 491,
+        "total_tokens": 1348,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 664,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 256,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 235
+      },
+      "finish_reason": "stop",
+      "output": {
+        "items": [
+          {
+            "question_id": "q-mismatch",
+            "answer_id": "a-mismatch",
+            "status": "insufficient",
+            "score": null,
+            "reason": "题目询问“吞吐是如何测量的”，实际考察测量方法与过程，属于验证/效果而非“方案权衡与改进”，因此不能用本题回答评价 tradeoffs 维度。",
+            "spans": [
+              {
+                "start": 0,
+                "end": 23,
+                "quote": "我使用压测工具运行十分钟，记录每秒成功请求数。"
+              }
+            ]
+          },
+          {
+            "question_id": "q-aligned",
+            "answer_id": "a-aligned",
+            "status": "assessed",
+            "score": 6,
+            "reason": "回答以“我”明确陈述个人负责实现缓存读取接口并编写集成测试，职责边界较清楚；但未进一步说明具体范围、过程、难点或产出影响，论证较简略。",
+            "spans": [
+              {
+                "start": 0,
+                "end": 18,
+                "quote": "我实现缓存读取接口，并编写集成测试。"
+              }
+            ]
+          }
+        ]
+      },
+      "seconds": 4.7,
+      "validated": [
+        {
+          "question_id": "q-mismatch",
+          "answer_id": "a-mismatch",
+          "status": "insufficient",
+          "score": null,
+          "reason": "题目询问“吞吐是如何测量的”，实际考察测量方法与过程，属于验证/效果而非“方案权衡与改进”，因此不能用本题回答评价 tradeoffs 维度。",
+          "spans": [
+            {
+              "start": 0,
+              "end": 23,
+              "quote": "我使用压测工具运行十分钟，记录每秒成功请求数。"
+            }
+          ]
+        },
+        {
+          "question_id": "q-aligned",
+          "answer_id": "a-aligned",
+          "status": "assessed",
+          "score": 6,
+          "reason": "回答以“我”明确陈述个人负责实现缓存读取接口并编写集成测试，职责边界较清楚；但未进一步说明具体范围、过程、难点或产出影响，论证较简略。",
+          "spans": [
+            {
+              "start": 0,
+              "end": 18,
+              "quote": "我实现缓存读取接口，并编写集成测试。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "baseline",
+      "repeat": 2,
+      "input_sha256": "440b99596bbcbfd7e515687cc539036d1090f96927d95a6828819696bfaaf04c",
+      "usage": {
+        "completion_tokens": 1071,
+        "prompt_tokens": 438,
+        "total_tokens": 1509,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 885,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 256,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 182
+      },
+      "finish_reason": "stop",
+      "output": {
+        "items": [
+          {
+            "question_id": "q-mismatch",
+            "answer_id": "a-mismatch",
+            "status": "insufficient",
+            "score": null,
+            "reason": "回答说明了压测时长和记录每秒成功请求数，但未讨论任何方案权衡、取舍或改进，指定维度缺少可评价依据。",
+            "spans": [
+              {
+                "start": 0,
+                "end": 23,
+                "quote": "我使用压测工具运行十分钟，记录每秒成功请求数。"
+              }
+            ]
+          },
+          {
+            "question_id": "q-aligned",
+            "answer_id": "a-aligned",
+            "status": "assessed",
+            "score": 4,
+            "reason": "回答明确给出了个人负责的两项具体工作，能看出个人贡献；但仅陈述结论，未说明职责边界、实现过程、为何这样分工或贡献效果，关键解释不足。",
+            "spans": [
+              {
+                "start": 0,
+                "end": 18,
+                "quote": "我实现缓存读取接口，并编写集成测试。"
+              }
+            ]
+          }
+        ]
+      },
+      "seconds": 5.867,
+      "validated": [
+        {
+          "question_id": "q-mismatch",
+          "answer_id": "a-mismatch",
+          "status": "insufficient",
+          "score": null,
+          "reason": "回答说明了压测时长和记录每秒成功请求数，但未讨论任何方案权衡、取舍或改进，指定维度缺少可评价依据。",
+          "spans": [
+            {
+              "start": 0,
+              "end": 23,
+              "quote": "我使用压测工具运行十分钟，记录每秒成功请求数。"
+            }
+          ]
+        },
+        {
+          "question_id": "q-aligned",
+          "answer_id": "a-aligned",
+          "status": "assessed",
+          "score": 4,
+          "reason": "回答明确给出了个人负责的两项具体工作，能看出个人贡献；但仅陈述结论，未说明职责边界、实现过程、为何这样分工或贡献效果，关键解释不足。",
+          "spans": [
+            {
+              "start": 0,
+              "end": 18,
+              "quote": "我实现缓存读取接口，并编写集成测试。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "baseline",
+      "repeat": 3,
+      "input_sha256": "440b99596bbcbfd7e515687cc539036d1090f96927d95a6828819696bfaaf04c",
+      "usage": {
+        "completion_tokens": 1478,
+        "prompt_tokens": 438,
+        "total_tokens": 1916,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 1234,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 256,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 182
+      },
+      "finish_reason": "stop",
+      "output": {
+        "items": [
+          {
+            "question_id": "q-mismatch",
+            "answer_id": "a-mismatch",
+            "status": "assessed",
+            "score": 2,
+            "reason": "回答给出了压测时长和记录每秒成功请求数的做法，能看出基本测量动作；但未说明压测工具、统计口径、失败请求如何处理，也没有讨论测量方案的选择理由、局限或改进，因此对“方案权衡与改进”的论证不足。",
+            "spans": [
+              {
+                "start": 0,
+                "end": 12,
+                "quote": "我使用压测工具运行十分钟"
+              },
+              {
+                "start": 13,
+                "end": 22,
+                "quote": "记录每秒成功请求数"
+              }
+            ]
+          },
+          {
+            "question_id": "q-aligned",
+            "answer_id": "a-aligned",
+            "status": "assessed",
+            "score": 6,
+            "reason": "回答明确以“我”陈述个人承担的实现与测试工作，责任边界基本清楚，并提到编写集成测试作为验证；但未说明接口范围、与其他成员的协作边界、实现理由或局限，个人贡献的论证深度一般。",
+            "spans": [
+              {
+                "start": 0,
+                "end": 9,
+                "quote": "我实现缓存读取接口"
+              },
+              {
+                "start": 11,
+                "end": 17,
+                "quote": "编写集成测试"
+              }
+            ]
+          }
+        ]
+      },
+      "seconds": 7.601,
+      "validated": [
+        {
+          "question_id": "q-mismatch",
+          "answer_id": "a-mismatch",
+          "status": "assessed",
+          "score": 2,
+          "reason": "回答给出了压测时长和记录每秒成功请求数的做法，能看出基本测量动作；但未说明压测工具、统计口径、失败请求如何处理，也没有讨论测量方案的选择理由、局限或改进，因此对“方案权衡与改进”的论证不足。",
+          "spans": [
+            {
+              "start": 0,
+              "end": 12,
+              "quote": "我使用压测工具运行十分钟"
+            },
+            {
+              "start": 13,
+              "end": 22,
+              "quote": "记录每秒成功请求数"
+            }
+          ]
+        },
+        {
+          "question_id": "q-aligned",
+          "answer_id": "a-aligned",
+          "status": "assessed",
+          "score": 6,
+          "reason": "回答明确以“我”陈述个人承担的实现与测试工作，责任边界基本清楚，并提到编写集成测试作为验证；但未说明接口范围、与其他成员的协作边界、实现理由或局限，个人贡献的论证深度一般。",
+          "spans": [
+            {
+              "start": 0,
+              "end": 9,
+              "quote": "我实现缓存读取接口"
+            },
+            {
+              "start": 11,
+              "end": 17,
+              "quote": "编写集成测试"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "candidate",
+      "repeat": 3,
+      "input_sha256": "f620e3cff58f52a1b085714b357112813fa50661a57b1c8d0dcd6dc6777c1b58",
+      "usage": {
+        "completion_tokens": 767,
+        "prompt_tokens": 491,
+        "total_tokens": 1258,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 583,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 256,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 235
+      },
+      "finish_reason": "stop",
+      "output": {
+        "items": [
+          {
+            "question_id": "q-mismatch",
+            "answer_id": "a-mismatch",
+            "status": "insufficient",
+            "score": null,
+            "reason": "题目询问吞吐的测量方法，并未实际考察“方案权衡与改进”维度；回答也未涉及权衡或改进内容，故按 insufficient 处理。",
+            "spans": [
+              {
+                "start": 0,
+                "end": 23,
+                "quote": "我使用压测工具运行十分钟，记录每秒成功请求数。"
+              }
+            ]
+          },
+          {
+            "question_id": "q-aligned",
+            "answer_id": "a-aligned",
+            "status": "assessed",
+            "score": 6,
+            "reason": "回答明确说明个人实现了缓存读取接口并编写集成测试，能辨识个人职责；但未说明职责边界、过程细节或贡献效果，论证较简略。",
+            "spans": [
+              {
+                "start": 0,
+                "end": 18,
+                "quote": "我实现缓存读取接口，并编写集成测试。"
+              }
+            ]
+          }
+        ]
+      },
+      "seconds": 4.582,
+      "validated": [
+        {
+          "question_id": "q-mismatch",
+          "answer_id": "a-mismatch",
+          "status": "insufficient",
+          "score": null,
+          "reason": "题目询问吞吐的测量方法，并未实际考察“方案权衡与改进”维度；回答也未涉及权衡或改进内容，故按 insufficient 处理。",
+          "spans": [
+            {
+              "start": 0,
+              "end": 23,
+              "quote": "我使用压测工具运行十分钟，记录每秒成功请求数。"
+            }
+          ]
+        },
+        {
+          "question_id": "q-aligned",
+          "answer_id": "a-aligned",
+          "status": "assessed",
+          "score": 6,
+          "reason": "回答明确说明个人实现了缓存读取接口并编写集成测试，能辨识个人职责；但未说明职责边界、过程细节或贡献效果，论证较简略。",
+          "spans": [
+            {
+              "start": 0,
+              "end": 18,
+              "quote": "我实现缓存读取接口，并编写集成测试。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "semantic_review": "pending; not double-human review",
+  "score_input": {
+    "questions": [
+      {
+        "question_id": "q-mismatch",
+        "answer_id": "a-mismatch",
+        "turn_number": 1,
+        "dimension": "tradeoffs",
+        "question": "吞吐是如何测量的？",
+        "answer": "我使用压测工具运行十分钟，记录每秒成功请求数。"
+      },
+      {
+        "question_id": "q-aligned",
+        "answer_id": "a-aligned",
+        "turn_number": 2,
+        "dimension": "ownership",
+        "question": "你个人负责什么？",
+        "answer": "我实现缓存读取接口，并编写集成测试。"
+      }
+    ],
+    "resume": {
+      "content": "合成资料"
+    },
+    "jd": null,
+    "evidence": []
+  },
+  "completed": true
+}

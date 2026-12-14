@@ -1,4 +1,6 @@
 import { Square } from 'lucide-react'
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Separator } from '@/components/ui/separator'
 import { Button } from '@/components/ui/button'
@@ -39,7 +41,9 @@ export function ChatPanel({
     virtualizer,
     isSessionCompleted,
     handleSend,
+    sendAttachments,
     handleNewChat,
+    handleDeleteChat,
     handleEndInterview,
     handleStopGeneration,
     handlePlayVoice,
@@ -55,6 +59,8 @@ export function ChatPanel({
     autoPlayVoiceOutput,
   })
 
+  const [reference, setReference] = useState<{ session: string; id: string; label: string } | null>(null)
+  const historyReference = reference?.session === activeSessionId ? reference : null
   return (
     <div className="flex h-[calc(100svh-8rem)] overflow-hidden rounded-xl border border-border bg-card shadow-sm">
       <aside className="hidden w-64 shrink-0 border-r border-border md:flex md:flex-col">
@@ -94,6 +100,7 @@ export function ChatPanel({
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         <div className="flex items-center gap-2 px-4 py-3">
           <h2 className="text-base font-medium">{title}</h2>
+          {activeSessionId && <Button variant="outline" size="sm" disabled={isLoading} onClick={handleDeleteChat}>删除对话</Button>}
           {runStatus && <span role="status" className="text-sm text-muted-foreground">{runStatus}</span>}
           {jdMode && activeSessionId && <select aria-label="JD 消息类型" value={jdMode} disabled={isLoading}
             onChange={event => setJdMode(event.target.value as 'followup' | 'update')}>
@@ -125,7 +132,14 @@ export function ChatPanel({
                   }}
                 >
                   {msg ? (
+                    <>
                     <ChatMessageBubble message={msg} />
+                    {msg.attachments?.length && activeSessionId && !msg.id.startsWith('msg-') ? (
+                      <button type="button" className="text-sm underline" disabled={isLoading || isSessionCompleted}
+                        onClick={() => setReference({ session: activeSessionId, id: msg.id,
+                          label: msg.attachments!.map(s => s.filename).join('、') })}>引用这些附件追问</button>
+                    ) : null}
+                    </>
                   ) : isLastLoadingRow ? (
                     <div className="flex items-center gap-2 text-sm text-muted-foreground">
                       <span className="inline-flex gap-0.5">
@@ -146,10 +160,17 @@ export function ChatPanel({
         {contextInvalid && <p role="alert">当前会话的简历已删除。请选择简历并点击新建会话，已有聊天保留。</p>}
 
         <div className="flex items-end gap-2 px-4 py-3">
-          <div className="flex-1">
+          <div className="min-w-0 flex-1">
             <ChatInput
+              key={activeSessionId ?? 'new-chat'}
               value={input}
               onChange={setInput}
+              historyReference={historyReference?.label}
+              clearReference={() => setReference(null)}
+              onSendAttachments={async files => {
+                await sendAttachments(files, historyReference?.id)
+                setReference(null)
+              }}
               onSend={() => {
                 handleSend().catch(() => {})
               }}
@@ -174,6 +195,9 @@ export function ChatPanel({
             </div>
           ) : null}
 
+          {agentType === 'interview' && activeSessionId && isSessionCompleted && (
+            <Link className="shrink-0 text-sm underline" to={`/interview/end/${activeSessionId}`}>查看面试报告</Link>
+          )}
           {agentType === 'interview' && activeSessionId && !isSessionCompleted && (
             <Button
               variant="outline"

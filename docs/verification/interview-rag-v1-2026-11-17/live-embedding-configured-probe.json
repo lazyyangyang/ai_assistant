@@ -1,0 +1,143 @@
+{
+  "timestamp": "2026-11-17T09:14:33.506900+00:00",
+  "synthetic_only": true,
+  "database_writes": false,
+  "steps": [
+    {
+      "stage": "documents",
+      "input_count": 10,
+      "seconds": 0.97,
+      "count": 10,
+      "dimensions": [
+        1024
+      ],
+      "finite_nonzero": true
+    },
+    {
+      "stage": "queries",
+      "input_count": 4,
+      "seconds": 0.221,
+      "count": 4,
+      "dimensions": [
+        1024
+      ],
+      "finite_nonzero": true
+    },
+    {
+      "stage": "grounded_question",
+      "raw_output": {
+        "question": "资料显示缓存删除失败由团队的补偿任务重试，而你只负责 Redis 缓存读取接口。请具体说明：删除缓存失败这一环节中，你个人实际完成了哪些工作？补偿任务本身是你设计或实现的，还是仅由团队提供、你只负责调用？",
+        "evidence_ids": [
+          "edc28fd64e7f4ea99157d6c9229d9357"
+        ],
+        "kind": "grounded"
+      }
+    }
+  ],
+  "automatic_pass": false,
+  "configuration": {
+    "embedding_model": "text-embedding-v4",
+    "dimensions": 1024,
+    "batch_size": 10,
+    "embedding_ready": true,
+    "independent_embedding": true,
+    "chat_key_present": true,
+    "chat_model": "deepseek-flash",
+    "interview_model": "",
+    "interview_context_tokens": 0
+  },
+  "retrieval": [
+    {
+      "query": "数据库更新后，缓存删除失败怎么处理？",
+      "expected": 0,
+      "top1": 0,
+      "passed": true,
+      "top3": [
+        {
+          "document": 0,
+          "cosine": 0.69431
+        },
+        {
+          "document": 6,
+          "cosine": 0.527573
+        },
+        {
+          "document": 9,
+          "cosine": 0.486971
+        }
+      ]
+    },
+    {
+      "query": "怎样提取 PDF 文字并处理扫描件？",
+      "expected": 1,
+      "top1": 1,
+      "passed": true,
+      "top3": [
+        {
+          "document": 1,
+          "cosine": 0.754783
+        },
+        {
+          "document": 3,
+          "cosine": 0.462128
+        },
+        {
+          "document": 8,
+          "cosine": 0.393427
+        }
+      ]
+    },
+    {
+      "query": "如何避免多个浏览器标签页共享登录身份？",
+      "expected": 2,
+      "top1": 2,
+      "passed": true,
+      "top3": [
+        {
+          "document": 2,
+          "cosine": 0.725206
+        },
+        {
+          "document": 8,
+          "cosine": 0.377453
+        },
+        {
+          "document": 3,
+          "cosine": 0.361504
+        }
+      ]
+    },
+    {
+      "query": "录音格式如何转换后进行转文字？",
+      "expected": 3,
+      "top1": 3,
+      "passed": true,
+      "top3": [
+        {
+          "document": 3,
+          "cosine": 0.692053
+        },
+        {
+          "document": 1,
+          "cosine": 0.410555
+        },
+        {
+          "document": 8,
+          "cosine": 0.320201
+        }
+      ]
+    }
+  ],
+  "embedding_pass": true,
+  "retrieval_pass": true,
+  "probe_profile": {
+    "model": "deepseek-flash",
+    "context_tokens": 12000,
+    "output_tokens": 2048,
+    "note": "probe-only request budget; local .env unchanged, not model capacity verification"
+  },
+  "error_type": "HTTPException",
+  "http_status": 422,
+  "failure_code": "INTERVIEW_INVALID_QUESTION",
+  "failure_message": "本轮必须只有一个问题"
+}

@@ -1,0 +1,249 @@
+{
+  "environment": {
+    "database": "C:\\Users\\Jiajun Eleen\\Documents\\ChatGPT\\Ai求职助手项目\\frontend\\test-results\\interview-aab83441-43d9-40fc-b484-f69ca86aeb3e\\runtime\\interview.db",
+    "redis_port": 54353,
+    "provider_port": null,
+    "model": "deepseek-flash",
+    "live": true,
+    "retrieval_profile": {
+      "version": "interview-v1",
+      "model": "deepseek-flash",
+      "context_tokens": 32000,
+      "output_tokens": 8192,
+      "embedding_model": "text-embedding-v4",
+      "embedding_dimensions": 1024,
+      "embedding_batch_size": 10,
+      "index_max_chunks": 512,
+      "index_timeout_seconds": 600,
+      "embedding_input_bytes": 16000,
+      "chunk_characters": 1200,
+      "top_k": 5,
+      "min_score": 0.0,
+      "timeout_seconds": 90,
+      "max_attempts": 3
+    },
+    "pids": {
+      "redis": 36448,
+      "attachments": 11424,
+      "indexes": 28976,
+      "runs": 29544
+    }
+  },
+  "synthetic_only": true,
+  "runs": {
+    "succeeded": 8,
+    "failed": 1
+  },
+  "indexes": {
+    "ready": 2
+  },
+  "turns": {
+    "completed": 8
+  },
+  "questions": [
+    {
+      "turn": 1,
+      "focus": "自我介绍",
+      "question": "请先做一个简短的自我介绍？",
+      "kind": "introduction",
+      "citation_count": 0,
+      "candidate_count": 0,
+      "selected_count": 0,
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 1756,
+        "output_reserved": 8192,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      }
+    },
+    {
+      "turn": 2,
+      "focus": "个人职责与贡献",
+      "question": "资料提到缓存失效失败后会进入团队补偿任务，你个人在这部分具体承担了哪些职责？",
+      "kind": "grounded",
+      "citation_count": 1,
+      "candidate_count": 2,
+      "selected_count": 2,
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 3511,
+        "output_reserved": 8192,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      }
+    },
+    {
+      "turn": 3,
+      "focus": "架构与技术选择",
+      "question": "资料显示订单缓存采用数据库写后失效、而非直接更新缓存，你当时是基于什么考虑选择这种失效策略的？",
+      "kind": "grounded",
+      "citation_count": 1,
+      "candidate_count": 2,
+      "selected_count": 2,
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4111,
+        "output_reserved": 8192,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      }
+    },
+    {
+      "turn": 4,
+      "focus": "异常处理与可靠性",
+      "question": "资料提到缓存删除失败会进入团队补偿任务，你个人是如何确认这条失败链路确实被触发并被补偿任务接住的？",
+      "kind": "grounded",
+      "citation_count": 1,
+      "candidate_count": 2,
+      "selected_count": 2,
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4693,
+        "output_reserved": 8192,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      }
+    },
+    {
+      "turn": 5,
+      "focus": "方案权衡与改进",
+      "question": "资料提到订单吞吐为 1000，这个数值是如何测得的？",
+      "kind": "grounded",
+      "citation_count": 1,
+      "candidate_count": 2,
+      "selected_count": 2,
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 5259,
+        "output_reserved": 8192,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      }
+    },
+    {
+      "turn": 6,
+      "focus": "验证与效果",
+      "question": "资料提到使用集成测试验证缓存更新，你个人具体设计或执行了哪些集成测试用例来确认读取到新值？",
+      "kind": "grounded",
+      "citation_count": 1,
+      "candidate_count": 2,
+      "selected_count": 2,
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 5653,
+        "output_reserved": 8192,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      }
+    },
+    {
+      "turn": 7,
+      "focus": "个人职责与贡献",
+      "question": "资料中一处写你负责缓存读取，另一处写你负责缓存接口，你能说明这两者在实际工作中的具体区别吗？",
+      "kind": "grounded",
+      "citation_count": 2,
+      "candidate_count": 2,
+      "selected_count": 2,
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 6261,
+        "output_reserved": 8192,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      }
+    },
+    {
+      "turn": 8,
+      "focus": "架构与技术选择",
+      "question": "资料显示数据库写后失效、失败会进入团队补偿任务，那么在补偿任务执行前，缓存读取接口会读到什么数据？",
+      "kind": "grounded",
+      "citation_count": 1,
+      "candidate_count": 2,
+      "selected_count": 2,
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 6813,
+        "output_reserved": 8192,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      }
+    }
+  ],
+  "evidence_records_checked": 14,
+  "citation_relations_checked": 8,
+  "report_quotes_checked": 0,
+  "integrity_problems": [],
+  "report_coverage": null,
+  "overall_score": null,
+  "sessions": {
+    "ACTIVE": 1
+  },
+  "provider_call_statuses": {
+    "embedding.200": 9,
+    "chat.200": 10
+  },
+  "provider_latency": {
+    "embedding": {
+      "n": 9,
+      "p50_seconds": 0.192,
+      "p95_seconds": 0.284,
+      "method": "nearest rank; descriptive small sample only"
+    },
+    "chat": {
+      "n": 10,
+      "p50_seconds": 2.438,
+      "p95_seconds": 32.012,
+      "method": "nearest rank; descriptive small sample only"
+    }
+  },
+  "usage_provider_reported": {
+    "embedding.prompt_tokens": 1726,
+    "embedding.total_tokens": 1726,
+    "chat.prompt_tokens": 16029,
+    "chat.completion_tokens": 11211,
+    "chat.total_tokens": 27240,
+    "chat.prompt_cache_hit_tokens": 1408,
+    "chat.prompt_cache_miss_tokens": 14621
+  },
+  "run_latency": {
+    "n": 9,
+    "p50_seconds": 10.831483,
+    "p95_seconds": 51.356282,
+    "method": "nearest rank; descriptive small sample only"
+  },
+  "run_latency_note": "created_at to terminal updated_at, SQLite timestamps have one-second precision; includes queue",
+  "cleanup": {
+    "redis": {
+      "pid": 36448,
+      "returncode": 1
+    },
+    "attachments": {
+      "pid": 11424,
+      "returncode": 1
+    },
+    "indexes": {
+      "pid": 28976,
+      "returncode": 1
+    },
+    "runs": {
+      "pid": 29544,
+      "returncode": 1
+    }
+  },
+  "limitations": [
+    "Not a frozen labeled recall dataset",
+    "Semantic support requires independent human review",
+    "A single session is not a stable performance or capacity benchmark",
+    "No billing amount inferred from token usage"
+  ],
+  "integrity_pass": false
+}

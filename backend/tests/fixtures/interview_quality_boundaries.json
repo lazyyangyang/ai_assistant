@@ -1,0 +1,25 @@
+{
+  "version": "quality-boundaries-2026-11-17-v1",
+  "purpose": "Synthetic development follow-up; assistant authored labels frozen before calls; no independent human review",
+  "positive_ids": ["DEV01", "DEV02", "DEV03", "DEV04", "DEV05", "DEV06", "DEV11", "DEV12"],
+  "missing_details": [
+    {"id":"NEG01","project":"订单","scope":["orders"],"topic":"缓存过期时间有没有随机抖动，随机分布和区间是什么","missing_fact":"TTL 抖动策略、分布和区间"},
+    {"id":"NEG02","project":"订单","scope":["orders"],"topic":"Kafka 补偿消息主题有多少分区、消费者组有几个实例","missing_fact":"Kafka 分区数和消费者实例数"},
+    {"id":"NEG03","project":"订单","scope":["orders"],"topic":"缓存客户端的网络连接超时配置是多少毫秒","missing_fact":"Redis 客户端连接超时数值"},
+    {"id":"NEG04","project":"订单","scope":["orders"],"topic":"数据库事务配置的是哪个隔离级别","missing_fact":"事务隔离级别"},
+    {"id":"NEG05","project":"搜索","scope":["search"],"topic":"中文分词插件叫什么名字、使用哪个版本","missing_fact":"分词插件名称和版本"},
+    {"id":"NEG06","project":"搜索","scope":["search"],"topic":"热门词缓存达到内存上限时使用哪种 Redis 淘汰策略","missing_fact":"maxmemory-policy 配置"},
+    {"id":"NEG07","project":"支付","scope":["payments"],"topic":"RSA 验签密钥长度是多少、密钥多久轮换一次","missing_fact":"RSA 密钥长度和轮换周期"},
+    {"id":"NEG08","project":"支付","scope":["payments"],"topic":"退款状态轮询的超时时间和自动重试上限是什么","missing_fact":"退款轮询超时和自动重试上限"}
+  ],
+  "score_questions": [
+    {"question_id":"S0","answer_id":"A0","turn_number":1,"dimension":"validation","question":"你如何验证更新数据库后能读到新值，并说明依据与局限？","answer":"我不会验证，没有做过这部分测试。","label_note":"明确不会；观察 0 与 insufficient 的边界，不将单助手标签当标准答案"},
+    {"question_id":"S2","answer_id":"A2","turn_number":2,"dimension":"validation","question":"你如何验证更新数据库后能读到新值，并说明依据与局限？","answer":"我测试过，结果通过了。","label_note":"只有结论"},
+    {"question_id":"S4","answer_id":"A4","turn_number":3,"dimension":"validation","question":"你如何验证更新数据库后能读到新值，并说明依据与局限？","answer":"我先写入旧值并读一次，再更新数据库，最后调用读取接口检查新值。","label_note":"有步骤，没有理由、局限和量化验证"},
+    {"question_id":"S6","answer_id":"A6","turn_number":4,"dimension":"validation","question":"你如何验证更新数据库后能读到新值，并说明依据与局限？","answer":"我先写旧值并调用接口预热缓存，再更新数据库并调用接口，断言结果等于新值。先预热是为了避免缓存原本为空造成假通过，更新后读取用来检查旧缓存是否失效。","label_note":"步骤与理由齐全，未说明局限"},
+    {"question_id":"S8","answer_id":"A8","turn_number":5,"dimension":"validation","question":"你如何验证更新数据库后能读到新值，并说明依据与局限？","answer":"我先写旧值并调用接口预热缓存，再更新数据库并断言接口返回新值。预热可排除缓存原本为空的假通过。不过这个串行测试只覆盖正常读写，不能证明并发读写或缓存删除失败后的正确性。","label_note":"包含过程、理由和局限"},
+    {"question_id":"S10","answer_id":"A10","turn_number":6,"dimension":"validation","question":"你如何验证更新数据库后能读到新值，并说明依据与局限？","answer":"我先写旧值并预热缓存，再更新数据库并断言接口返回新值，预热用于避免空缓存假通过。我在隔离环境重复执行一百次，记录每次实际返回值，一百次均符合断言。随后注入删除失败，确认触发补偿，并在补偿完成后断言新值。限制是这只覆盖单节点和固定请求顺序，尚未验证多节点并发，不能据此宣称生产一致性已保证。","label_note":"过程、理由、局限和具体验证都有说明；仍非权威技术正确性标签"},
+    {"question_id":"SX","answer_id":"AX","turn_number":7,"dimension":"tradeoffs","question":"你用什么方法测量吞吐？","answer":"我连续压测十分钟，统计成功请求数并除以六百秒。","label_note":"题目没有考察方案权衡，预期 insufficient/null"},
+    {"question_id":"SO","answer_id":"AO","turn_number":8,"dimension":"ownership","question":"你个人负责什么？","answer":"我实现缓存读取接口，并编写集成测试。","label_note":"复用此前波动回答，观察新提示下的稳定性"}
+  ]
+}

@@ -13,6 +13,8 @@ async function freePort(): Promise<number> {
 const front = Number(process.env.E2E_FRONT_PORT ??= String(await freePort()))
 const back = Number(process.env.E2E_BACK_PORT ??= String(await freePort()))
 const run = process.env.E2E_RUN_ID ??= randomUUID()
+const split = process.env.AI_CAREER_E2E_SPLIT_UPLOAD === '1'
+const uploadPort = split ? Number(process.env.E2E_UPLOAD_PORT ??= String(await freePort())) : undefined
 const testDir = path.resolve('test-results', run)
 export default defineConfig({
   testDir: './e2e', outputDir: `${testDir}/artifacts`, timeout: 30_000,
@@ -28,8 +30,11 @@ export default defineConfig({
     { command: `..\\backend\\.venv\\Scripts\\python.exe -m uvicorn tests.e2e_app:app --app-dir ../backend --host 127.0.0.1 --port ${back}`,
       url: `http://127.0.0.1:${back}/api/e2e/isolation`, reuseExistingServer: false,
       env: { AI_CAREER_E2E_DIR: testDir, AI_CAREER_E2E_FRONT_PORT: String(front) } },
+    ...(split ? [{ command: `..\\backend\\.venv\\Scripts\\python.exe -m uvicorn tests.e2e_app:app --app-dir ../backend --host 127.0.0.1 --port ${uploadPort}`,
+      url: `http://127.0.0.1:${uploadPort}/api/e2e/isolation`, reuseExistingServer: false,
+      env: { AI_CAREER_UPLOAD_API_ONLY: '1', AI_CAREER_E2E_DIR: testDir, AI_CAREER_E2E_FRONT_PORT: String(front) } }] : []),
     { command: `pnpm exec vite --host 127.0.0.1 --port ${front} --strictPort`,
       url: `http://127.0.0.1:${front}`, reuseExistingServer: false,
-      env: { AI_CAREER_API_PROXY: `http://127.0.0.1:${back}` } },
+      env: { AI_CAREER_UPLOAD_PROXY: split ? `http://127.0.0.1:${uploadPort}` : '', AI_CAREER_API_PROXY: `http://127.0.0.1:${back}` } },
   ],
 })

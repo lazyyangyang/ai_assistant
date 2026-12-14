@@ -1,0 +1,258 @@
+{
+  "environment": {
+    "database": "C:\\Users\\Jiajun Eleen\\Documents\\ChatGPT\\Ai求职助手项目\\frontend\\test-results\\interview-42ef8a82-aabd-45ff-9999-f69df2143f9b\\runtime\\interview.db",
+    "redis_port": 61294,
+    "provider_port": null,
+    "model": "deepseek-flash",
+    "live": true,
+    "retrieval_profile": {
+      "version": "interview-v1",
+      "model": "deepseek-flash",
+      "context_tokens": 32000,
+      "output_tokens": 8192,
+      "embedding_model": "text-embedding-v4",
+      "embedding_dimensions": 1024,
+      "embedding_batch_size": 10,
+      "index_max_chunks": 512,
+      "index_timeout_seconds": 600,
+      "embedding_input_bytes": 16000,
+      "chunk_characters": 1200,
+      "top_k": 5,
+      "min_score": 0.0,
+      "timeout_seconds": 90,
+      "max_attempts": 3
+    },
+    "pids": {
+      "redis": 38412,
+      "attachments": 15996,
+      "indexes": 35264,
+      "runs": 36888
+    }
+  },
+  "synthetic_only": true,
+  "runs": {
+    "succeeded": 9
+  },
+  "indexes": {
+    "ready": 2
+  },
+  "turns": {
+    "completed": 8
+  },
+  "questions": [
+    {
+      "turn": 1,
+      "focus": "自我介绍",
+      "question": "请先做个自我介绍，重点讲讲你在订单项目中的角色和主要工作？",
+      "kind": "introduction",
+      "citation_count": 0,
+      "candidate_count": 0,
+      "selected_count": 0,
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 1756,
+        "output_reserved": 8192,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      }
+    },
+    {
+      "turn": 2,
+      "focus": "个人职责与贡献",
+      "question": "资料显示订单项目使用集成测试验证缓存更新，同时写明个人负责缓存读取、团队负责补偿，而你刚才说集成测试验证是你做的，这部分验证工作具体由你本人完成还是由团队其他成员完成？",
+      "kind": "grounded",
+      "citation_count": 1,
+      "candidate_count": 2,
+      "selected_count": 2,
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 3912,
+        "output_reserved": 8192,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      }
+    },
+    {
+      "turn": 3,
+      "focus": "架构与技术选择",
+      "question": "资料显示订单项目采用更新数据库后删除缓存、失败进入团队补偿任务的方案，你当时选择这种缓存更新策略而非其他方案的主要考虑是什么？",
+      "kind": "grounded",
+      "citation_count": 1,
+      "candidate_count": 2,
+      "selected_count": 2,
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4796,
+        "output_reserved": 8192,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      }
+    },
+    {
+      "turn": 4,
+      "focus": "异常处理与可靠性",
+      "question": "资料显示数据库写后缓存失效失败会进入团队补偿任务，而你负责缓存接口，那么缓存删除失败时你个人具体如何保证缓存与数据库的一致性？",
+      "kind": "grounded",
+      "citation_count": 1,
+      "candidate_count": 2,
+      "selected_count": 2,
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 5295,
+        "output_reserved": 8192,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      }
+    },
+    {
+      "turn": 5,
+      "focus": "方案权衡与改进",
+      "question": "资料显示订单项目吞吐为 1000，而你采用数据库写后删除缓存、失败交由团队补偿的方案，相比其他缓存更新策略，这个选择在吞吐与一致性上的主要收益和代价分别是什么？",
+      "kind": "grounded",
+      "citation_count": 2,
+      "candidate_count": 2,
+      "selected_count": 2,
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 5967,
+        "output_reserved": 8192,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      }
+    },
+    {
+      "turn": 6,
+      "focus": "验证与效果",
+      "question": "资料显示订单项目使用集成测试验证缓存更新，而你个人负责缓存读取，你能否说明你本人具体执行了哪项测试操作，并用什么断言或指标证明读取到的是更新后的新值？",
+      "kind": "grounded",
+      "citation_count": 1,
+      "candidate_count": 2,
+      "selected_count": 2,
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 6636,
+        "output_reserved": 8192,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      }
+    },
+    {
+      "turn": 7,
+      "focus": "个人职责与贡献",
+      "question": "资料写明补偿任务由团队负责，请说明你个人在该补偿流程中实际承担的具体工作或交付物是什么？",
+      "kind": "grounded",
+      "citation_count": 1,
+      "candidate_count": 2,
+      "selected_count": 2,
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 7184,
+        "output_reserved": 8192,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      }
+    },
+    {
+      "turn": 8,
+      "focus": "架构与技术选择",
+      "question": "资料显示订单项目采用数据库写后失效、失败进入团队补偿任务的方案，请说明缓存接口与团队补偿任务之间在结构上是如何衔接并传递失败信息的？",
+      "kind": "grounded",
+      "citation_count": 1,
+      "candidate_count": 2,
+      "selected_count": 2,
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 7691,
+        "output_reserved": 8192,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      }
+    }
+  ],
+  "evidence_records_checked": 14,
+  "citation_relations_checked": 8,
+  "report_quotes_checked": 7,
+  "integrity_problems": [],
+  "report_coverage": {
+    "questions": 8,
+    "answered": 8,
+    "assessed": 7,
+    "dimensions": 5
+  },
+  "score_input_isolated": true,
+  "overall_score": 2.0,
+  "sessions": {
+    "COMPLETED": 1
+  },
+  "provider_call_statuses": {
+    "embedding.200": 9,
+    "chat.200": 10
+  },
+  "chat_finish_reasons": {
+    "stop": 10
+  },
+  "provider_latency": {
+    "embedding": {
+      "n": 9,
+      "p50_seconds": 0.187,
+      "p95_seconds": 0.259,
+      "method": "nearest rank; descriptive small sample only"
+    },
+    "chat": {
+      "n": 10,
+      "p50_seconds": 2.112,
+      "p95_seconds": 20.066,
+      "method": "nearest rank; descriptive small sample only"
+    }
+  },
+  "usage_provider_reported": {
+    "embedding.prompt_tokens": 1839,
+    "embedding.total_tokens": 1839,
+    "chat.prompt_tokens": 17214,
+    "chat.completion_tokens": 7987,
+    "chat.total_tokens": 25201,
+    "chat.prompt_cache_hit_tokens": 2304,
+    "chat.prompt_cache_miss_tokens": 14910,
+    "chat.reasoning_tokens": 5718
+  },
+  "run_latency": {
+    "n": 9,
+    "p50_seconds": 10.32853,
+    "p95_seconds": 40.03418,
+    "method": "nearest rank; descriptive small sample only"
+  },
+  "run_latency_note": "created_at to terminal updated_at, SQLite timestamps have one-second precision; includes queue",
+  "cleanup": {
+    "redis": {
+      "pid": 38412,
+      "returncode": 1
+    },
+    "attachments": {
+      "pid": 15996,
+      "returncode": 1
+    },
+    "indexes": {
+      "pid": 35264,
+      "returncode": 1
+    },
+    "runs": {
+      "pid": 36888,
+      "returncode": 1
+    }
+  },
+  "limitations": [
+    "Not a frozen labeled recall dataset",
+    "Semantic support requires independent human review",
+    "A single session is not a stable performance or capacity benchmark",
+    "No billing amount inferred from token usage"
+  ],
+  "integrity_pass": true
+}

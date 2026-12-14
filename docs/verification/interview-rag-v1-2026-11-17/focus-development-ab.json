@@ -1,0 +1,1337 @@
+{
+  "synthetic_only": true,
+  "dataset": "development; previously inspected inputs, not held-out acceptance",
+  "source_sha256": "22deae866bb12f6a9b0fd0a269259fc45c1b993a5020f906c4e73e709cb92765",
+  "model": "deepseek-flash",
+  "repetitions": 3,
+  "question_prompt": "project-question-v3",
+  "report_prompt": "answer-only-report-v3",
+  "question_calls": [
+    {
+      "repeat": 1,
+      "focus": "个人职责与贡献",
+      "variant": "baseline",
+      "input_sha256": "68f465ccb629fd6b9bdccc93f7d86ffb0ecb5ca53bcc1f5ff0829960639632d3",
+      "usage": {
+        "completion_tokens": 479,
+        "prompt_tokens": 1094,
+        "total_tokens": 1573,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 393,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 896,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 198
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "资料中一处写你个人负责缓存读取、另一处写你个人负责缓存接口，能否说明你个人具体负责的是哪一部分工作？",
+        "evidence_ids": [
+          "483a1d060aa64a8b8cf34e08d3ccfcdf",
+          "ed4fc9962e524b0dab978c8f34d839dc"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 3.978,
+      "structure_valid": true
+    },
+    {
+      "repeat": 1,
+      "focus": "个人职责与贡献",
+      "variant": "candidate",
+      "input_sha256": "a63d3062f795f443c07ab2fc04fc51b21539440f9f6e7688aa1ed1d3bb97cd49",
+      "usage": {
+        "completion_tokens": 385,
+        "prompt_tokens": 1151,
+        "total_tokens": 1536,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 324,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 128,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1023
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "资料显示补偿由团队负责，你在订单项目中与团队在缓存失效失败后的补偿环节上的个人职责边界是什么？",
+        "evidence_ids": [
+          "483a1d060aa64a8b8cf34e08d3ccfcdf"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 3.096,
+      "structure_valid": true
+    },
+    {
+      "repeat": 1,
+      "focus": "架构与技术选择",
+      "variant": "baseline",
+      "input_sha256": "64a50d143622e3d7bbe1e90a78398939071c36cc7194e603157d542bb6c88e46",
+      "usage": {
+        "completion_tokens": 446,
+        "prompt_tokens": 1260,
+        "total_tokens": 1706,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 389,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 1024,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 236
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "资料显示订单项目采用数据库写后失效缓存的策略，你当时为什么选择删除缓存而不是更新缓存？",
+        "evidence_ids": [
+          "9c00c9eca8704a599db37157011faf6b"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 3.203,
+      "structure_valid": true
+    },
+    {
+      "repeat": 1,
+      "focus": "架构与技术选择",
+      "variant": "candidate",
+      "input_sha256": "08ef7035f80dd0523a7b54c1e9b8b7f4911694c02e0f9db8962e34a90c41d9f1",
+      "usage": {
+        "completion_tokens": 242,
+        "prompt_tokens": 1326,
+        "total_tokens": 1568,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 182,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 128,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1198
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "资料显示缓存采用的是数据库写后删除缓存、失败再进入补偿任务的方案，能说明这一技术选择的主要依据吗？",
+        "evidence_ids": [
+          "9c00c9eca8704a599db37157011faf6b"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 2.076,
+      "structure_valid": true
+    },
+    {
+      "repeat": 1,
+      "focus": "异常处理与可靠性",
+      "variant": "baseline",
+      "input_sha256": "ef35f4ab5b34baf80af97d1b53d162d9b0407e10c6f3eacc0f72bfe7af8273c1",
+      "usage": {
+        "completion_tokens": 888,
+        "prompt_tokens": 1418,
+        "total_tokens": 2306,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 812,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 1280,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 1280,
+        "prompt_cache_miss_tokens": 138
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "资料显示删除缓存失败后会进入团队补偿任务，你在集成测试中是如何验证这条失败路径的？",
+        "evidence_ids": [
+          "9ee5c0be1eba4bf4b192afba2fa30998",
+          "02a6abf1daf84719944853e8ed331cac"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 6.175,
+      "structure_valid": true
+    },
+    {
+      "repeat": 1,
+      "focus": "异常处理与可靠性",
+      "variant": "candidate",
+      "input_sha256": "1b3bda4743c28a2dc59cc2b47454557ea217d8e15050c8fad2f38de49ac147d5",
+      "usage": {
+        "completion_tokens": 315,
+        "prompt_tokens": 1479,
+        "total_tokens": 1794,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 238,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 128,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1351
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "当数据库更新后删除缓存失败时，你个人会如何检测并处理这次失败，以保证最终一致性？",
+        "evidence_ids": [
+          "02a6abf1daf84719944853e8ed331cac",
+          "9ee5c0be1eba4bf4b192afba2fa30998"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 2.042,
+      "structure_valid": true
+    },
+    {
+      "repeat": 1,
+      "focus": "方案权衡与改进",
+      "variant": "baseline",
+      "input_sha256": "9263094716a8368a8ac8dd8ec8a73bfd6b2526bd72371bd3c1830c565e4456b4",
+      "usage": {
+        "completion_tokens": 422,
+        "prompt_tokens": 1597,
+        "total_tokens": 2019,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 356,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 1408,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 1408,
+        "prompt_cache_miss_tokens": 189
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "资料显示数据库写后删除缓存，在并发读写时可能出现删除前读到旧值的窗口，你的缓存接口对此做了哪些改进或权衡？",
+        "evidence_ids": [
+          "f128513c6dea4b8297bdd7c04fa3b4dc"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 3.661,
+      "structure_valid": true
+    },
+    {
+      "repeat": 1,
+      "focus": "方案权衡与改进",
+      "variant": "candidate",
+      "input_sha256": "9ae6f7a6ca2fd50a540028c29f6b2fd7ba798be13f23b818d5388209080420d8",
+      "usage": {
+        "completion_tokens": 644,
+        "prompt_tokens": 1673,
+        "total_tokens": 2317,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 554,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 128,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1545
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "资料显示数据库写后删除缓存失败会进入团队补偿任务，你是否考虑过用延迟双删或消息重试来替代这套补偿方案，其收益与代价分别是什么？",
+        "evidence_ids": [
+          "f128513c6dea4b8297bdd7c04fa3b4dc",
+          "18dc00dad75d4f1db606838994978647"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 4.323,
+      "structure_valid": true
+    },
+    {
+      "repeat": 1,
+      "focus": "验证与效果",
+      "variant": "baseline",
+      "input_sha256": "4d0bed72ccf4ca4a02312a03947503bdad3580449f79ca87ef86272514a4d7fa",
+      "usage": {
+        "completion_tokens": 865,
+        "prompt_tokens": 1775,
+        "total_tokens": 2640,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 806,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 1536,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 239
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "资料写数据库写后失效、失败进入团队补偿任务，你的缓存接口本身是否包含删除失败后的重试逻辑？",
+        "evidence_ids": [
+          "d639624b29c743308eb8a4ea040210b4"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 6.399,
+      "structure_valid": true
+    },
+    {
+      "repeat": 1,
+      "focus": "验证与效果",
+      "variant": "candidate",
+      "input_sha256": "d26a847647acab9cd4c4e728ec8287f0be04ce4bb3f66907d82da58545477bfb",
+      "usage": {
+        "completion_tokens": 267,
+        "prompt_tokens": 1849,
+        "total_tokens": 2116,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 184,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 128,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1721
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "资料显示订单项目用集成测试验证缓存更新，针对你个人负责的缓存读取部分，该集成测试具体断言或检查了哪些证据，以证明数据库更新并删除缓存后读取确实会拿到新值？",
+        "evidence_ids": [
+          "852d9367d24f44cd9e7d9eae0005b61e"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 1.871,
+      "structure_valid": true
+    },
+    {
+      "repeat": 2,
+      "focus": "个人职责与贡献",
+      "variant": "candidate",
+      "input_sha256": "a63d3062f795f443c07ab2fc04fc51b21539440f9f6e7688aa1ed1d3bb97cd49",
+      "usage": {
+        "completion_tokens": 314,
+        "prompt_tokens": 1151,
+        "total_tokens": 1465,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 231,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 896,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 255
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "资料显示缓存失效后的补偿任务由团队负责，请说明你个人在这部分实际承担了哪些具体交付或协作工作？",
+        "evidence_ids": [
+          "483a1d060aa64a8b8cf34e08d3ccfcdf",
+          "ed4fc9962e524b0dab978c8f34d839dc"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 2.107,
+      "structure_valid": true
+    },
+    {
+      "repeat": 2,
+      "focus": "个人职责与贡献",
+      "variant": "baseline",
+      "input_sha256": "68f465ccb629fd6b9bdccc93f7d86ffb0ecb5ca53bcc1f5ff0829960639632d3",
+      "usage": {
+        "completion_tokens": 285,
+        "prompt_tokens": 1094,
+        "total_tokens": 1379,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 199,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 896,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 198
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "关于“使用集成测试验证读到新值”，这项集成测试是你个人设计并执行，还是由团队完成而只由你使用结果？",
+        "evidence_ids": [
+          "483a1d060aa64a8b8cf34e08d3ccfcdf",
+          "ed4fc9962e524b0dab978c8f34d839dc"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 2.069,
+      "structure_valid": true
+    },
+    {
+      "repeat": 2,
+      "focus": "架构与技术选择",
+      "variant": "candidate",
+      "input_sha256": "08ef7035f80dd0523a7b54c1e9b8b7f4911694c02e0f9db8962e34a90c41d9f1",
+      "usage": {
+        "completion_tokens": 219,
+        "prompt_tokens": 1326,
+        "total_tokens": 1545,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 161,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 1152,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 174
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "资料里记录你采用更新数据库后删除缓存的方案，当初选择删除缓存而不是更新缓存的依据是什么？",
+        "evidence_ids": [
+          "9c00c9eca8704a599db37157011faf6b"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 2.142,
+      "structure_valid": true
+    },
+    {
+      "repeat": 2,
+      "focus": "架构与技术选择",
+      "variant": "baseline",
+      "input_sha256": "64a50d143622e3d7bbe1e90a78398939071c36cc7194e603157d542bb6c88e46",
+      "usage": {
+        "completion_tokens": 294,
+        "prompt_tokens": 1260,
+        "total_tokens": 1554,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 232,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 1024,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 236
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "资料提到订单项目采用数据库写后失效、失败进入团队补偿的方式，你当时为什么选择这种缓存更新策略而不是其他方案？",
+        "evidence_ids": [
+          "9c00c9eca8704a599db37157011faf6b"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 2.229,
+      "structure_valid": true
+    },
+    {
+      "repeat": 2,
+      "focus": "异常处理与可靠性",
+      "variant": "candidate",
+      "input_sha256": "1b3bda4743c28a2dc59cc2b47454557ea217d8e15050c8fad2f38de49ac147d5",
+      "usage": {
+        "completion_tokens": 377,
+        "prompt_tokens": 1479,
+        "total_tokens": 1856,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 317,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 1280,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 1280,
+        "prompt_cache_miss_tokens": 199
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "数据库写后删除缓存失败、进入团队补偿任务之前，你个人如何保证这段时间内读取不会返回旧数据？",
+        "evidence_ids": [
+          "9ee5c0be1eba4bf4b192afba2fa30998"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 2.835,
+      "structure_valid": true
+    },
+    {
+      "repeat": 2,
+      "focus": "异常处理与可靠性",
+      "variant": "baseline",
+      "input_sha256": "ef35f4ab5b34baf80af97d1b53d162d9b0407e10c6f3eacc0f72bfe7af8273c1",
+      "usage": {
+        "completion_tokens": 259,
+        "prompt_tokens": 1418,
+        "total_tokens": 1677,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 199,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 1280,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 1280,
+        "prompt_cache_miss_tokens": 138
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "资料显示数据库写后失效失败会进入团队补偿任务，你个人如何验证这一失败路径确实能触发补偿？",
+        "evidence_ids": [
+          "9ee5c0be1eba4bf4b192afba2fa30998"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 2.106,
+      "structure_valid": true
+    },
+    {
+      "repeat": 2,
+      "focus": "方案权衡与改进",
+      "variant": "candidate",
+      "input_sha256": "9ae6f7a6ca2fd50a540028c29f6b2fd7ba798be13f23b818d5388209080420d8",
+      "usage": {
+        "completion_tokens": 408,
+        "prompt_tokens": 1673,
+        "total_tokens": 2081,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 305,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 1536,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 137
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "资料显示订单项目采用数据库写后删除缓存、失败交由团队补偿，你当时为何选择“删除缓存”而非写后更新缓存或延迟双删，这一取舍在吞吐 1000 的场景下带来的收益与代价分别是什么？",
+        "evidence_ids": [
+          "18dc00dad75d4f1db606838994978647",
+          "f128513c6dea4b8297bdd7c04fa3b4dc"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 2.495,
+      "structure_valid": true
+    },
+    {
+      "repeat": 2,
+      "focus": "方案权衡与改进",
+      "variant": "baseline",
+      "input_sha256": "9263094716a8368a8ac8dd8ec8a73bfd6b2526bd72371bd3c1830c565e4456b4",
+      "usage": {
+        "completion_tokens": 351,
+        "prompt_tokens": 1597,
+        "total_tokens": 1948,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 292,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 1408,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 1408,
+        "prompt_cache_miss_tokens": 189
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "资料显示订单项目吞吐为 1000，你会优先从哪个方面改进当前缓存接口以提升可靠性？",
+        "evidence_ids": [
+          "f128513c6dea4b8297bdd7c04fa3b4dc"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 3.174,
+      "structure_valid": true
+    },
+    {
+      "repeat": 2,
+      "focus": "验证与效果",
+      "variant": "candidate",
+      "input_sha256": "d26a847647acab9cd4c4e728ec8287f0be04ce4bb3f66907d82da58545477bfb",
+      "usage": {
+        "completion_tokens": 286,
+        "prompt_tokens": 1849,
+        "total_tokens": 2135,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 195,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 1664,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 1664,
+        "prompt_cache_miss_tokens": 185
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "资料显示你用集成测试验证缓存更新，你个人负责的缓存读取部分具体通过哪些测试用例或观测指标，来证明数据库更新后读取确实拿到了新值？",
+        "evidence_ids": [
+          "852d9367d24f44cd9e7d9eae0005b61e",
+          "d639624b29c743308eb8a4ea040210b4"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 2.012,
+      "structure_valid": true
+    },
+    {
+      "repeat": 2,
+      "focus": "验证与效果",
+      "variant": "baseline",
+      "input_sha256": "4d0bed72ccf4ca4a02312a03947503bdad3580449f79ca87ef86272514a4d7fa",
+      "usage": {
+        "completion_tokens": 327,
+        "prompt_tokens": 1775,
+        "total_tokens": 2102,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 269,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 1536,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 239
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "资料提到订单项目的吞吐量是 1000，你个人负责的缓存读取接口是怎样验证能达到这个吞吐目标的？",
+        "evidence_ids": [
+          "d639624b29c743308eb8a4ea040210b4"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 2.254,
+      "structure_valid": true
+    },
+    {
+      "repeat": 3,
+      "focus": "个人职责与贡献",
+      "variant": "baseline",
+      "input_sha256": "68f465ccb629fd6b9bdccc93f7d86ffb0ecb5ca53bcc1f5ff0829960639632d3",
+      "usage": {
+        "completion_tokens": 404,
+        "prompt_tokens": 1094,
+        "total_tokens": 1498,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 337,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 896,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 198
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "资料显示缓存失效失败后会进入团队补偿任务，而你回答中只提到删除缓存，那你在该补偿任务中个人具体承担了哪一部分？",
+        "evidence_ids": [
+          "ed4fc9962e524b0dab978c8f34d839dc"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 3.129,
+      "structure_valid": true
+    },
+    {
+      "repeat": 3,
+      "focus": "个人职责与贡献",
+      "variant": "candidate",
+      "input_sha256": "a63d3062f795f443c07ab2fc04fc51b21539440f9f6e7688aa1ed1d3bb97cd49",
+      "usage": {
+        "completion_tokens": 435,
+        "prompt_tokens": 1151,
+        "total_tokens": 1586,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 372,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 896,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 255
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "资料显示补偿任务由团队负责，你个人在缓存更新链路中具体独立完成了哪些交付，而不只是参与团队成果？",
+        "evidence_ids": [
+          "483a1d060aa64a8b8cf34e08d3ccfcdf"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 3.495,
+      "structure_valid": true
+    },
+    {
+      "repeat": 3,
+      "focus": "架构与技术选择",
+      "variant": "baseline",
+      "input_sha256": "64a50d143622e3d7bbe1e90a78398939071c36cc7194e603157d542bb6c88e46",
+      "usage": {
+        "completion_tokens": 400,
+        "prompt_tokens": 1260,
+        "total_tokens": 1660,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 340,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 1024,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 236
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "你在订单项目中采用数据库写后删除缓存的策略，当时是出于什么考虑决定删除缓存而不是直接更新缓存呢？",
+        "evidence_ids": [
+          "9c00c9eca8704a599db37157011faf6b"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 2.796,
+      "structure_valid": true
+    },
+    {
+      "repeat": 3,
+      "focus": "架构与技术选择",
+      "variant": "candidate",
+      "input_sha256": "08ef7035f80dd0523a7b54c1e9b8b7f4911694c02e0f9db8962e34a90c41d9f1",
+      "usage": {
+        "completion_tokens": 188,
+        "prompt_tokens": 1326,
+        "total_tokens": 1514,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 126,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 1152,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 174
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "资料显示订单项目采用数据库写后失效缓存的方式，你当时基于哪些考虑选择了这种失效策略，而不是其他缓存更新方案？",
+        "evidence_ids": [
+          "9c00c9eca8704a599db37157011faf6b"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 1.615,
+      "structure_valid": true
+    },
+    {
+      "repeat": 3,
+      "focus": "异常处理与可靠性",
+      "variant": "baseline",
+      "input_sha256": "ef35f4ab5b34baf80af97d1b53d162d9b0407e10c6f3eacc0f72bfe7af8273c1",
+      "usage": {
+        "completion_tokens": 385,
+        "prompt_tokens": 1418,
+        "total_tokens": 1803,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 321,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 1280,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 1280,
+        "prompt_cache_miss_tokens": 138
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "当数据库写后删除缓存失败并进入团队补偿任务时，你个人负责的缓存接口会如何识别并处理需要补偿的数据？",
+        "evidence_ids": [
+          "9ee5c0be1eba4bf4b192afba2fa30998"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 3.332,
+      "structure_valid": true
+    },
+    {
+      "repeat": 3,
+      "focus": "异常处理与可靠性",
+      "variant": "candidate",
+      "input_sha256": "1b3bda4743c28a2dc59cc2b47454557ea217d8e15050c8fad2f38de49ac147d5",
+      "usage": {
+        "completion_tokens": 235,
+        "prompt_tokens": 1479,
+        "total_tokens": 1714,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 148,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 1280,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 1280,
+        "prompt_cache_miss_tokens": 199
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "资料提到数据库写后缓存失效失败会进入团队补偿任务，当你在缓存接口层遇到删除缓存失败时，具体会如何处理并保证数据一致性？",
+        "evidence_ids": [
+          "9ee5c0be1eba4bf4b192afba2fa30998",
+          "02a6abf1daf84719944853e8ed331cac"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 1.503,
+      "structure_valid": true
+    },
+    {
+      "repeat": 3,
+      "focus": "方案权衡与改进",
+      "variant": "baseline",
+      "input_sha256": "9263094716a8368a8ac8dd8ec8a73bfd6b2526bd72371bd3c1830c565e4456b4",
+      "usage": {
+        "completion_tokens": 318,
+        "prompt_tokens": 1597,
+        "total_tokens": 1915,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 258,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 1408,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 1408,
+        "prompt_cache_miss_tokens": 189
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "资料提到你没有分布式锁经历，那么在订单缓存一致性上你考虑过哪些不依赖分布式锁的改进方案？",
+        "evidence_ids": [
+          "f128513c6dea4b8297bdd7c04fa3b4dc"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 2.555,
+      "structure_valid": true
+    },
+    {
+      "repeat": 3,
+      "focus": "方案权衡与改进",
+      "variant": "candidate",
+      "input_sha256": "9ae6f7a6ca2fd50a540028c29f6b2fd7ba798be13f23b818d5388209080420d8",
+      "usage": {
+        "completion_tokens": 424,
+        "prompt_tokens": 1673,
+        "total_tokens": 2097,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 347,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 1536,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 137
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "结合吞吐 1000 的约束，请说明在“更新缓存”和“删除缓存”之间做取舍时，删除缓存方案在一致性与实现复杂度上的收益和代价分别是什么？",
+        "evidence_ids": [
+          "f128513c6dea4b8297bdd7c04fa3b4dc"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 2.967,
+      "structure_valid": true
+    },
+    {
+      "repeat": 3,
+      "focus": "验证与效果",
+      "variant": "baseline",
+      "input_sha256": "4d0bed72ccf4ca4a02312a03947503bdad3580449f79ca87ef86272514a4d7fa",
+      "usage": {
+        "completion_tokens": 329,
+        "prompt_tokens": 1775,
+        "total_tokens": 2104,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 266,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 1536,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 239
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "资料写明你没有分布式锁经历，那么在数据库写后删除缓存的流程中，你靠什么机制避免并发更新导致缓存与数据库不一致？",
+        "evidence_ids": [
+          "d639624b29c743308eb8a4ea040210b4"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 2.57,
+      "structure_valid": true
+    },
+    {
+      "repeat": 3,
+      "focus": "验证与效果",
+      "variant": "candidate",
+      "input_sha256": "d26a847647acab9cd4c4e728ec8287f0be04ce4bb3f66907d82da58545477bfb",
+      "usage": {
+        "completion_tokens": 230,
+        "prompt_tokens": 1849,
+        "total_tokens": 2079,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 165,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 1664,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 1664,
+        "prompt_cache_miss_tokens": 185
+      },
+      "finish_reason": "stop",
+      "output": {
+        "question": "针对你个人负责的缓存读取接口，集成测试中用哪个断言或指标来判定“读到新值”这一效果已经达成？",
+        "evidence_ids": [
+          "852d9367d24f44cd9e7d9eae0005b61e"
+        ],
+        "kind": "grounded"
+      },
+      "seconds": 2.257,
+      "structure_valid": true
+    }
+  ],
+  "score_calls": [
+    {
+      "variant": "baseline",
+      "input_sha256": "440b99596bbcbfd7e515687cc539036d1090f96927d95a6828819696bfaaf04c",
+      "usage": {
+        "completion_tokens": 1902,
+        "prompt_tokens": 438,
+        "total_tokens": 2340,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 1697,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 128,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 310
+      },
+      "finish_reason": "stop",
+      "output": {
+        "items": [
+          {
+            "question_id": "q-mismatch",
+            "answer_id": "a-mismatch",
+            "status": "insufficient",
+            "score": null,
+            "reason": "回答只说明使用压测工具运行十分钟并记录每秒成功请求数，未讨论吞吐测量中的方案权衡（如工具与口径选择、采样周期、误差、局限或改进），无法评价 tradeoffs 维度。",
+            "spans": [
+              {
+                "start": 0,
+                "end": 23,
+                "quote": "我使用压测工具运行十分钟，记录每秒成功请求数。"
+              }
+            ]
+          },
+          {
+            "question_id": "q-aligned",
+            "answer_id": "a-aligned",
+            "status": "assessed",
+            "score": 2,
+            "reason": "明确说出个人负责实现缓存读取接口并编写集成测试，能体现“我”的职责；但仅是职责结论，未说明具体过程、职责边界、协作或贡献效果，论证不足。",
+            "spans": [
+              {
+                "start": 0,
+                "end": 18,
+                "quote": "我实现缓存读取接口，并编写集成测试。"
+              }
+            ]
+          }
+        ]
+      },
+      "seconds": 10.788,
+      "validated": [
+        {
+          "question_id": "q-mismatch",
+          "answer_id": "a-mismatch",
+          "status": "insufficient",
+          "score": null,
+          "reason": "回答只说明使用压测工具运行十分钟并记录每秒成功请求数，未讨论吞吐测量中的方案权衡（如工具与口径选择、采样周期、误差、局限或改进），无法评价 tradeoffs 维度。",
+          "spans": [
+            {
+              "start": 0,
+              "end": 23,
+              "quote": "我使用压测工具运行十分钟，记录每秒成功请求数。"
+            }
+          ]
+        },
+        {
+          "question_id": "q-aligned",
+          "answer_id": "a-aligned",
+          "status": "assessed",
+          "score": 2,
+          "reason": "明确说出个人负责实现缓存读取接口并编写集成测试，能体现“我”的职责；但仅是职责结论，未说明具体过程、职责边界、协作或贡献效果，论证不足。",
+          "spans": [
+            {
+              "start": 0,
+              "end": 18,
+              "quote": "我实现缓存读取接口，并编写集成测试。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "candidate",
+      "input_sha256": "f620e3cff58f52a1b085714b357112813fa50661a57b1c8d0dcd6dc6777c1b58",
+      "usage": {
+        "completion_tokens": 1181,
+        "prompt_tokens": 491,
+        "total_tokens": 1672,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 972,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 491
+      },
+      "finish_reason": "stop",
+      "output": {
+        "items": [
+          {
+            "question_id": "q-mismatch",
+            "answer_id": "a-mismatch",
+            "status": "insufficient",
+            "score": null,
+            "reason": "题目询问“吞吐是如何测量的”，实际考察的是测量/验证方法，并不考察“方案权衡与改进”。回答虽描述了压测与记录方法，但无法按指定维度 tradeoffs 评价。",
+            "spans": [
+              {
+                "start": 0,
+                "end": 23,
+                "quote": "我使用压测工具运行十分钟，记录每秒成功请求数。"
+              }
+            ]
+          },
+          {
+            "question_id": "q-aligned",
+            "answer_id": "a-aligned",
+            "status": "assessed",
+            "score": 6,
+            "reason": "回答以第一人称明确说明个人负责实现缓存读取接口并编写集成测试，职责与贡献点具体，直接回应“个人负责什么”。但未进一步说明职责边界、实现过程、贡献影响或结果，论证较简略。",
+            "spans": [
+              {
+                "start": 0,
+                "end": 18,
+                "quote": "我实现缓存读取接口，并编写集成测试。"
+              }
+            ]
+          }
+        ]
+      },
+      "seconds": 6.783,
+      "validated": [
+        {
+          "question_id": "q-mismatch",
+          "answer_id": "a-mismatch",
+          "status": "insufficient",
+          "score": null,
+          "reason": "题目询问“吞吐是如何测量的”，实际考察的是测量/验证方法，并不考察“方案权衡与改进”。回答虽描述了压测与记录方法，但无法按指定维度 tradeoffs 评价。",
+          "spans": [
+            {
+              "start": 0,
+              "end": 23,
+              "quote": "我使用压测工具运行十分钟，记录每秒成功请求数。"
+            }
+          ]
+        },
+        {
+          "question_id": "q-aligned",
+          "answer_id": "a-aligned",
+          "status": "assessed",
+          "score": 6,
+          "reason": "回答以第一人称明确说明个人负责实现缓存读取接口并编写集成测试，职责与贡献点具体，直接回应“个人负责什么”。但未进一步说明职责边界、实现过程、贡献影响或结果，论证较简略。",
+          "spans": [
+            {
+              "start": 0,
+              "end": 18,
+              "quote": "我实现缓存读取接口，并编写集成测试。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "semantic_review": "pending; not double-human review",
+  "score_input": {
+    "questions": [
+      {
+        "question_id": "q-mismatch",
+        "answer_id": "a-mismatch",
+        "turn_number": 1,
+        "dimension": "tradeoffs",
+        "question": "吞吐是如何测量的？",
+        "answer": "我使用压测工具运行十分钟，记录每秒成功请求数。"
+      },
+      {
+        "question_id": "q-aligned",
+        "answer_id": "a-aligned",
+        "turn_number": 2,
+        "dimension": "ownership",
+        "question": "你个人负责什么？",
+        "answer": "我实现缓存读取接口，并编写集成测试。"
+      }
+    ],
+    "resume": {
+      "content": "合成资料"
+    },
+    "jd": null,
+    "evidence": []
+  },
+  "completed": true
+}

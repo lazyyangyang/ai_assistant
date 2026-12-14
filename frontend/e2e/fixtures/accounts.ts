@@ -20,11 +20,11 @@ export async function login(page: Page, user: Awaited<ReturnType<typeof account>
 }
 export async function resumePage(page: Page) {
   await page.locator('a[href="/resume"]').first().click()
-  await expect(page.locator('input[type=file]')).toBeVisible()
+  await expect(page.locator('input[type=file]:visible')).toBeVisible()
 }
 export async function upload(page: Page, name: string) {
   const response = page.waitForResponse(r => r.url().endsWith('/api/resumes/upload'))
-  await page.locator('input[type=file]').setInputFiles({ name: `${name}.txt`, mimeType: 'text/plain', buffer: Buffer.from(`${name} resume React developer`) })
+  await page.locator('input[type=file]:visible').setInputFiles({ name: `${name}.txt`, mimeType: 'text/plain', buffer: Buffer.from(`${name} resume React developer`) })
   await page.getByRole('button', { name: '上传简历', exact: true }).click()
   const result = await response
   expect(result.status()).toBe(201)

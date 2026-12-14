@@ -51,3 +51,6 @@ class ChatMessage(Base):
     content: Mapped[str] = mapped_column(Text, default="")
 
     session: Mapped["ChatSession"] = relationship(back_populates="messages")
+    attachments: Mapped[list["ChatMessageAttachment"]] = relationship(  # noqa: F821
+        cascade="all, delete-orphan", order_by="ChatMessageAttachment.ordinal",
+    )

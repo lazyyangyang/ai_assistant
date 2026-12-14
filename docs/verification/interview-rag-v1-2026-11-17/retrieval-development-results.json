@@ -1,0 +1,5832 @@
+{
+  "dataset_version": "dev-retrieval-2026-11-17-v1",
+  "source_sha256": "4aa5eb925e50888967948fb43f6e8bef575ec991cdb71ee53144cd63c0178df2",
+  "label_status": "Synthetic development set; assistant labels, independent review pending; not formal acceptance",
+  "synthetic_only": true,
+  "source_manifest": [
+    {
+      "id": "orders",
+      "text_sha256": "8c443b137ac3451448934b8a348afb9a8148f8d45bb69d1b28262e58403431f8",
+      "segments": [
+        {
+          "id": "o1",
+          "ordinal": 0,
+          "page": null,
+          "section": "合成段落 1",
+          "text": "订单项目职责：候选人个人实现缓存读取接口和集成测试。数据库写入接口与补偿任务由团队其他成员负责，候选人没有参与补偿设计。"
+        },
+        {
+          "id": "o2",
+          "ordinal": 1,
+          "page": null,
+          "section": "合成段落 2",
+          "text": "订单读取路径：先查询 Redis，命中则返回；未命中时读取 MySQL，再将结果回填 Redis。缓存项过期时间为五分钟。"
+        },
+        {
+          "id": "o3",
+          "ordinal": 2,
+          "page": null,
+          "section": "合成段落 3",
+          "text": "订单更新链路：数据库事务提交后删除缓存键，下次读取时再回填新值。缓存删除失败不回滚已经提交的数据库事务。"
+        },
+        {
+          "id": "o4",
+          "ordinal": 3,
+          "page": null,
+          "section": "合成段落 4",
+          "text": "订单失败补偿：缓存删除失败后发送 Kafka 消息，由团队补偿消费者再次删除缓存。最多重试三次，每次间隔十秒；仍失败时告警并交由人工处理。"
+        },
+        {
+          "id": "o5",
+          "ordinal": 4,
+          "page": null,
+          "section": "合成段落 5",
+          "text": "订单验证：集成测试先写入旧值并预热缓存，再更新数据库并读取新值。另用故障注入模拟 Redis 删除失败，检查补偿消息和重试后读取结果。"
+        },
+        {
+          "id": "o6",
+          "ordinal": 5,
+          "page": null,
+          "section": "合成段落 6",
+          "text": "订单性能记录：在二百并发、持续十分钟的环境下，成功请求吞吐为每秒一千次，P95 延迟九十毫秒。记录不包含搜索项目的测试结果。"
+        },
+        {
+          "id": "o7",
+          "ordinal": 6,
+          "page": null,
+          "section": "合成段落 7",
+          "text": "订单方案取舍：对比写后更新缓存和写后删除缓存，团队采用删除策略以减少写路径耦合；代价是删除失败到补偿完成间可能读到旧值，并增加回源读取。"
+        },
+        {
+          "id": "o8",
+          "ordinal": 7,
+          "page": null,
+          "section": "合成段落 8",
+          "text": "订单能力边界：现有实现没有分布式锁、锁租约续期或 Kubernetes 自动扩缩容，资料只记录缓存读取、失效和团队补偿。"
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "text_sha256": "1cf7ea59afbdebaae044a21bfc617a822ee363b7d0b10fabc4de143ba75bcf56",
+      "segments": [
+        {
+          "id": "s1",
+          "ordinal": 0,
+          "page": null,
+          "section": "合成段落 1",
+          "text": "搜索项目职责：候选人负责商品搜索接口和中文分词配置，团队其他成员维护数据同步服务。该职责不属于订单缓存项目。"
+        },
+        {
+          "id": "s2",
+          "ordinal": 1,
+          "page": null,
+          "section": "合成段落 2",
+          "text": "搜索查询链路：商品标题写入 Elasticsearch 倒排索引，使用中文分词匹配关键词，按相关性排序返回商品列表。"
+        },
+        {
+          "id": "s3",
+          "ordinal": 2,
+          "page": null,
+          "section": "合成段落 3",
+          "text": "搜索缓存：热门搜索词及对应结果保存在 Redis，过期时间十分钟；热点词由每日查询次数统计产生。这里没有订单缓存删除补偿逻辑。"
+        },
+        {
+          "id": "s4",
+          "ordinal": 3,
+          "page": null,
+          "section": "合成段落 4",
+          "text": "搜索索引同步：监听 MySQL binlog，将商品变更事件推送到同步队列，再更新 Elasticsearch 文档；队列支持失败重放。"
+        },
+        {
+          "id": "s5",
+          "ordinal": 4,
+          "page": null,
+          "section": "合成段落 5",
+          "text": "搜索性能记录：在五十并发下，关键词查询吞吐每秒五百次，P95 延迟一百二十毫秒。此数字不代表订单服务性能。"
+        },
+        {
+          "id": "s6",
+          "ordinal": 5,
+          "page": null,
+          "section": "合成段落 6",
+          "text": "搜索一致性：商品数据库更新到搜索结果可见最多允许五秒延迟，通过积压长度告警和定时对账发现漏同步。"
+        },
+        {
+          "id": "s7",
+          "ordinal": 6,
+          "page": null,
+          "section": "合成段落 7",
+          "text": "搜索验证：维护二十组人工列出的关键词和预期商品，比较查询结果是否覆盖预期商品；另外测试中文同义词和空结果。"
+        },
+        {
+          "id": "s8",
+          "ordinal": 7,
+          "page": null,
+          "section": "合成段落 8",
+          "text": "搜索技术选择：对比 MySQL LIKE 和 Elasticsearch，后者支持中文分词与相关性排序，但要维护索引同步并接受短暂延迟。"
+        }
+      ]
+    },
+    {
+      "id": "payments",
+      "text_sha256": "6d2edc6c7f0f2b146a2872b1478211c7c9a9bd5445f8f6eb73ae49c74af102a9",
+      "segments": [
+        {
+          "id": "p1",
+          "ordinal": 0,
+          "page": null,
+          "section": "合成段落 1",
+          "text": "支付职责：候选人实现支付回调接收和校验，资金清算由独立团队维护，不能将清算成果归为候选人个人实现。"
+        },
+        {
+          "id": "p2",
+          "ordinal": 1,
+          "page": null,
+          "section": "合成段落 2",
+          "text": "支付幂等：回调以支付流水号作为唯一键，数据库唯一约束阻止重复入账，同一通知重复到达不会再次扣款。"
+        },
+        {
+          "id": "p3",
+          "ordinal": 2,
+          "page": null,
+          "section": "合成段落 3",
+          "text": "支付事务：订单状态和支付流水在一个数据库事务中更新；回调先校验签名和金额，再提交入账结果。"
+        },
+        {
+          "id": "p4",
+          "ordinal": 3,
+          "page": null,
+          "section": "合成段落 4",
+          "text": "支付补偿：上游超时会再次发送回调；本服务将处理失败记录到本地任务表，人工核对资金状态，不使用订单项目的 Kafka 删除缓存队列。"
+        },
+        {
+          "id": "p5",
+          "ordinal": 4,
+          "page": null,
+          "section": "合成段落 5",
+          "text": "支付退款：按原支付流水创建退款申请，提交支付渠道后轮询退款状态，失败申请需要人工复核。"
+        },
+        {
+          "id": "p6",
+          "ordinal": 5,
+          "page": null,
+          "section": "合成段落 6",
+          "text": "支付安全：校验回调的 RSA 签名、商户号、订单金额与通知时间窗口，拒绝签名不匹配和过期通知。"
+        },
+        {
+          "id": "p7",
+          "ordinal": 6,
+          "page": null,
+          "section": "合成段落 7",
+          "text": "支付测试：重复发送同一支付通知两次，断言数据库只有一条有效流水和一次状态变更；另测试金额错误、签名错误与事务回滚。"
+        },
+        {
+          "id": "p8",
+          "ordinal": 7,
+          "page": null,
+          "section": "合成段落 8",
+          "text": "支付性能记录：本地合成回调压测每秒八百次，只测接收与持久化，不包含银行清算和退款耗时。"
+        }
+      ]
+    },
+    {
+      "id": "orders-review",
+      "text_sha256": "b87d6eed892e90779ad6d56ec84b2b11a35fb1461ff22bc588c097bbcfa78dfb",
+      "segments": [
+        {
+          "id": "r1",
+          "ordinal": 0,
+          "page": null,
+          "section": "合成段落 1",
+          "text": "订单复盘材料：同一订单接口的成功请求吞吐写为每秒三千次，未给出并发数和测试时长；这与原记录每秒一千次不同，需要核对测试条件。"
+        },
+        {
+          "id": "r2",
+          "ordinal": 1,
+          "page": null,
+          "section": "合成段落 2",
+          "text": "订单复盘职责：材料称候选人独立设计补偿消费者；原职责清单称其没有参与补偿设计。两份材料描述冲突，不能自行认定其中任一版本正确。"
+        },
+        {
+          "id": "r3",
+          "ordinal": 2,
+          "page": null,
+          "section": "合成段落 3",
+          "text": "订单复盘更新流程：图示写成数据库提交后直接更新缓存内容；原实现记录写成删除缓存并等待下次读取回填，需要核对是否为不同版本。"
+        },
+        {
+          "id": "r4",
+          "ordinal": 3,
+          "page": null,
+          "section": "合成段落 4",
+          "text": "订单复盘验证：材料称只执行正常读写测试、没有故障注入；原验证记录包含模拟删除失败的补偿检查，需要确认覆盖范围。"
+        }
+      ]
+    }
+  ],
+  "model": "text-embedding-v4",
+  "dimensions": 1024,
+  "profile": {
+    "strategy": "source-slices-v1",
+    "version": "interview-v1",
+    "model": "text-embedding-v4",
+    "dimensions": 1024,
+    "chunk_characters": 1200,
+    "max_chunks": 512,
+    "input_bytes": 16000
+  },
+  "top_k": 5,
+  "production_min_score": 0.0,
+  "block_count": 28,
+  "calls": [
+    {
+      "stage": "source",
+      "count": 10,
+      "seconds": 0.982
+    },
+    {
+      "stage": "source",
+      "count": 10,
+      "seconds": 0.245
+    },
+    {
+      "stage": "source",
+      "count": 8,
+      "seconds": 0.256
+    },
+    {
+      "stage": "query",
+      "count": 10,
+      "seconds": 0.255
+    },
+    {
+      "stage": "query",
+      "count": 10,
+      "seconds": 0.293
+    },
+    {
+      "stage": "query",
+      "count": 8,
+      "seconds": 0.268
+    }
+  ],
+  "cases": [
+    {
+      "id": "DEV01",
+      "category": "term",
+      "project": "订单",
+      "scope": [
+        "orders"
+      ],
+      "focus": "Redis 缓存未命中时的读取路径",
+      "gold": [
+        {
+          "segment_id": "o2",
+          "quote": "读取 MySQL",
+          "start": 27,
+          "end": 35
+        }
+      ],
+      "query": {
+        "project": "订单",
+        "focus": "Redis 缓存未命中时的读取路径",
+        "jd": null,
+        "previous_question": null,
+        "answer": null,
+        "asked_topics": []
+      },
+      "gold_count": 1,
+      "hits_before_budget": 1,
+      "hits_after_budget": 1,
+      "recall": 1.0,
+      "top5": [
+        {
+          "ordinal": 1,
+          "text": "订单读取路径：先查询 Redis，命中则返回；未命中时读取 MySQL，再将结果回填 Redis。缓存项过期时间为五分钟。",
+          "text_hash": "9e9b8c730cba3d89bed051c685f2e2f153a48568f83011cd0730c73bb2c06457",
+          "sources": [
+            {
+              "segment_id": "o2",
+              "ordinal": 1,
+              "page": null,
+              "section": "合成段落 2",
+              "start": 0,
+              "end": 61
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.7436810226733713
+        },
+        {
+          "ordinal": 4,
+          "text": "订单验证：集成测试先写入旧值并预热缓存，再更新数据库并读取新值。另用故障注入模拟 Redis 删除失败，检查补偿消息和重试后读取结果。",
+          "text_hash": "c46c185786e7e09b901c95f859f356b85f241b928f154723137d741b3e599ceb",
+          "sources": [
+            {
+              "segment_id": "o5",
+              "ordinal": 4,
+              "page": null,
+              "section": "合成段落 5",
+              "start": 0,
+              "end": 67
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.6194956169294304
+        },
+        {
+          "ordinal": 0,
+          "text": "订单项目职责：候选人个人实现缓存读取接口和集成测试。数据库写入接口与补偿任务由团队其他成员负责，候选人没有参与补偿设计。",
+          "text_hash": "1d49e129b06a7b66e89b3171503fdf6b25c42a471cd3e57f2036b62b2ec9464c",
+          "sources": [
+            {
+              "segment_id": "o1",
+              "ordinal": 0,
+              "page": null,
+              "section": "合成段落 1",
+              "start": 0,
+              "end": 60
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.5775826254779398
+        },
+        {
+          "ordinal": 6,
+          "text": "订单方案取舍：对比写后更新缓存和写后删除缓存，团队采用删除策略以减少写路径耦合；代价是删除失败到补偿完成间可能读到旧值，并增加回源读取。",
+          "text_hash": "526262651298b385b71c2d3f65b26bf6ca95d9700e23d7cb832ef8c72b60cdf1",
+          "sources": [
+            {
+              "segment_id": "o7",
+              "ordinal": 6,
+              "page": null,
+              "section": "合成段落 7",
+              "start": 0,
+              "end": 68
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.5676077655553461
+        },
+        {
+          "ordinal": 2,
+          "text": "订单更新链路：数据库事务提交后删除缓存键，下次读取时再回填新值。缓存删除失败不回滚已经提交的数据库事务。",
+          "text_hash": "fdadb83c1fd35de321e83129ac3894bb8ff9e644d1eb9e723eb4abcccb11b4c7",
+          "sources": [
+            {
+              "segment_id": "o3",
+              "ordinal": 2,
+              "page": null,
+              "section": "合成段落 3",
+              "start": 0,
+              "end": 52
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.5659522230040318
+        }
+      ],
+      "candidates": [
+        {
+          "attachment_id": "orders",
+          "ordinal": 1,
+          "score": 0.7436810226733713
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 4,
+          "score": 0.6194956169294304
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 0,
+          "score": 0.5775826254779398
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 6,
+          "score": 0.5676077655553461
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 2,
+          "score": 0.5659522230040318
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 7,
+          "score": 0.5540799393763159
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 3,
+          "score": 0.539517454638079
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 5,
+          "score": 0.49766786900353277
+        }
+      ],
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4466,
+        "output_reserved": 2048,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "excluded_by_budget": []
+    },
+    {
+      "id": "DEV02",
+      "category": "term",
+      "project": "订单",
+      "scope": [
+        "orders"
+      ],
+      "focus": "缓存删除失败后的重试次数与间隔",
+      "gold": [
+        {
+          "segment_id": "o4",
+          "quote": "最多重试三次，每次间隔十秒",
+          "start": 41,
+          "end": 54
+        }
+      ],
+      "query": {
+        "project": "订单",
+        "focus": "缓存删除失败后的重试次数与间隔",
+        "jd": null,
+        "previous_question": null,
+        "answer": null,
+        "asked_topics": []
+      },
+      "gold_count": 1,
+      "hits_before_budget": 1,
+      "hits_after_budget": 1,
+      "recall": 1.0,
+      "top5": [
+        {
+          "ordinal": 3,
+          "text": "订单失败补偿：缓存删除失败后发送 Kafka 消息，由团队补偿消费者再次删除缓存。最多重试三次，每次间隔十秒；仍失败时告警并交由人工处理。",
+          "text_hash": "3f09c7df42cb25e2bae8955617c563891814a92d40953b88aac241df215a2815",
+          "sources": [
+            {
+              "segment_id": "o4",
+              "ordinal": 3,
+              "page": null,
+              "section": "合成段落 4",
+              "start": 0,
+              "end": 69
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.7845062984719041
+        },
+        {
+          "ordinal": 2,
+          "text": "订单更新链路：数据库事务提交后删除缓存键，下次读取时再回填新值。缓存删除失败不回滚已经提交的数据库事务。",
+          "text_hash": "fdadb83c1fd35de321e83129ac3894bb8ff9e644d1eb9e723eb4abcccb11b4c7",
+          "sources": [
+            {
+              "segment_id": "o3",
+              "ordinal": 2,
+              "page": null,
+              "section": "合成段落 3",
+              "start": 0,
+              "end": 52
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.702155872486256
+        },
+        {
+          "ordinal": 6,
+          "text": "订单方案取舍：对比写后更新缓存和写后删除缓存，团队采用删除策略以减少写路径耦合；代价是删除失败到补偿完成间可能读到旧值，并增加回源读取。",
+          "text_hash": "526262651298b385b71c2d3f65b26bf6ca95d9700e23d7cb832ef8c72b60cdf1",
+          "sources": [
+            {
+              "segment_id": "o7",
+              "ordinal": 6,
+              "page": null,
+              "section": "合成段落 7",
+              "start": 0,
+              "end": 68
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.6923814306131894
+        },
+        {
+          "ordinal": 4,
+          "text": "订单验证：集成测试先写入旧值并预热缓存，再更新数据库并读取新值。另用故障注入模拟 Redis 删除失败，检查补偿消息和重试后读取结果。",
+          "text_hash": "c46c185786e7e09b901c95f859f356b85f241b928f154723137d741b3e599ceb",
+          "sources": [
+            {
+              "segment_id": "o5",
+              "ordinal": 4,
+              "page": null,
+              "section": "合成段落 5",
+              "start": 0,
+              "end": 67
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.6500496194287045
+        },
+        {
+          "ordinal": 7,
+          "text": "订单能力边界：现有实现没有分布式锁、锁租约续期或 Kubernetes 自动扩缩容，资料只记录缓存读取、失效和团队补偿。",
+          "text_hash": "12400adf1570baeb686f4eeaa23e7ffd36ba73794b8a646698618d408067ddb3",
+          "sources": [
+            {
+              "segment_id": "o8",
+              "ordinal": 7,
+              "page": null,
+              "section": "合成段落 8",
+              "start": 0,
+              "end": 60
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.6393031289614285
+        }
+      ],
+      "candidates": [
+        {
+          "attachment_id": "orders",
+          "ordinal": 3,
+          "score": 0.7845062984719041
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 2,
+          "score": 0.702155872486256
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 6,
+          "score": 0.6923814306131894
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 4,
+          "score": 0.6500496194287045
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 7,
+          "score": 0.6393031289614285
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 1,
+          "score": 0.6288452084536945
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 0,
+          "score": 0.5621398756677543
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 5,
+          "score": 0.5311843259473097
+        }
+      ],
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4493,
+        "output_reserved": 2048,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "excluded_by_budget": []
+    },
+    {
+      "id": "DEV03",
+      "category": "term",
+      "project": "搜索",
+      "scope": [
+        "search"
+      ],
+      "focus": "binlog 更新 Elasticsearch 的同步链路",
+      "gold": [
+        {
+          "segment_id": "s4",
+          "quote": "监听 MySQL binlog",
+          "start": 7,
+          "end": 22
+        }
+      ],
+      "query": {
+        "project": "搜索",
+        "focus": "binlog 更新 Elasticsearch 的同步链路",
+        "jd": null,
+        "previous_question": null,
+        "answer": null,
+        "asked_topics": []
+      },
+      "gold_count": 1,
+      "hits_before_budget": 1,
+      "hits_after_budget": 1,
+      "recall": 1.0,
+      "top5": [
+        {
+          "ordinal": 3,
+          "text": "搜索索引同步：监听 MySQL binlog，将商品变更事件推送到同步队列，再更新 Elasticsearch 文档；队列支持失败重放。",
+          "text_hash": "36d442b53b0cffe0adc684fc495f7ac5b7bd355bcda73effcdbfb0f1fd749bef",
+          "sources": [
+            {
+              "segment_id": "s4",
+              "ordinal": 3,
+              "page": null,
+              "section": "合成段落 4",
+              "start": 0,
+              "end": 68
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.71091006422819
+        },
+        {
+          "ordinal": 7,
+          "text": "搜索技术选择：对比 MySQL LIKE 和 Elasticsearch，后者支持中文分词与相关性排序，但要维护索引同步并接受短暂延迟。",
+          "text_hash": "b87a6576502d86e5b50d610995d84801808a7bb87e6bb9ce2eb478f70ffaaacc",
+          "sources": [
+            {
+              "segment_id": "s8",
+              "ordinal": 7,
+              "page": null,
+              "section": "合成段落 8",
+              "start": 0,
+              "end": 68
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.5339572041155145
+        },
+        {
+          "ordinal": 1,
+          "text": "搜索查询链路：商品标题写入 Elasticsearch 倒排索引，使用中文分词匹配关键词，按相关性排序返回商品列表。",
+          "text_hash": "420092aebfae69c1de373fb9120dd8ef767be4f958a40c69e07d47d1aa31b2d6",
+          "sources": [
+            {
+              "segment_id": "s2",
+              "ordinal": 1,
+              "page": null,
+              "section": "合成段落 2",
+              "start": 0,
+              "end": 58
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.511111232584309
+        },
+        {
+          "ordinal": 5,
+          "text": "搜索一致性：商品数据库更新到搜索结果可见最多允许五秒延迟，通过积压长度告警和定时对账发现漏同步。",
+          "text_hash": "31cf4f993cc8d592274ef05abdcc1ebb0c76e78138340b62e870dc7e6248774a",
+          "sources": [
+            {
+              "segment_id": "s6",
+              "ordinal": 5,
+              "page": null,
+              "section": "合成段落 6",
+              "start": 0,
+              "end": 48
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.43472018248520866
+        },
+        {
+          "ordinal": 0,
+          "text": "搜索项目职责：候选人负责商品搜索接口和中文分词配置，团队其他成员维护数据同步服务。该职责不属于订单缓存项目。",
+          "text_hash": "5f69c4e67543e9981094decc909782488dc7c3838e1482f380a3a332af76d1f4",
+          "sources": [
+            {
+              "segment_id": "s1",
+              "ordinal": 0,
+              "page": null,
+              "section": "合成段落 1",
+              "start": 0,
+              "end": 54
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.40920697032073255
+        }
+      ],
+      "candidates": [
+        {
+          "attachment_id": "search",
+          "ordinal": 3,
+          "score": 0.71091006422819
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 7,
+          "score": 0.5339572041155145
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 1,
+          "score": 0.511111232584309
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 5,
+          "score": 0.43472018248520866
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 0,
+          "score": 0.40920697032073255
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 2,
+          "score": 0.35538551753240333
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 6,
+          "score": 0.3534031395339534
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 4,
+          "score": 0.3514375441632141
+        }
+      ],
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4345,
+        "output_reserved": 2048,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "excluded_by_budget": []
+    },
+    {
+      "id": "DEV04",
+      "category": "term",
+      "project": "支付",
+      "scope": [
+        "payments"
+      ],
+      "focus": "支付回调的幂等唯一键",
+      "gold": [
+        {
+          "segment_id": "p2",
+          "quote": "支付流水号作为唯一键",
+          "start": 8,
+          "end": 18
+        }
+      ],
+      "query": {
+        "project": "支付",
+        "focus": "支付回调的幂等唯一键",
+        "jd": null,
+        "previous_question": null,
+        "answer": null,
+        "asked_topics": []
+      },
+      "gold_count": 1,
+      "hits_before_budget": 1,
+      "hits_after_budget": 1,
+      "recall": 1.0,
+      "top5": [
+        {
+          "ordinal": 1,
+          "text": "支付幂等：回调以支付流水号作为唯一键，数据库唯一约束阻止重复入账，同一通知重复到达不会再次扣款。",
+          "text_hash": "fe0aa6d55e3d0ae33c59ca3a583a34575f57d569148845ddb6ba9eeefe86311c",
+          "sources": [
+            {
+              "segment_id": "p2",
+              "ordinal": 1,
+              "page": null,
+              "section": "合成段落 2",
+              "start": 0,
+              "end": 48
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.7963335938233642
+        },
+        {
+          "ordinal": 2,
+          "text": "支付事务：订单状态和支付流水在一个数据库事务中更新；回调先校验签名和金额，再提交入账结果。",
+          "text_hash": "3b10a38beb3575bc1db4044131b17acdca618848672806589700f40883c9f9b1",
+          "sources": [
+            {
+              "segment_id": "p3",
+              "ordinal": 2,
+              "page": null,
+              "section": "合成段落 3",
+              "start": 0,
+              "end": 45
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.6780637900744818
+        },
+        {
+          "ordinal": 5,
+          "text": "支付安全：校验回调的 RSA 签名、商户号、订单金额与通知时间窗口，拒绝签名不匹配和过期通知。",
+          "text_hash": "6c0998d92073260c6d9eb4152ed2ea01fc146c7c674f1b0c095cc85c48402cde",
+          "sources": [
+            {
+              "segment_id": "p6",
+              "ordinal": 5,
+              "page": null,
+              "section": "合成段落 6",
+              "start": 0,
+              "end": 47
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.625218733260617
+        },
+        {
+          "ordinal": 6,
+          "text": "支付测试：重复发送同一支付通知两次，断言数据库只有一条有效流水和一次状态变更；另测试金额错误、签名错误与事务回滚。",
+          "text_hash": "5d98a9df82a5d0fff26fc57525a641dce1346d4010d245c407443927ceef5bb4",
+          "sources": [
+            {
+              "segment_id": "p7",
+              "ordinal": 6,
+              "page": null,
+              "section": "合成段落 7",
+              "start": 0,
+              "end": 57
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.6239833178890006
+        },
+        {
+          "ordinal": 0,
+          "text": "支付职责：候选人实现支付回调接收和校验，资金清算由独立团队维护，不能将清算成果归为候选人个人实现。",
+          "text_hash": "214fcf47a7647a8002af1d23b5cd2bee8c31236c22eb634d5de0eb515acef57a",
+          "sources": [
+            {
+              "segment_id": "p1",
+              "ordinal": 0,
+              "page": null,
+              "section": "合成段落 1",
+              "start": 0,
+              "end": 49
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.6058646718077669
+        }
+      ],
+      "candidates": [
+        {
+          "attachment_id": "payments",
+          "ordinal": 1,
+          "score": 0.7963335938233642
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 2,
+          "score": 0.6780637900744818
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 5,
+          "score": 0.625218733260617
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 6,
+          "score": 0.6239833178890006
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 0,
+          "score": 0.6058646718077669
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 3,
+          "score": 0.6001367747421418
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 4,
+          "score": 0.5677945913159431
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 7,
+          "score": 0.555807206384855
+        }
+      ],
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4330,
+        "output_reserved": 2048,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "excluded_by_budget": []
+    },
+    {
+      "id": "DEV05",
+      "category": "term",
+      "project": "支付",
+      "scope": [
+        "payments"
+      ],
+      "focus": "RSA 签名与金额校验",
+      "gold": [
+        {
+          "segment_id": "p6",
+          "quote": "RSA 签名、商户号、订单金额",
+          "start": 11,
+          "end": 26
+        }
+      ],
+      "query": {
+        "project": "支付",
+        "focus": "RSA 签名与金额校验",
+        "jd": null,
+        "previous_question": null,
+        "answer": null,
+        "asked_topics": []
+      },
+      "gold_count": 1,
+      "hits_before_budget": 1,
+      "hits_after_budget": 1,
+      "recall": 1.0,
+      "top5": [
+        {
+          "ordinal": 5,
+          "text": "支付安全：校验回调的 RSA 签名、商户号、订单金额与通知时间窗口，拒绝签名不匹配和过期通知。",
+          "text_hash": "6c0998d92073260c6d9eb4152ed2ea01fc146c7c674f1b0c095cc85c48402cde",
+          "sources": [
+            {
+              "segment_id": "p6",
+              "ordinal": 5,
+              "page": null,
+              "section": "合成段落 6",
+              "start": 0,
+              "end": 47
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.6942131186186118
+        },
+        {
+          "ordinal": 2,
+          "text": "支付事务：订单状态和支付流水在一个数据库事务中更新；回调先校验签名和金额，再提交入账结果。",
+          "text_hash": "3b10a38beb3575bc1db4044131b17acdca618848672806589700f40883c9f9b1",
+          "sources": [
+            {
+              "segment_id": "p3",
+              "ordinal": 2,
+              "page": null,
+              "section": "合成段落 3",
+              "start": 0,
+              "end": 45
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.5955556924159183
+        },
+        {
+          "ordinal": 6,
+          "text": "支付测试：重复发送同一支付通知两次，断言数据库只有一条有效流水和一次状态变更；另测试金额错误、签名错误与事务回滚。",
+          "text_hash": "5d98a9df82a5d0fff26fc57525a641dce1346d4010d245c407443927ceef5bb4",
+          "sources": [
+            {
+              "segment_id": "p7",
+              "ordinal": 6,
+              "page": null,
+              "section": "合成段落 7",
+              "start": 0,
+              "end": 57
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.5662998251390122
+        },
+        {
+          "ordinal": 0,
+          "text": "支付职责：候选人实现支付回调接收和校验，资金清算由独立团队维护，不能将清算成果归为候选人个人实现。",
+          "text_hash": "214fcf47a7647a8002af1d23b5cd2bee8c31236c22eb634d5de0eb515acef57a",
+          "sources": [
+            {
+              "segment_id": "p1",
+              "ordinal": 0,
+              "page": null,
+              "section": "合成段落 1",
+              "start": 0,
+              "end": 49
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.5372204044592478
+        },
+        {
+          "ordinal": 1,
+          "text": "支付幂等：回调以支付流水号作为唯一键，数据库唯一约束阻止重复入账，同一通知重复到达不会再次扣款。",
+          "text_hash": "fe0aa6d55e3d0ae33c59ca3a583a34575f57d569148845ddb6ba9eeefe86311c",
+          "sources": [
+            {
+              "segment_id": "p2",
+              "ordinal": 1,
+              "page": null,
+              "section": "合成段落 2",
+              "start": 0,
+              "end": 48
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.5020860122539065
+        }
+      ],
+      "candidates": [
+        {
+          "attachment_id": "payments",
+          "ordinal": 5,
+          "score": 0.6942131186186118
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 2,
+          "score": 0.5955556924159183
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 6,
+          "score": 0.5662998251390122
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 0,
+          "score": 0.5372204044592478
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 1,
+          "score": 0.5020860122539065
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 7,
+          "score": 0.46898117823049534
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 4,
+          "score": 0.4452618428423148
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 3,
+          "score": 0.42087990373537293
+        }
+      ],
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4326,
+        "output_reserved": 2048,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "excluded_by_budget": []
+    },
+    {
+      "id": "DEV06",
+      "category": "term",
+      "project": "订单",
+      "scope": [
+        "orders"
+      ],
+      "focus": "订单吞吐和 P95 的测试环境",
+      "gold": [
+        {
+          "segment_id": "o6",
+          "quote": "二百并发、持续十分钟",
+          "start": 8,
+          "end": 18
+        }
+      ],
+      "query": {
+        "project": "订单",
+        "focus": "订单吞吐和 P95 的测试环境",
+        "jd": null,
+        "previous_question": null,
+        "answer": null,
+        "asked_topics": []
+      },
+      "gold_count": 1,
+      "hits_before_budget": 1,
+      "hits_after_budget": 1,
+      "recall": 1.0,
+      "top5": [
+        {
+          "ordinal": 5,
+          "text": "订单性能记录：在二百并发、持续十分钟的环境下，成功请求吞吐为每秒一千次，P95 延迟九十毫秒。记录不包含搜索项目的测试结果。",
+          "text_hash": "7212879fb1cd25169d0b7018129e659799eb12be4360adb8ed1f7c2cecca912c",
+          "sources": [
+            {
+              "segment_id": "o6",
+              "ordinal": 5,
+              "page": null,
+              "section": "合成段落 6",
+              "start": 0,
+              "end": 62
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.709960259467206
+        },
+        {
+          "ordinal": 0,
+          "text": "订单项目职责：候选人个人实现缓存读取接口和集成测试。数据库写入接口与补偿任务由团队其他成员负责，候选人没有参与补偿设计。",
+          "text_hash": "1d49e129b06a7b66e89b3171503fdf6b25c42a471cd3e57f2036b62b2ec9464c",
+          "sources": [
+            {
+              "segment_id": "o1",
+              "ordinal": 0,
+              "page": null,
+              "section": "合成段落 1",
+              "start": 0,
+              "end": 60
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.516428777482199
+        },
+        {
+          "ordinal": 4,
+          "text": "订单验证：集成测试先写入旧值并预热缓存，再更新数据库并读取新值。另用故障注入模拟 Redis 删除失败，检查补偿消息和重试后读取结果。",
+          "text_hash": "c46c185786e7e09b901c95f859f356b85f241b928f154723137d741b3e599ceb",
+          "sources": [
+            {
+              "segment_id": "o5",
+              "ordinal": 4,
+              "page": null,
+              "section": "合成段落 5",
+              "start": 0,
+              "end": 67
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.48906364683876963
+        },
+        {
+          "ordinal": 7,
+          "text": "订单能力边界：现有实现没有分布式锁、锁租约续期或 Kubernetes 自动扩缩容，资料只记录缓存读取、失效和团队补偿。",
+          "text_hash": "12400adf1570baeb686f4eeaa23e7ffd36ba73794b8a646698618d408067ddb3",
+          "sources": [
+            {
+              "segment_id": "o8",
+              "ordinal": 7,
+              "page": null,
+              "section": "合成段落 8",
+              "start": 0,
+              "end": 60
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.48653608645042673
+        },
+        {
+          "ordinal": 1,
+          "text": "订单读取路径：先查询 Redis，命中则返回；未命中时读取 MySQL，再将结果回填 Redis。缓存项过期时间为五分钟。",
+          "text_hash": "9e9b8c730cba3d89bed051c685f2e2f153a48568f83011cd0730c73bb2c06457",
+          "sources": [
+            {
+              "segment_id": "o2",
+              "ordinal": 1,
+              "page": null,
+              "section": "合成段落 2",
+              "start": 0,
+              "end": 61
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.4473603305332911
+        }
+      ],
+      "candidates": [
+        {
+          "attachment_id": "orders",
+          "ordinal": 5,
+          "score": 0.709960259467206
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 0,
+          "score": 0.516428777482199
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 4,
+          "score": 0.48906364683876963
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 7,
+          "score": 0.48653608645042673
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 1,
+          "score": 0.4473603305332911
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 6,
+          "score": 0.4384507965809331
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 2,
+          "score": 0.4228415959765114
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 3,
+          "score": 0.40943292301844664
+        }
+      ],
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4436,
+        "output_reserved": 2048,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "excluded_by_budget": []
+    },
+    {
+      "id": "DEV07",
+      "category": "paraphrase",
+      "project": "订单",
+      "scope": [
+        "orders"
+      ],
+      "focus": "写库成功但旧数据还留在加速层时，系统怎样补救",
+      "gold": [
+        {
+          "segment_id": "o3",
+          "quote": "数据库事务提交后删除缓存键",
+          "start": 7,
+          "end": 20
+        },
+        {
+          "segment_id": "o4",
+          "quote": "由团队补偿消费者再次删除缓存",
+          "start": 26,
+          "end": 40
+        }
+      ],
+      "query": {
+        "project": "订单",
+        "focus": "写库成功但旧数据还留在加速层时，系统怎样补救",
+        "jd": null,
+        "previous_question": null,
+        "answer": null,
+        "asked_topics": []
+      },
+      "gold_count": 2,
+      "hits_before_budget": 2,
+      "hits_after_budget": 2,
+      "recall": 1.0,
+      "top5": [
+        {
+          "ordinal": 6,
+          "text": "订单方案取舍：对比写后更新缓存和写后删除缓存，团队采用删除策略以减少写路径耦合；代价是删除失败到补偿完成间可能读到旧值，并增加回源读取。",
+          "text_hash": "526262651298b385b71c2d3f65b26bf6ca95d9700e23d7cb832ef8c72b60cdf1",
+          "sources": [
+            {
+              "segment_id": "o7",
+              "ordinal": 6,
+              "page": null,
+              "section": "合成段落 7",
+              "start": 0,
+              "end": 68
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.6111051294633926
+        },
+        {
+          "ordinal": 4,
+          "text": "订单验证：集成测试先写入旧值并预热缓存，再更新数据库并读取新值。另用故障注入模拟 Redis 删除失败，检查补偿消息和重试后读取结果。",
+          "text_hash": "c46c185786e7e09b901c95f859f356b85f241b928f154723137d741b3e599ceb",
+          "sources": [
+            {
+              "segment_id": "o5",
+              "ordinal": 4,
+              "page": null,
+              "section": "合成段落 5",
+              "start": 0,
+              "end": 67
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.6077051459557059
+        },
+        {
+          "ordinal": 2,
+          "text": "订单更新链路：数据库事务提交后删除缓存键，下次读取时再回填新值。缓存删除失败不回滚已经提交的数据库事务。",
+          "text_hash": "fdadb83c1fd35de321e83129ac3894bb8ff9e644d1eb9e723eb4abcccb11b4c7",
+          "sources": [
+            {
+              "segment_id": "o3",
+              "ordinal": 2,
+              "page": null,
+              "section": "合成段落 3",
+              "start": 0,
+              "end": 52
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.5832528811626959
+        },
+        {
+          "ordinal": 3,
+          "text": "订单失败补偿：缓存删除失败后发送 Kafka 消息，由团队补偿消费者再次删除缓存。最多重试三次，每次间隔十秒；仍失败时告警并交由人工处理。",
+          "text_hash": "3f09c7df42cb25e2bae8955617c563891814a92d40953b88aac241df215a2815",
+          "sources": [
+            {
+              "segment_id": "o4",
+              "ordinal": 3,
+              "page": null,
+              "section": "合成段落 4",
+              "start": 0,
+              "end": 69
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.5583339463540312
+        },
+        {
+          "ordinal": 0,
+          "text": "订单项目职责：候选人个人实现缓存读取接口和集成测试。数据库写入接口与补偿任务由团队其他成员负责，候选人没有参与补偿设计。",
+          "text_hash": "1d49e129b06a7b66e89b3171503fdf6b25c42a471cd3e57f2036b62b2ec9464c",
+          "sources": [
+            {
+              "segment_id": "o1",
+              "ordinal": 0,
+              "page": null,
+              "section": "合成段落 1",
+              "start": 0,
+              "end": 60
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.5353182965201417
+        }
+      ],
+      "candidates": [
+        {
+          "attachment_id": "orders",
+          "ordinal": 6,
+          "score": 0.6111051294633926
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 4,
+          "score": 0.6077051459557059
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 2,
+          "score": 0.5832528811626959
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 3,
+          "score": 0.5583339463540312
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 0,
+          "score": 0.5353182965201417
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 1,
+          "score": 0.5291500935916418
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 7,
+          "score": 0.5167891894380562
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 5,
+          "score": 0.48223076418837135
+        }
+      ],
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4539,
+        "output_reserved": 2048,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "excluded_by_budget": []
+    },
+    {
+      "id": "DEV08",
+      "category": "paraphrase",
+      "project": "订单",
+      "scope": [
+        "orders"
+      ],
+      "focus": "为减少写入链路关联而采用的方案付出了什么代价",
+      "gold": [
+        {
+          "segment_id": "o7",
+          "quote": "减少写路径耦合",
+          "start": 32,
+          "end": 39
+        },
+        {
+          "segment_id": "o7",
+          "quote": "可能读到旧值，并增加回源读取",
+          "start": 53,
+          "end": 67
+        }
+      ],
+      "query": {
+        "project": "订单",
+        "focus": "为减少写入链路关联而采用的方案付出了什么代价",
+        "jd": null,
+        "previous_question": null,
+        "answer": null,
+        "asked_topics": []
+      },
+      "gold_count": 2,
+      "hits_before_budget": 2,
+      "hits_after_budget": 2,
+      "recall": 1.0,
+      "top5": [
+        {
+          "ordinal": 6,
+          "text": "订单方案取舍：对比写后更新缓存和写后删除缓存，团队采用删除策略以减少写路径耦合；代价是删除失败到补偿完成间可能读到旧值，并增加回源读取。",
+          "text_hash": "526262651298b385b71c2d3f65b26bf6ca95d9700e23d7cb832ef8c72b60cdf1",
+          "sources": [
+            {
+              "segment_id": "o7",
+              "ordinal": 6,
+              "page": null,
+              "section": "合成段落 7",
+              "start": 0,
+              "end": 68
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.6290571588539667
+        },
+        {
+          "ordinal": 2,
+          "text": "订单更新链路：数据库事务提交后删除缓存键，下次读取时再回填新值。缓存删除失败不回滚已经提交的数据库事务。",
+          "text_hash": "fdadb83c1fd35de321e83129ac3894bb8ff9e644d1eb9e723eb4abcccb11b4c7",
+          "sources": [
+            {
+              "segment_id": "o3",
+              "ordinal": 2,
+              "page": null,
+              "section": "合成段落 3",
+              "start": 0,
+              "end": 52
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.5672991786328206
+        },
+        {
+          "ordinal": 0,
+          "text": "订单项目职责：候选人个人实现缓存读取接口和集成测试。数据库写入接口与补偿任务由团队其他成员负责，候选人没有参与补偿设计。",
+          "text_hash": "1d49e129b06a7b66e89b3171503fdf6b25c42a471cd3e57f2036b62b2ec9464c",
+          "sources": [
+            {
+              "segment_id": "o1",
+              "ordinal": 0,
+              "page": null,
+              "section": "合成段落 1",
+              "start": 0,
+              "end": 60
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.5515548084541356
+        },
+        {
+          "ordinal": 4,
+          "text": "订单验证：集成测试先写入旧值并预热缓存，再更新数据库并读取新值。另用故障注入模拟 Redis 删除失败，检查补偿消息和重试后读取结果。",
+          "text_hash": "c46c185786e7e09b901c95f859f356b85f241b928f154723137d741b3e599ceb",
+          "sources": [
+            {
+              "segment_id": "o5",
+              "ordinal": 4,
+              "page": null,
+              "section": "合成段落 5",
+              "start": 0,
+              "end": 67
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.5260495251708869
+        },
+        {
+          "ordinal": 7,
+          "text": "订单能力边界：现有实现没有分布式锁、锁租约续期或 Kubernetes 自动扩缩容，资料只记录缓存读取、失效和团队补偿。",
+          "text_hash": "12400adf1570baeb686f4eeaa23e7ffd36ba73794b8a646698618d408067ddb3",
+          "sources": [
+            {
+              "segment_id": "o8",
+              "ordinal": 7,
+              "page": null,
+              "section": "合成段落 8",
+              "start": 0,
+              "end": 60
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.5139398410149493
+        }
+      ],
+      "candidates": [
+        {
+          "attachment_id": "orders",
+          "ordinal": 6,
+          "score": 0.6290571588539667
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 2,
+          "score": 0.5672991786328206
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 0,
+          "score": 0.5515548084541356
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 4,
+          "score": 0.5260495251708869
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 7,
+          "score": 0.5139398410149493
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 3,
+          "score": 0.46447314659432737
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 1,
+          "score": 0.4601351641213053
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 5,
+          "score": 0.44091902501634056
+        }
+      ],
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4502,
+        "output_reserved": 2048,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "excluded_by_budget": []
+    },
+    {
+      "id": "DEV09",
+      "category": "paraphrase",
+      "project": "搜索",
+      "scope": [
+        "search"
+      ],
+      "focus": "商品已经改好了但查询页面还没看到变化，容忍多久以及怎么发现漏数据",
+      "gold": [
+        {
+          "segment_id": "s6",
+          "quote": "最多允许五秒延迟",
+          "start": 20,
+          "end": 28
+        },
+        {
+          "segment_id": "s6",
+          "quote": "定时对账发现漏同步",
+          "start": 38,
+          "end": 47
+        }
+      ],
+      "query": {
+        "project": "搜索",
+        "focus": "商品已经改好了但查询页面还没看到变化，容忍多久以及怎么发现漏数据",
+        "jd": null,
+        "previous_question": null,
+        "answer": null,
+        "asked_topics": []
+      },
+      "gold_count": 2,
+      "hits_before_budget": 2,
+      "hits_after_budget": 2,
+      "recall": 1.0,
+      "top5": [
+        {
+          "ordinal": 5,
+          "text": "搜索一致性：商品数据库更新到搜索结果可见最多允许五秒延迟，通过积压长度告警和定时对账发现漏同步。",
+          "text_hash": "31cf4f993cc8d592274ef05abdcc1ebb0c76e78138340b62e870dc7e6248774a",
+          "sources": [
+            {
+              "segment_id": "s6",
+              "ordinal": 5,
+              "page": null,
+              "section": "合成段落 6",
+              "start": 0,
+              "end": 48
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.7158208073355894
+        },
+        {
+          "ordinal": 6,
+          "text": "搜索验证：维护二十组人工列出的关键词和预期商品，比较查询结果是否覆盖预期商品；另外测试中文同义词和空结果。",
+          "text_hash": "7694e069bc0dada5b5db20d0208bf22672450dc2a2ac60c46ef81f317914d952",
+          "sources": [
+            {
+              "segment_id": "s7",
+              "ordinal": 6,
+              "page": null,
+              "section": "合成段落 7",
+              "start": 0,
+              "end": 53
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.5831401703533707
+        },
+        {
+          "ordinal": 3,
+          "text": "搜索索引同步：监听 MySQL binlog，将商品变更事件推送到同步队列，再更新 Elasticsearch 文档；队列支持失败重放。",
+          "text_hash": "36d442b53b0cffe0adc684fc495f7ac5b7bd355bcda73effcdbfb0f1fd749bef",
+          "sources": [
+            {
+              "segment_id": "s4",
+              "ordinal": 3,
+              "page": null,
+              "section": "合成段落 4",
+              "start": 0,
+              "end": 68
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.5683412045683107
+        },
+        {
+          "ordinal": 4,
+          "text": "搜索性能记录：在五十并发下，关键词查询吞吐每秒五百次，P95 延迟一百二十毫秒。此数字不代表订单服务性能。",
+          "text_hash": "12590f8b1a760bf696f411e43e207078c656b5b275f451179bf9da5aa2a4f5d1",
+          "sources": [
+            {
+              "segment_id": "s5",
+              "ordinal": 4,
+              "page": null,
+              "section": "合成段落 5",
+              "start": 0,
+              "end": 53
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.544037339547757
+        },
+        {
+          "ordinal": 2,
+          "text": "搜索缓存：热门搜索词及对应结果保存在 Redis，过期时间十分钟；热点词由每日查询次数统计产生。这里没有订单缓存删除补偿逻辑。",
+          "text_hash": "df56270d4ebd8b68a4ae92de3bf511989c3e5bbcf2e58d09a9876f2297dcb53d",
+          "sources": [
+            {
+              "segment_id": "s3",
+              "ordinal": 2,
+              "page": null,
+              "section": "合成段落 3",
+              "start": 0,
+              "end": 63
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.5329556528587994
+        }
+      ],
+      "candidates": [
+        {
+          "attachment_id": "search",
+          "ordinal": 5,
+          "score": 0.7158208073355894
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 6,
+          "score": 0.5831401703533707
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 3,
+          "score": 0.5683412045683107
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 4,
+          "score": 0.544037339547757
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 2,
+          "score": 0.5329556528587994
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 1,
+          "score": 0.5230155627461109
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 0,
+          "score": 0.49534348277239393
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 7,
+          "score": 0.4801119146630417
+        }
+      ],
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4427,
+        "output_reserved": 2048,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "excluded_by_budget": []
+    },
+    {
+      "id": "DEV10",
+      "category": "paraphrase",
+      "project": "支付",
+      "scope": [
+        "payments"
+      ],
+      "focus": "相同扣款通知多送了一遍会不会记两笔账",
+      "gold": [
+        {
+          "segment_id": "p2",
+          "quote": "数据库唯一约束阻止重复入账",
+          "start": 19,
+          "end": 32
+        }
+      ],
+      "query": {
+        "project": "支付",
+        "focus": "相同扣款通知多送了一遍会不会记两笔账",
+        "jd": null,
+        "previous_question": null,
+        "answer": null,
+        "asked_topics": []
+      },
+      "gold_count": 1,
+      "hits_before_budget": 1,
+      "hits_after_budget": 1,
+      "recall": 1.0,
+      "top5": [
+        {
+          "ordinal": 1,
+          "text": "支付幂等：回调以支付流水号作为唯一键，数据库唯一约束阻止重复入账，同一通知重复到达不会再次扣款。",
+          "text_hash": "fe0aa6d55e3d0ae33c59ca3a583a34575f57d569148845ddb6ba9eeefe86311c",
+          "sources": [
+            {
+              "segment_id": "p2",
+              "ordinal": 1,
+              "page": null,
+              "section": "合成段落 2",
+              "start": 0,
+              "end": 48
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.6681392299644426
+        },
+        {
+          "ordinal": 6,
+          "text": "支付测试：重复发送同一支付通知两次，断言数据库只有一条有效流水和一次状态变更；另测试金额错误、签名错误与事务回滚。",
+          "text_hash": "5d98a9df82a5d0fff26fc57525a641dce1346d4010d245c407443927ceef5bb4",
+          "sources": [
+            {
+              "segment_id": "p7",
+              "ordinal": 6,
+              "page": null,
+              "section": "合成段落 7",
+              "start": 0,
+              "end": 57
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.5979673714333088
+        },
+        {
+          "ordinal": 3,
+          "text": "支付补偿：上游超时会再次发送回调；本服务将处理失败记录到本地任务表，人工核对资金状态，不使用订单项目的 Kafka 删除缓存队列。",
+          "text_hash": "5866d7e52bc8096e08201e1e22a4d7d7a04c7f9681f41764a1960b08cba1855c",
+          "sources": [
+            {
+              "segment_id": "p4",
+              "ordinal": 3,
+              "page": null,
+              "section": "合成段落 4",
+              "start": 0,
+              "end": 65
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.5425832599331288
+        },
+        {
+          "ordinal": 2,
+          "text": "支付事务：订单状态和支付流水在一个数据库事务中更新；回调先校验签名和金额，再提交入账结果。",
+          "text_hash": "3b10a38beb3575bc1db4044131b17acdca618848672806589700f40883c9f9b1",
+          "sources": [
+            {
+              "segment_id": "p3",
+              "ordinal": 2,
+              "page": null,
+              "section": "合成段落 3",
+              "start": 0,
+              "end": 45
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.5399439582746945
+        },
+        {
+          "ordinal": 4,
+          "text": "支付退款：按原支付流水创建退款申请，提交支付渠道后轮询退款状态，失败申请需要人工复核。",
+          "text_hash": "716fc4b6725350391be660b3a731e96fdf0d0eb3cf23bf9cd76b40b17a1d92b8",
+          "sources": [
+            {
+              "segment_id": "p5",
+              "ordinal": 4,
+              "page": null,
+              "section": "合成段落 5",
+              "start": 0,
+              "end": 43
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.5220022846402542
+        }
+      ],
+      "candidates": [
+        {
+          "attachment_id": "payments",
+          "ordinal": 1,
+          "score": 0.6681392299644426
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 6,
+          "score": 0.5979673714333088
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 3,
+          "score": 0.5425832599331288
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 2,
+          "score": 0.5399439582746945
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 4,
+          "score": 0.5220022846402542
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 0,
+          "score": 0.4978570043695938
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 7,
+          "score": 0.49097118252113137
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 5,
+          "score": 0.46770705173819865
+        }
+      ],
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4387,
+        "output_reserved": 2048,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "excluded_by_budget": []
+    },
+    {
+      "id": "DEV11",
+      "category": "paraphrase",
+      "project": "搜索",
+      "scope": [
+        "search"
+      ],
+      "focus": "如何证明搜索能找回事先认为应该出现的商品",
+      "gold": [
+        {
+          "segment_id": "s7",
+          "quote": "比较查询结果是否覆盖预期商品",
+          "start": 24,
+          "end": 38
+        }
+      ],
+      "query": {
+        "project": "搜索",
+        "focus": "如何证明搜索能找回事先认为应该出现的商品",
+        "jd": null,
+        "previous_question": null,
+        "answer": null,
+        "asked_topics": []
+      },
+      "gold_count": 1,
+      "hits_before_budget": 1,
+      "hits_after_budget": 1,
+      "recall": 1.0,
+      "top5": [
+        {
+          "ordinal": 6,
+          "text": "搜索验证：维护二十组人工列出的关键词和预期商品，比较查询结果是否覆盖预期商品；另外测试中文同义词和空结果。",
+          "text_hash": "7694e069bc0dada5b5db20d0208bf22672450dc2a2ac60c46ef81f317914d952",
+          "sources": [
+            {
+              "segment_id": "s7",
+              "ordinal": 6,
+              "page": null,
+              "section": "合成段落 7",
+              "start": 0,
+              "end": 53
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.5262593720003038
+        },
+        {
+          "ordinal": 1,
+          "text": "搜索查询链路：商品标题写入 Elasticsearch 倒排索引，使用中文分词匹配关键词，按相关性排序返回商品列表。",
+          "text_hash": "420092aebfae69c1de373fb9120dd8ef767be4f958a40c69e07d47d1aa31b2d6",
+          "sources": [
+            {
+              "segment_id": "s2",
+              "ordinal": 1,
+              "page": null,
+              "section": "合成段落 2",
+              "start": 0,
+              "end": 58
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.5121987964693862
+        },
+        {
+          "ordinal": 7,
+          "text": "搜索技术选择：对比 MySQL LIKE 和 Elasticsearch，后者支持中文分词与相关性排序，但要维护索引同步并接受短暂延迟。",
+          "text_hash": "b87a6576502d86e5b50d610995d84801808a7bb87e6bb9ce2eb478f70ffaaacc",
+          "sources": [
+            {
+              "segment_id": "s8",
+              "ordinal": 7,
+              "page": null,
+              "section": "合成段落 8",
+              "start": 0,
+              "end": 68
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.4946662602037742
+        },
+        {
+          "ordinal": 0,
+          "text": "搜索项目职责：候选人负责商品搜索接口和中文分词配置，团队其他成员维护数据同步服务。该职责不属于订单缓存项目。",
+          "text_hash": "5f69c4e67543e9981094decc909782488dc7c3838e1482f380a3a332af76d1f4",
+          "sources": [
+            {
+              "segment_id": "s1",
+              "ordinal": 0,
+              "page": null,
+              "section": "合成段落 1",
+              "start": 0,
+              "end": 54
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.4941722639218075
+        },
+        {
+          "ordinal": 5,
+          "text": "搜索一致性：商品数据库更新到搜索结果可见最多允许五秒延迟，通过积压长度告警和定时对账发现漏同步。",
+          "text_hash": "31cf4f993cc8d592274ef05abdcc1ebb0c76e78138340b62e870dc7e6248774a",
+          "sources": [
+            {
+              "segment_id": "s6",
+              "ordinal": 5,
+              "page": null,
+              "section": "合成段落 6",
+              "start": 0,
+              "end": 48
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.4818175454139033
+        }
+      ],
+      "candidates": [
+        {
+          "attachment_id": "search",
+          "ordinal": 6,
+          "score": 0.5262593720003038
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 1,
+          "score": 0.5121987964693862
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 7,
+          "score": 0.4946662602037742
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 0,
+          "score": 0.4941722639218075
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 5,
+          "score": 0.4818175454139033
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 4,
+          "score": 0.4129784895324054
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 2,
+          "score": 0.401513325416882
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 3,
+          "score": 0.3860707195309008
+        }
+      ],
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4374,
+        "output_reserved": 2048,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "excluded_by_budget": []
+    },
+    {
+      "id": "DEV12",
+      "category": "paraphrase",
+      "project": "支付",
+      "scope": [
+        "payments"
+      ],
+      "focus": "哪些异常来信会被拒收，不允许触发业务处理",
+      "gold": [
+        {
+          "segment_id": "p6",
+          "quote": "拒绝签名不匹配和过期通知",
+          "start": 34,
+          "end": 46
+        }
+      ],
+      "query": {
+        "project": "支付",
+        "focus": "哪些异常来信会被拒收，不允许触发业务处理",
+        "jd": null,
+        "previous_question": null,
+        "answer": null,
+        "asked_topics": []
+      },
+      "gold_count": 1,
+      "hits_before_budget": 1,
+      "hits_after_budget": 1,
+      "recall": 1.0,
+      "top5": [
+        {
+          "ordinal": 3,
+          "text": "支付补偿：上游超时会再次发送回调；本服务将处理失败记录到本地任务表，人工核对资金状态，不使用订单项目的 Kafka 删除缓存队列。",
+          "text_hash": "5866d7e52bc8096e08201e1e22a4d7d7a04c7f9681f41764a1960b08cba1855c",
+          "sources": [
+            {
+              "segment_id": "p4",
+              "ordinal": 3,
+              "page": null,
+              "section": "合成段落 4",
+              "start": 0,
+              "end": 65
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.5716649876377814
+        },
+        {
+          "ordinal": 6,
+          "text": "支付测试：重复发送同一支付通知两次，断言数据库只有一条有效流水和一次状态变更；另测试金额错误、签名错误与事务回滚。",
+          "text_hash": "5d98a9df82a5d0fff26fc57525a641dce1346d4010d245c407443927ceef5bb4",
+          "sources": [
+            {
+              "segment_id": "p7",
+              "ordinal": 6,
+              "page": null,
+              "section": "合成段落 7",
+              "start": 0,
+              "end": 57
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.5479009781118844
+        },
+        {
+          "ordinal": 1,
+          "text": "支付幂等：回调以支付流水号作为唯一键，数据库唯一约束阻止重复入账，同一通知重复到达不会再次扣款。",
+          "text_hash": "fe0aa6d55e3d0ae33c59ca3a583a34575f57d569148845ddb6ba9eeefe86311c",
+          "sources": [
+            {
+              "segment_id": "p2",
+              "ordinal": 1,
+              "page": null,
+              "section": "合成段落 2",
+              "start": 0,
+              "end": 48
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.5386845977871528
+        },
+        {
+          "ordinal": 5,
+          "text": "支付安全：校验回调的 RSA 签名、商户号、订单金额与通知时间窗口，拒绝签名不匹配和过期通知。",
+          "text_hash": "6c0998d92073260c6d9eb4152ed2ea01fc146c7c674f1b0c095cc85c48402cde",
+          "sources": [
+            {
+              "segment_id": "p6",
+              "ordinal": 5,
+              "page": null,
+              "section": "合成段落 6",
+              "start": 0,
+              "end": 47
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.5290482168113981
+        },
+        {
+          "ordinal": 2,
+          "text": "支付事务：订单状态和支付流水在一个数据库事务中更新；回调先校验签名和金额，再提交入账结果。",
+          "text_hash": "3b10a38beb3575bc1db4044131b17acdca618848672806589700f40883c9f9b1",
+          "sources": [
+            {
+              "segment_id": "p3",
+              "ordinal": 2,
+              "page": null,
+              "section": "合成段落 3",
+              "start": 0,
+              "end": 45
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.5144433885292229
+        }
+      ],
+      "candidates": [
+        {
+          "attachment_id": "payments",
+          "ordinal": 3,
+          "score": 0.5716649876377814
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 6,
+          "score": 0.5479009781118844
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 1,
+          "score": 0.5386845977871528
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 5,
+          "score": 0.5290482168113981
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 2,
+          "score": 0.5144433885292229
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 4,
+          "score": 0.5118899458456384
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 0,
+          "score": 0.5093418158396046
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 7,
+          "score": 0.49450362816072935
+        }
+      ],
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4395,
+        "output_reserved": 2048,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "excluded_by_budget": []
+    },
+    {
+      "id": "DEV13",
+      "category": "history",
+      "project": "订单",
+      "scope": [
+        "orders"
+      ],
+      "previous_question": "你怎样避免旧缓存？",
+      "answer": "写库后会把它删掉。",
+      "focus": "这里失败以后由谁处理，最多尝试多少次",
+      "gold": [
+        {
+          "segment_id": "o4",
+          "quote": "由团队补偿消费者再次删除缓存",
+          "start": 26,
+          "end": 40
+        },
+        {
+          "segment_id": "o4",
+          "quote": "最多重试三次",
+          "start": 41,
+          "end": 47
+        }
+      ],
+      "query": {
+        "project": "订单",
+        "focus": "这里失败以后由谁处理，最多尝试多少次",
+        "jd": null,
+        "previous_question": "你怎样避免旧缓存？",
+        "answer": "写库后会把它删掉。",
+        "asked_topics": []
+      },
+      "gold_count": 2,
+      "hits_before_budget": 2,
+      "hits_after_budget": 2,
+      "recall": 1.0,
+      "top5": [
+        {
+          "ordinal": 6,
+          "text": "订单方案取舍：对比写后更新缓存和写后删除缓存，团队采用删除策略以减少写路径耦合；代价是删除失败到补偿完成间可能读到旧值，并增加回源读取。",
+          "text_hash": "526262651298b385b71c2d3f65b26bf6ca95d9700e23d7cb832ef8c72b60cdf1",
+          "sources": [
+            {
+              "segment_id": "o7",
+              "ordinal": 6,
+              "page": null,
+              "section": "合成段落 7",
+              "start": 0,
+              "end": 68
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.699116224401302
+        },
+        {
+          "ordinal": 3,
+          "text": "订单失败补偿：缓存删除失败后发送 Kafka 消息，由团队补偿消费者再次删除缓存。最多重试三次，每次间隔十秒；仍失败时告警并交由人工处理。",
+          "text_hash": "3f09c7df42cb25e2bae8955617c563891814a92d40953b88aac241df215a2815",
+          "sources": [
+            {
+              "segment_id": "o4",
+              "ordinal": 3,
+              "page": null,
+              "section": "合成段落 4",
+              "start": 0,
+              "end": 69
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.6869419384824297
+        },
+        {
+          "ordinal": 2,
+          "text": "订单更新链路：数据库事务提交后删除缓存键，下次读取时再回填新值。缓存删除失败不回滚已经提交的数据库事务。",
+          "text_hash": "fdadb83c1fd35de321e83129ac3894bb8ff9e644d1eb9e723eb4abcccb11b4c7",
+          "sources": [
+            {
+              "segment_id": "o3",
+              "ordinal": 2,
+              "page": null,
+              "section": "合成段落 3",
+              "start": 0,
+              "end": 52
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.6337622977851984
+        },
+        {
+          "ordinal": 4,
+          "text": "订单验证：集成测试先写入旧值并预热缓存，再更新数据库并读取新值。另用故障注入模拟 Redis 删除失败，检查补偿消息和重试后读取结果。",
+          "text_hash": "c46c185786e7e09b901c95f859f356b85f241b928f154723137d741b3e599ceb",
+          "sources": [
+            {
+              "segment_id": "o5",
+              "ordinal": 4,
+              "page": null,
+              "section": "合成段落 5",
+              "start": 0,
+              "end": 67
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.5974117709674566
+        },
+        {
+          "ordinal": 7,
+          "text": "订单能力边界：现有实现没有分布式锁、锁租约续期或 Kubernetes 自动扩缩容，资料只记录缓存读取、失效和团队补偿。",
+          "text_hash": "12400adf1570baeb686f4eeaa23e7ffd36ba73794b8a646698618d408067ddb3",
+          "sources": [
+            {
+              "segment_id": "o8",
+              "ordinal": 7,
+              "page": null,
+              "section": "合成段落 8",
+              "start": 0,
+              "end": 60
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.5518091845178202
+        }
+      ],
+      "candidates": [
+        {
+          "attachment_id": "orders",
+          "ordinal": 6,
+          "score": 0.699116224401302
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 3,
+          "score": 0.6869419384824297
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 2,
+          "score": 0.6337622977851984
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 4,
+          "score": 0.5974117709674566
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 7,
+          "score": 0.5518091845178202
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 1,
+          "score": 0.5372494684041976
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 0,
+          "score": 0.5248546837711584
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 5,
+          "score": 0.4419175887850257
+        }
+      ],
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4552,
+        "output_reserved": 2048,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "excluded_by_budget": []
+    },
+    {
+      "id": "DEV14",
+      "category": "history",
+      "project": "搜索",
+      "scope": [
+        "search"
+      ],
+      "previous_question": "商品变化后如何到达搜索系统？",
+      "answer": "先监听变更再经过队列更新索引。",
+      "focus": "这个过程延迟多长，如何发现遗漏",
+      "gold": [
+        {
+          "segment_id": "s6",
+          "quote": "最多允许五秒延迟",
+          "start": 20,
+          "end": 28
+        },
+        {
+          "segment_id": "s6",
+          "quote": "定时对账发现漏同步",
+          "start": 38,
+          "end": 47
+        }
+      ],
+      "query": {
+        "project": "搜索",
+        "focus": "这个过程延迟多长，如何发现遗漏",
+        "jd": null,
+        "previous_question": "商品变化后如何到达搜索系统？",
+        "answer": "先监听变更再经过队列更新索引。",
+        "asked_topics": []
+      },
+      "gold_count": 2,
+      "hits_before_budget": 2,
+      "hits_after_budget": 2,
+      "recall": 1.0,
+      "top5": [
+        {
+          "ordinal": 3,
+          "text": "搜索索引同步：监听 MySQL binlog，将商品变更事件推送到同步队列，再更新 Elasticsearch 文档；队列支持失败重放。",
+          "text_hash": "36d442b53b0cffe0adc684fc495f7ac5b7bd355bcda73effcdbfb0f1fd749bef",
+          "sources": [
+            {
+              "segment_id": "s4",
+              "ordinal": 3,
+              "page": null,
+              "section": "合成段落 4",
+              "start": 0,
+              "end": 68
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.7164439358786624
+        },
+        {
+          "ordinal": 5,
+          "text": "搜索一致性：商品数据库更新到搜索结果可见最多允许五秒延迟，通过积压长度告警和定时对账发现漏同步。",
+          "text_hash": "31cf4f993cc8d592274ef05abdcc1ebb0c76e78138340b62e870dc7e6248774a",
+          "sources": [
+            {
+              "segment_id": "s6",
+              "ordinal": 5,
+              "page": null,
+              "section": "合成段落 6",
+              "start": 0,
+              "end": 48
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.6622650385373623
+        },
+        {
+          "ordinal": 1,
+          "text": "搜索查询链路：商品标题写入 Elasticsearch 倒排索引，使用中文分词匹配关键词，按相关性排序返回商品列表。",
+          "text_hash": "420092aebfae69c1de373fb9120dd8ef767be4f958a40c69e07d47d1aa31b2d6",
+          "sources": [
+            {
+              "segment_id": "s2",
+              "ordinal": 1,
+              "page": null,
+              "section": "合成段落 2",
+              "start": 0,
+              "end": 58
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.5580195862756275
+        },
+        {
+          "ordinal": 2,
+          "text": "搜索缓存：热门搜索词及对应结果保存在 Redis，过期时间十分钟；热点词由每日查询次数统计产生。这里没有订单缓存删除补偿逻辑。",
+          "text_hash": "df56270d4ebd8b68a4ae92de3bf511989c3e5bbcf2e58d09a9876f2297dcb53d",
+          "sources": [
+            {
+              "segment_id": "s3",
+              "ordinal": 2,
+              "page": null,
+              "section": "合成段落 3",
+              "start": 0,
+              "end": 63
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.5350868099690698
+        },
+        {
+          "ordinal": 7,
+          "text": "搜索技术选择：对比 MySQL LIKE 和 Elasticsearch，后者支持中文分词与相关性排序，但要维护索引同步并接受短暂延迟。",
+          "text_hash": "b87a6576502d86e5b50d610995d84801808a7bb87e6bb9ce2eb478f70ffaaacc",
+          "sources": [
+            {
+              "segment_id": "s8",
+              "ordinal": 7,
+              "page": null,
+              "section": "合成段落 8",
+              "start": 0,
+              "end": 68
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.49840570635652076
+        }
+      ],
+      "candidates": [
+        {
+          "attachment_id": "search",
+          "ordinal": 3,
+          "score": 0.7164439358786624
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 5,
+          "score": 0.6622650385373623
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 1,
+          "score": 0.5580195862756275
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 2,
+          "score": 0.5350868099690698
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 7,
+          "score": 0.49840570635652076
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 4,
+          "score": 0.49746342699210155
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 0,
+          "score": 0.47818870408518777
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 6,
+          "score": 0.4749056317075883
+        }
+      ],
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4447,
+        "output_reserved": 2048,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "excluded_by_budget": []
+    },
+    {
+      "id": "DEV15",
+      "category": "history",
+      "project": "支付",
+      "scope": [
+        "payments"
+      ],
+      "previous_question": "通知重复到达怎么办？",
+      "answer": "用唯一键只记一次。",
+      "focus": "你如何验证刚才说的机制",
+      "gold": [
+        {
+          "segment_id": "p7",
+          "quote": "重复发送同一支付通知两次",
+          "start": 5,
+          "end": 17
+        }
+      ],
+      "query": {
+        "project": "支付",
+        "focus": "你如何验证刚才说的机制",
+        "jd": null,
+        "previous_question": "通知重复到达怎么办？",
+        "answer": "用唯一键只记一次。",
+        "asked_topics": []
+      },
+      "gold_count": 1,
+      "hits_before_budget": 1,
+      "hits_after_budget": 1,
+      "recall": 1.0,
+      "top5": [
+        {
+          "ordinal": 1,
+          "text": "支付幂等：回调以支付流水号作为唯一键，数据库唯一约束阻止重复入账，同一通知重复到达不会再次扣款。",
+          "text_hash": "fe0aa6d55e3d0ae33c59ca3a583a34575f57d569148845ddb6ba9eeefe86311c",
+          "sources": [
+            {
+              "segment_id": "p2",
+              "ordinal": 1,
+              "page": null,
+              "section": "合成段落 2",
+              "start": 0,
+              "end": 48
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.7136062720141044
+        },
+        {
+          "ordinal": 6,
+          "text": "支付测试：重复发送同一支付通知两次，断言数据库只有一条有效流水和一次状态变更；另测试金额错误、签名错误与事务回滚。",
+          "text_hash": "5d98a9df82a5d0fff26fc57525a641dce1346d4010d245c407443927ceef5bb4",
+          "sources": [
+            {
+              "segment_id": "p7",
+              "ordinal": 6,
+              "page": null,
+              "section": "合成段落 7",
+              "start": 0,
+              "end": 57
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.6538744586780405
+        },
+        {
+          "ordinal": 2,
+          "text": "支付事务：订单状态和支付流水在一个数据库事务中更新；回调先校验签名和金额，再提交入账结果。",
+          "text_hash": "3b10a38beb3575bc1db4044131b17acdca618848672806589700f40883c9f9b1",
+          "sources": [
+            {
+              "segment_id": "p3",
+              "ordinal": 2,
+              "page": null,
+              "section": "合成段落 3",
+              "start": 0,
+              "end": 45
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.5790006877523222
+        },
+        {
+          "ordinal": 3,
+          "text": "支付补偿：上游超时会再次发送回调；本服务将处理失败记录到本地任务表，人工核对资金状态，不使用订单项目的 Kafka 删除缓存队列。",
+          "text_hash": "5866d7e52bc8096e08201e1e22a4d7d7a04c7f9681f41764a1960b08cba1855c",
+          "sources": [
+            {
+              "segment_id": "p4",
+              "ordinal": 3,
+              "page": null,
+              "section": "合成段落 4",
+              "start": 0,
+              "end": 65
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.5447042360287452
+        },
+        {
+          "ordinal": 5,
+          "text": "支付安全：校验回调的 RSA 签名、商户号、订单金额与通知时间窗口，拒绝签名不匹配和过期通知。",
+          "text_hash": "6c0998d92073260c6d9eb4152ed2ea01fc146c7c674f1b0c095cc85c48402cde",
+          "sources": [
+            {
+              "segment_id": "p6",
+              "ordinal": 5,
+              "page": null,
+              "section": "合成段落 6",
+              "start": 0,
+              "end": 47
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.5379901922526105
+        }
+      ],
+      "candidates": [
+        {
+          "attachment_id": "payments",
+          "ordinal": 1,
+          "score": 0.7136062720141044
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 6,
+          "score": 0.6538744586780405
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 2,
+          "score": 0.5790006877523222
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 3,
+          "score": 0.5447042360287452
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 5,
+          "score": 0.5379901922526105
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 7,
+          "score": 0.5013735709692297
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 0,
+          "score": 0.48987378718125696
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 4,
+          "score": 0.4646219492044177
+        }
+      ],
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4421,
+        "output_reserved": 2048,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "excluded_by_budget": []
+    },
+    {
+      "id": "DEV16",
+      "category": "history",
+      "project": "订单",
+      "scope": [
+        "orders"
+      ],
+      "previous_question": "个人实现了什么？",
+      "answer": "我做读取接口，另外有人处理失败。",
+      "focus": "请核对本人和团队的责任边界",
+      "gold": [
+        {
+          "segment_id": "o1",
+          "quote": "数据库写入接口与补偿任务由团队其他成员负责",
+          "start": 26,
+          "end": 47
+        }
+      ],
+      "query": {
+        "project": "订单",
+        "focus": "请核对本人和团队的责任边界",
+        "jd": null,
+        "previous_question": "个人实现了什么？",
+        "answer": "我做读取接口，另外有人处理失败。",
+        "asked_topics": []
+      },
+      "gold_count": 1,
+      "hits_before_budget": 1,
+      "hits_after_budget": 1,
+      "recall": 1.0,
+      "top5": [
+        {
+          "ordinal": 0,
+          "text": "订单项目职责：候选人个人实现缓存读取接口和集成测试。数据库写入接口与补偿任务由团队其他成员负责，候选人没有参与补偿设计。",
+          "text_hash": "1d49e129b06a7b66e89b3171503fdf6b25c42a471cd3e57f2036b62b2ec9464c",
+          "sources": [
+            {
+              "segment_id": "o1",
+              "ordinal": 0,
+              "page": null,
+              "section": "合成段落 1",
+              "start": 0,
+              "end": 60
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.7213622147003007
+        },
+        {
+          "ordinal": 7,
+          "text": "订单能力边界：现有实现没有分布式锁、锁租约续期或 Kubernetes 自动扩缩容，资料只记录缓存读取、失效和团队补偿。",
+          "text_hash": "12400adf1570baeb686f4eeaa23e7ffd36ba73794b8a646698618d408067ddb3",
+          "sources": [
+            {
+              "segment_id": "o8",
+              "ordinal": 7,
+              "page": null,
+              "section": "合成段落 8",
+              "start": 0,
+              "end": 60
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.6162010402720987
+        },
+        {
+          "ordinal": 1,
+          "text": "订单读取路径：先查询 Redis，命中则返回；未命中时读取 MySQL，再将结果回填 Redis。缓存项过期时间为五分钟。",
+          "text_hash": "9e9b8c730cba3d89bed051c685f2e2f153a48568f83011cd0730c73bb2c06457",
+          "sources": [
+            {
+              "segment_id": "o2",
+              "ordinal": 1,
+              "page": null,
+              "section": "合成段落 2",
+              "start": 0,
+              "end": 61
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.5364511137183814
+        },
+        {
+          "ordinal": 3,
+          "text": "订单失败补偿：缓存删除失败后发送 Kafka 消息，由团队补偿消费者再次删除缓存。最多重试三次，每次间隔十秒；仍失败时告警并交由人工处理。",
+          "text_hash": "3f09c7df42cb25e2bae8955617c563891814a92d40953b88aac241df215a2815",
+          "sources": [
+            {
+              "segment_id": "o4",
+              "ordinal": 3,
+              "page": null,
+              "section": "合成段落 4",
+              "start": 0,
+              "end": 69
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.5321710871345402
+        },
+        {
+          "ordinal": 6,
+          "text": "订单方案取舍：对比写后更新缓存和写后删除缓存，团队采用删除策略以减少写路径耦合；代价是删除失败到补偿完成间可能读到旧值，并增加回源读取。",
+          "text_hash": "526262651298b385b71c2d3f65b26bf6ca95d9700e23d7cb832ef8c72b60cdf1",
+          "sources": [
+            {
+              "segment_id": "o7",
+              "ordinal": 6,
+              "page": null,
+              "section": "合成段落 7",
+              "start": 0,
+              "end": 68
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.530491272911573
+        }
+      ],
+      "candidates": [
+        {
+          "attachment_id": "orders",
+          "ordinal": 0,
+          "score": 0.7213622147003007
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 7,
+          "score": 0.6162010402720987
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 1,
+          "score": 0.5364511137183814
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 3,
+          "score": 0.5321710871345402
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 6,
+          "score": 0.530491272911573
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 4,
+          "score": 0.5132514995085247
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 2,
+          "score": 0.5027821222985174
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 5,
+          "score": 0.48452180203868866
+        }
+      ],
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4539,
+        "output_reserved": 2048,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "excluded_by_budget": []
+    },
+    {
+      "id": "DEV17",
+      "category": "cross_project",
+      "project": "订单",
+      "scope": [
+        "orders",
+        "search",
+        "payments"
+      ],
+      "focus": "订单而非搜索的 Redis 缓存过期时间",
+      "gold": [
+        {
+          "segment_id": "o2",
+          "quote": "过期时间为五分钟",
+          "start": 52,
+          "end": 60
+        }
+      ],
+      "query": {
+        "project": "订单",
+        "focus": "订单而非搜索的 Redis 缓存过期时间",
+        "jd": null,
+        "previous_question": null,
+        "answer": null,
+        "asked_topics": []
+      },
+      "gold_count": 1,
+      "hits_before_budget": 1,
+      "hits_after_budget": 1,
+      "recall": 1.0,
+      "top5": [
+        {
+          "ordinal": 2,
+          "text": "搜索缓存：热门搜索词及对应结果保存在 Redis，过期时间十分钟；热点词由每日查询次数统计产生。这里没有订单缓存删除补偿逻辑。",
+          "text_hash": "df56270d4ebd8b68a4ae92de3bf511989c3e5bbcf2e58d09a9876f2297dcb53d",
+          "sources": [
+            {
+              "segment_id": "s3",
+              "ordinal": 2,
+              "page": null,
+              "section": "合成段落 3",
+              "start": 0,
+              "end": 63
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.7052844358762821
+        },
+        {
+          "ordinal": 0,
+          "text": "搜索项目职责：候选人负责商品搜索接口和中文分词配置，团队其他成员维护数据同步服务。该职责不属于订单缓存项目。",
+          "text_hash": "5f69c4e67543e9981094decc909782488dc7c3838e1482f380a3a332af76d1f4",
+          "sources": [
+            {
+              "segment_id": "s1",
+              "ordinal": 0,
+              "page": null,
+              "section": "合成段落 1",
+              "start": 0,
+              "end": 54
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.6560925493864942
+        },
+        {
+          "ordinal": 1,
+          "text": "订单读取路径：先查询 Redis，命中则返回；未命中时读取 MySQL，再将结果回填 Redis。缓存项过期时间为五分钟。",
+          "text_hash": "9e9b8c730cba3d89bed051c685f2e2f153a48568f83011cd0730c73bb2c06457",
+          "sources": [
+            {
+              "segment_id": "o2",
+              "ordinal": 1,
+              "page": null,
+              "section": "合成段落 2",
+              "start": 0,
+              "end": 61
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.6534685346488895
+        },
+        {
+          "ordinal": 7,
+          "text": "订单能力边界：现有实现没有分布式锁、锁租约续期或 Kubernetes 自动扩缩容，资料只记录缓存读取、失效和团队补偿。",
+          "text_hash": "12400adf1570baeb686f4eeaa23e7ffd36ba73794b8a646698618d408067ddb3",
+          "sources": [
+            {
+              "segment_id": "o8",
+              "ordinal": 7,
+              "page": null,
+              "section": "合成段落 8",
+              "start": 0,
+              "end": 60
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.5723455084322149
+        },
+        {
+          "ordinal": 3,
+          "text": "订单失败补偿：缓存删除失败后发送 Kafka 消息，由团队补偿消费者再次删除缓存。最多重试三次，每次间隔十秒；仍失败时告警并交由人工处理。",
+          "text_hash": "3f09c7df42cb25e2bae8955617c563891814a92d40953b88aac241df215a2815",
+          "sources": [
+            {
+              "segment_id": "o4",
+              "ordinal": 3,
+              "page": null,
+              "section": "合成段落 4",
+              "start": 0,
+              "end": 69
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.5686512604761605
+        }
+      ],
+      "candidates": [
+        {
+          "attachment_id": "search",
+          "ordinal": 2,
+          "score": 0.7052844358762821
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 0,
+          "score": 0.6560925493864942
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 1,
+          "score": 0.6534685346488895
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 7,
+          "score": 0.5723455084322149
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 3,
+          "score": 0.5686512604761605
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 2,
+          "score": 0.558979558689911
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 4,
+          "score": 0.5511782978349868
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 6,
+          "score": 0.5490469451561037
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 4,
+          "score": 0.5151384099089069
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 0,
+          "score": 0.5128047421487709
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 5,
+          "score": 0.481307792798031
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 5,
+          "score": 0.47550336698608714
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 7,
+          "score": 0.4753676961745538
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 3,
+          "score": 0.46366713644187973
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 3,
+          "score": 0.4047374099464095
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 1,
+          "score": 0.404183545433068
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 6,
+          "score": 0.34999081213669475
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 1,
+          "score": 0.33556238228535973
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 5,
+          "score": 0.3186585828442653
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 2,
+          "score": 0.314751508641031
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 7,
+          "score": 0.28535383548822857
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 0,
+          "score": 0.28108500111136164
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 4,
+          "score": 0.2792716813006055
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 6,
+          "score": 0.2775933156367285
+        }
+      ],
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4434,
+        "output_reserved": 2048,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "excluded_by_budget": []
+    },
+    {
+      "id": "DEV18",
+      "category": "cross_project",
+      "project": "搜索",
+      "scope": [
+        "orders",
+        "search",
+        "payments"
+      ],
+      "focus": "搜索热门关键词结果缓存多久",
+      "gold": [
+        {
+          "segment_id": "s3",
+          "quote": "过期时间十分钟",
+          "start": 25,
+          "end": 32
+        }
+      ],
+      "query": {
+        "project": "搜索",
+        "focus": "搜索热门关键词结果缓存多久",
+        "jd": null,
+        "previous_question": null,
+        "answer": null,
+        "asked_topics": []
+      },
+      "gold_count": 1,
+      "hits_before_budget": 1,
+      "hits_after_budget": 1,
+      "recall": 1.0,
+      "top5": [
+        {
+          "ordinal": 2,
+          "text": "搜索缓存：热门搜索词及对应结果保存在 Redis，过期时间十分钟；热点词由每日查询次数统计产生。这里没有订单缓存删除补偿逻辑。",
+          "text_hash": "df56270d4ebd8b68a4ae92de3bf511989c3e5bbcf2e58d09a9876f2297dcb53d",
+          "sources": [
+            {
+              "segment_id": "s3",
+              "ordinal": 2,
+              "page": null,
+              "section": "合成段落 3",
+              "start": 0,
+              "end": 63
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.6958867933944236
+        },
+        {
+          "ordinal": 0,
+          "text": "搜索项目职责：候选人负责商品搜索接口和中文分词配置，团队其他成员维护数据同步服务。该职责不属于订单缓存项目。",
+          "text_hash": "5f69c4e67543e9981094decc909782488dc7c3838e1482f380a3a332af76d1f4",
+          "sources": [
+            {
+              "segment_id": "s1",
+              "ordinal": 0,
+              "page": null,
+              "section": "合成段落 1",
+              "start": 0,
+              "end": 54
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.5552541318171564
+        },
+        {
+          "ordinal": 1,
+          "text": "订单读取路径：先查询 Redis，命中则返回；未命中时读取 MySQL，再将结果回填 Redis。缓存项过期时间为五分钟。",
+          "text_hash": "9e9b8c730cba3d89bed051c685f2e2f153a48568f83011cd0730c73bb2c06457",
+          "sources": [
+            {
+              "segment_id": "o2",
+              "ordinal": 1,
+              "page": null,
+              "section": "合成段落 2",
+              "start": 0,
+              "end": 61
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.5495293482823853
+        },
+        {
+          "ordinal": 5,
+          "text": "搜索一致性：商品数据库更新到搜索结果可见最多允许五秒延迟，通过积压长度告警和定时对账发现漏同步。",
+          "text_hash": "31cf4f993cc8d592274ef05abdcc1ebb0c76e78138340b62e870dc7e6248774a",
+          "sources": [
+            {
+              "segment_id": "s6",
+              "ordinal": 5,
+              "page": null,
+              "section": "合成段落 6",
+              "start": 0,
+              "end": 48
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.5126795082832238
+        },
+        {
+          "ordinal": 4,
+          "text": "搜索性能记录：在五十并发下，关键词查询吞吐每秒五百次，P95 延迟一百二十毫秒。此数字不代表订单服务性能。",
+          "text_hash": "12590f8b1a760bf696f411e43e207078c656b5b275f451179bf9da5aa2a4f5d1",
+          "sources": [
+            {
+              "segment_id": "s5",
+              "ordinal": 4,
+              "page": null,
+              "section": "合成段落 5",
+              "start": 0,
+              "end": 53
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.4922963050442389
+        }
+      ],
+      "candidates": [
+        {
+          "attachment_id": "search",
+          "ordinal": 2,
+          "score": 0.6958867933944236
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 0,
+          "score": 0.5552541318171564
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 1,
+          "score": 0.5495293482823853
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 5,
+          "score": 0.5126795082832238
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 4,
+          "score": 0.4922963050442389
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 3,
+          "score": 0.48266683585287623
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 7,
+          "score": 0.4680538775967118
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 6,
+          "score": 0.4605162087097468
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 1,
+          "score": 0.458212328640168
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 2,
+          "score": 0.443835356668263
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 6,
+          "score": 0.4412525116975366
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 7,
+          "score": 0.4286002717696808
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 5,
+          "score": 0.41902995106954155
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 0,
+          "score": 0.39871562913991193
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 3,
+          "score": 0.3984753999256093
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 4,
+          "score": 0.3913434433560994
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 7,
+          "score": 0.35389044933565383
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 3,
+          "score": 0.33829242230852247
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 1,
+          "score": 0.3016356444499192
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 0,
+          "score": 0.2869393948347566
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 5,
+          "score": 0.2668173066724942
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 4,
+          "score": 0.2618292915458879
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 2,
+          "score": 0.2434478070216831
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 6,
+          "score": 0.23197545840041495
+        }
+      ],
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4373,
+        "output_reserved": 2048,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "excluded_by_budget": []
+    },
+    {
+      "id": "DEV19",
+      "category": "cross_project",
+      "project": "支付",
+      "scope": [
+        "orders",
+        "search",
+        "payments"
+      ],
+      "focus": "支付回调失败如何补偿，是否使用缓存删除消息队列",
+      "gold": [
+        {
+          "segment_id": "p4",
+          "quote": "本地任务表",
+          "start": 28,
+          "end": 33
+        },
+        {
+          "segment_id": "p4",
+          "quote": "不使用订单项目的 Kafka 删除缓存队列",
+          "start": 43,
+          "end": 64
+        }
+      ],
+      "query": {
+        "project": "支付",
+        "focus": "支付回调失败如何补偿，是否使用缓存删除消息队列",
+        "jd": null,
+        "previous_question": null,
+        "answer": null,
+        "asked_topics": []
+      },
+      "gold_count": 2,
+      "hits_before_budget": 2,
+      "hits_after_budget": 2,
+      "recall": 1.0,
+      "top5": [
+        {
+          "ordinal": 3,
+          "text": "支付补偿：上游超时会再次发送回调；本服务将处理失败记录到本地任务表，人工核对资金状态，不使用订单项目的 Kafka 删除缓存队列。",
+          "text_hash": "5866d7e52bc8096e08201e1e22a4d7d7a04c7f9681f41764a1960b08cba1855c",
+          "sources": [
+            {
+              "segment_id": "p4",
+              "ordinal": 3,
+              "page": null,
+              "section": "合成段落 4",
+              "start": 0,
+              "end": 65
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.7781918209501544
+        },
+        {
+          "ordinal": 3,
+          "text": "订单失败补偿：缓存删除失败后发送 Kafka 消息，由团队补偿消费者再次删除缓存。最多重试三次，每次间隔十秒；仍失败时告警并交由人工处理。",
+          "text_hash": "3f09c7df42cb25e2bae8955617c563891814a92d40953b88aac241df215a2815",
+          "sources": [
+            {
+              "segment_id": "o4",
+              "ordinal": 3,
+              "page": null,
+              "section": "合成段落 4",
+              "start": 0,
+              "end": 69
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.7574268986907707
+        },
+        {
+          "ordinal": 1,
+          "text": "支付幂等：回调以支付流水号作为唯一键，数据库唯一约束阻止重复入账，同一通知重复到达不会再次扣款。",
+          "text_hash": "fe0aa6d55e3d0ae33c59ca3a583a34575f57d569148845ddb6ba9eeefe86311c",
+          "sources": [
+            {
+              "segment_id": "p2",
+              "ordinal": 1,
+              "page": null,
+              "section": "合成段落 2",
+              "start": 0,
+              "end": 48
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.6713838807578768
+        },
+        {
+          "ordinal": 2,
+          "text": "搜索缓存：热门搜索词及对应结果保存在 Redis，过期时间十分钟；热点词由每日查询次数统计产生。这里没有订单缓存删除补偿逻辑。",
+          "text_hash": "df56270d4ebd8b68a4ae92de3bf511989c3e5bbcf2e58d09a9876f2297dcb53d",
+          "sources": [
+            {
+              "segment_id": "s3",
+              "ordinal": 2,
+              "page": null,
+              "section": "合成段落 3",
+              "start": 0,
+              "end": 63
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.6459555895219063
+        },
+        {
+          "ordinal": 4,
+          "text": "订单验证：集成测试先写入旧值并预热缓存，再更新数据库并读取新值。另用故障注入模拟 Redis 删除失败，检查补偿消息和重试后读取结果。",
+          "text_hash": "c46c185786e7e09b901c95f859f356b85f241b928f154723137d741b3e599ceb",
+          "sources": [
+            {
+              "segment_id": "o5",
+              "ordinal": 4,
+              "page": null,
+              "section": "合成段落 5",
+              "start": 0,
+              "end": 67
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.6137815703752382
+        }
+      ],
+      "candidates": [
+        {
+          "attachment_id": "payments",
+          "ordinal": 3,
+          "score": 0.7781918209501544
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 3,
+          "score": 0.7574268986907707
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 1,
+          "score": 0.6713838807578768
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 2,
+          "score": 0.6459555895219063
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 4,
+          "score": 0.6137815703752382
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 2,
+          "score": 0.6021552322031567
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 2,
+          "score": 0.6017590666920188
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 6,
+          "score": 0.5943828290721516
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 6,
+          "score": 0.5914262123763573
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 4,
+          "score": 0.5739854504680723
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 0,
+          "score": 0.5505066517557238
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 0,
+          "score": 0.5465128673945324
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 7,
+          "score": 0.5428488741862684
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 5,
+          "score": 0.5368872442125001
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 7,
+          "score": 0.5319792456772237
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 1,
+          "score": 0.4892865348977978
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 0,
+          "score": 0.4835046587832109
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 5,
+          "score": 0.4432241307498839
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 3,
+          "score": 0.42378684967253616
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 4,
+          "score": 0.39442659911142103
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 5,
+          "score": 0.3908596048974086
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 6,
+          "score": 0.3784576128212742
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 1,
+          "score": 0.3415900454198859
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 7,
+          "score": 0.32667913492509476
+        }
+      ],
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4512,
+        "output_reserved": 2048,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "excluded_by_budget": []
+    },
+    {
+      "id": "DEV20",
+      "category": "cross_project",
+      "project": "搜索",
+      "scope": [
+        "orders",
+        "search",
+        "payments"
+      ],
+      "focus": "搜索项目个人职责和数据同步的分工",
+      "gold": [
+        {
+          "segment_id": "s1",
+          "quote": "团队其他成员维护数据同步服务",
+          "start": 26,
+          "end": 40
+        }
+      ],
+      "query": {
+        "project": "搜索",
+        "focus": "搜索项目个人职责和数据同步的分工",
+        "jd": null,
+        "previous_question": null,
+        "answer": null,
+        "asked_topics": []
+      },
+      "gold_count": 1,
+      "hits_before_budget": 1,
+      "hits_after_budget": 1,
+      "recall": 1.0,
+      "top5": [
+        {
+          "ordinal": 0,
+          "text": "搜索项目职责：候选人负责商品搜索接口和中文分词配置，团队其他成员维护数据同步服务。该职责不属于订单缓存项目。",
+          "text_hash": "5f69c4e67543e9981094decc909782488dc7c3838e1482f380a3a332af76d1f4",
+          "sources": [
+            {
+              "segment_id": "s1",
+              "ordinal": 0,
+              "page": null,
+              "section": "合成段落 1",
+              "start": 0,
+              "end": 54
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.6402826496997296
+        },
+        {
+          "ordinal": 0,
+          "text": "订单项目职责：候选人个人实现缓存读取接口和集成测试。数据库写入接口与补偿任务由团队其他成员负责，候选人没有参与补偿设计。",
+          "text_hash": "1d49e129b06a7b66e89b3171503fdf6b25c42a471cd3e57f2036b62b2ec9464c",
+          "sources": [
+            {
+              "segment_id": "o1",
+              "ordinal": 0,
+              "page": null,
+              "section": "合成段落 1",
+              "start": 0,
+              "end": 60
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.6030911110607421
+        },
+        {
+          "ordinal": 0,
+          "text": "支付职责：候选人实现支付回调接收和校验，资金清算由独立团队维护，不能将清算成果归为候选人个人实现。",
+          "text_hash": "214fcf47a7647a8002af1d23b5cd2bee8c31236c22eb634d5de0eb515acef57a",
+          "sources": [
+            {
+              "segment_id": "p1",
+              "ordinal": 0,
+              "page": null,
+              "section": "合成段落 1",
+              "start": 0,
+              "end": 49
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.4647578755528152
+        },
+        {
+          "ordinal": 3,
+          "text": "搜索索引同步：监听 MySQL binlog，将商品变更事件推送到同步队列，再更新 Elasticsearch 文档；队列支持失败重放。",
+          "text_hash": "36d442b53b0cffe0adc684fc495f7ac5b7bd355bcda73effcdbfb0f1fd749bef",
+          "sources": [
+            {
+              "segment_id": "s4",
+              "ordinal": 3,
+              "page": null,
+              "section": "合成段落 4",
+              "start": 0,
+              "end": 68
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.4430147158809156
+        },
+        {
+          "ordinal": 5,
+          "text": "搜索一致性：商品数据库更新到搜索结果可见最多允许五秒延迟，通过积压长度告警和定时对账发现漏同步。",
+          "text_hash": "31cf4f993cc8d592274ef05abdcc1ebb0c76e78138340b62e870dc7e6248774a",
+          "sources": [
+            {
+              "segment_id": "s6",
+              "ordinal": 5,
+              "page": null,
+              "section": "合成段落 6",
+              "start": 0,
+              "end": 48
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.4193153222514388
+        }
+      ],
+      "candidates": [
+        {
+          "attachment_id": "search",
+          "ordinal": 0,
+          "score": 0.6402826496997296
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 0,
+          "score": 0.6030911110607421
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 0,
+          "score": 0.4647578755528152
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 3,
+          "score": 0.4430147158809156
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 5,
+          "score": 0.4193153222514388
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 7,
+          "score": 0.4027845899161159
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 7,
+          "score": 0.38176419815011675
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 3,
+          "score": 0.3707933475666286
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 4,
+          "score": 0.3657537021986055
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 7,
+          "score": 0.35506679604582464
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 1,
+          "score": 0.35363482072507835
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 5,
+          "score": 0.35345471766083825
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 6,
+          "score": 0.35237971763677456
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 1,
+          "score": 0.34987708662289574
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 6,
+          "score": 0.34263817457509593
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 2,
+          "score": 0.3352444185333731
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 2,
+          "score": 0.3301494883231403
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 4,
+          "score": 0.3297422286670883
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 3,
+          "score": 0.3295840939582915
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 2,
+          "score": 0.32519414046680284
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 4,
+          "score": 0.3145924012724822
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 6,
+          "score": 0.28988543899611036
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 1,
+          "score": 0.2815103449702179
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 5,
+          "score": 0.21531662817526
+        }
+      ],
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4386,
+        "output_reserved": 2048,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "excluded_by_budget": []
+    },
+    {
+      "id": "DEV21",
+      "category": "conflict",
+      "project": "订单",
+      "scope": [
+        "orders",
+        "orders-review"
+      ],
+      "focus": "两份材料中的订单吞吐数字是否一致，需要核对哪两处",
+      "gold": [
+        {
+          "segment_id": "o6",
+          "quote": "每秒一千次",
+          "start": 30,
+          "end": 35
+        },
+        {
+          "segment_id": "r1",
+          "quote": "每秒三千次",
+          "start": 22,
+          "end": 27
+        }
+      ],
+      "query": {
+        "project": "订单",
+        "focus": "两份材料中的订单吞吐数字是否一致，需要核对哪两处",
+        "jd": null,
+        "previous_question": null,
+        "answer": null,
+        "asked_topics": []
+      },
+      "gold_count": 2,
+      "hits_before_budget": 2,
+      "hits_after_budget": 2,
+      "recall": 1.0,
+      "top5": [
+        {
+          "ordinal": 0,
+          "text": "订单复盘材料：同一订单接口的成功请求吞吐写为每秒三千次，未给出并发数和测试时长；这与原记录每秒一千次不同，需要核对测试条件。",
+          "text_hash": "01853975e1cd14cdd9d087d8d64ffa95b17795d4938b846da6bdf37a6438ff84",
+          "sources": [
+            {
+              "segment_id": "r1",
+              "ordinal": 0,
+              "page": null,
+              "section": "合成段落 1",
+              "start": 0,
+              "end": 62
+            }
+          ],
+          "attachment_id": "orders-review",
+          "filename": "orders-review.txt",
+          "result_version": 1,
+          "score": 0.7513442914743987
+        },
+        {
+          "ordinal": 5,
+          "text": "订单性能记录：在二百并发、持续十分钟的环境下，成功请求吞吐为每秒一千次，P95 延迟九十毫秒。记录不包含搜索项目的测试结果。",
+          "text_hash": "7212879fb1cd25169d0b7018129e659799eb12be4360adb8ed1f7c2cecca912c",
+          "sources": [
+            {
+              "segment_id": "o6",
+              "ordinal": 5,
+              "page": null,
+              "section": "合成段落 6",
+              "start": 0,
+              "end": 62
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.6261169284300419
+        },
+        {
+          "ordinal": 3,
+          "text": "订单复盘验证：材料称只执行正常读写测试、没有故障注入；原验证记录包含模拟删除失败的补偿检查，需要确认覆盖范围。",
+          "text_hash": "b60f0fc56c32868e981dfc9395c37812518dc59aa607e05e2fb67ccc38a5889a",
+          "sources": [
+            {
+              "segment_id": "r4",
+              "ordinal": 3,
+              "page": null,
+              "section": "合成段落 4",
+              "start": 0,
+              "end": 55
+            }
+          ],
+          "attachment_id": "orders-review",
+          "filename": "orders-review.txt",
+          "result_version": 1,
+          "score": 0.5952888238598546
+        },
+        {
+          "ordinal": 1,
+          "text": "订单复盘职责：材料称候选人独立设计补偿消费者；原职责清单称其没有参与补偿设计。两份材料描述冲突，不能自行认定其中任一版本正确。",
+          "text_hash": "de9263e8033eccb115b08dfb0e2bbcbe1aaa32daea789aab98f088d787a66c97",
+          "sources": [
+            {
+              "segment_id": "r2",
+              "ordinal": 1,
+              "page": null,
+              "section": "合成段落 2",
+              "start": 0,
+              "end": 63
+            }
+          ],
+          "attachment_id": "orders-review",
+          "filename": "orders-review.txt",
+          "result_version": 1,
+          "score": 0.5839710724723097
+        },
+        {
+          "ordinal": 2,
+          "text": "订单复盘更新流程：图示写成数据库提交后直接更新缓存内容；原实现记录写成删除缓存并等待下次读取回填，需要核对是否为不同版本。",
+          "text_hash": "f907019fd5b8ec11d336d27214278ac4846c982ba569a8bf2f83953d86bb7e28",
+          "sources": [
+            {
+              "segment_id": "r3",
+              "ordinal": 2,
+              "page": null,
+              "section": "合成段落 3",
+              "start": 0,
+              "end": 61
+            }
+          ],
+          "attachment_id": "orders-review",
+          "filename": "orders-review.txt",
+          "result_version": 1,
+          "score": 0.5596037159824274
+        }
+      ],
+      "candidates": [
+        {
+          "attachment_id": "orders-review",
+          "ordinal": 0,
+          "score": 0.7513442914743987
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 5,
+          "score": 0.6261169284300419
+        },
+        {
+          "attachment_id": "orders-review",
+          "ordinal": 3,
+          "score": 0.5952888238598546
+        },
+        {
+          "attachment_id": "orders-review",
+          "ordinal": 1,
+          "score": 0.5839710724723097
+        },
+        {
+          "attachment_id": "orders-review",
+          "ordinal": 2,
+          "score": 0.5596037159824274
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 7,
+          "score": 0.5287384150004125
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 0,
+          "score": 0.5278576792965053
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 4,
+          "score": 0.49988017153424535
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 6,
+          "score": 0.4982005946485223
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 2,
+          "score": 0.4903603607816411
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 3,
+          "score": 0.4768524544396085
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 1,
+          "score": 0.4557167203406419
+        }
+      ],
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4582,
+        "output_reserved": 2048,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "excluded_by_budget": []
+    },
+    {
+      "id": "DEV22",
+      "category": "conflict",
+      "project": "订单",
+      "scope": [
+        "orders",
+        "orders-review"
+      ],
+      "focus": "个人有没有设计补偿消费者，核对两份职责材料",
+      "gold": [
+        {
+          "segment_id": "o1",
+          "quote": "没有参与补偿设计",
+          "start": 51,
+          "end": 59
+        },
+        {
+          "segment_id": "r2",
+          "quote": "独立设计补偿消费者",
+          "start": 13,
+          "end": 22
+        }
+      ],
+      "query": {
+        "project": "订单",
+        "focus": "个人有没有设计补偿消费者，核对两份职责材料",
+        "jd": null,
+        "previous_question": null,
+        "answer": null,
+        "asked_topics": []
+      },
+      "gold_count": 2,
+      "hits_before_budget": 2,
+      "hits_after_budget": 2,
+      "recall": 1.0,
+      "top5": [
+        {
+          "ordinal": 1,
+          "text": "订单复盘职责：材料称候选人独立设计补偿消费者；原职责清单称其没有参与补偿设计。两份材料描述冲突，不能自行认定其中任一版本正确。",
+          "text_hash": "de9263e8033eccb115b08dfb0e2bbcbe1aaa32daea789aab98f088d787a66c97",
+          "sources": [
+            {
+              "segment_id": "r2",
+              "ordinal": 1,
+              "page": null,
+              "section": "合成段落 2",
+              "start": 0,
+              "end": 63
+            }
+          ],
+          "attachment_id": "orders-review",
+          "filename": "orders-review.txt",
+          "result_version": 1,
+          "score": 0.8174141321096885
+        },
+        {
+          "ordinal": 0,
+          "text": "订单项目职责：候选人个人实现缓存读取接口和集成测试。数据库写入接口与补偿任务由团队其他成员负责，候选人没有参与补偿设计。",
+          "text_hash": "1d49e129b06a7b66e89b3171503fdf6b25c42a471cd3e57f2036b62b2ec9464c",
+          "sources": [
+            {
+              "segment_id": "o1",
+              "ordinal": 0,
+              "page": null,
+              "section": "合成段落 1",
+              "start": 0,
+              "end": 60
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.649773189977408
+        },
+        {
+          "ordinal": 3,
+          "text": "订单复盘验证：材料称只执行正常读写测试、没有故障注入；原验证记录包含模拟删除失败的补偿检查，需要确认覆盖范围。",
+          "text_hash": "b60f0fc56c32868e981dfc9395c37812518dc59aa607e05e2fb67ccc38a5889a",
+          "sources": [
+            {
+              "segment_id": "r4",
+              "ordinal": 3,
+              "page": null,
+              "section": "合成段落 4",
+              "start": 0,
+              "end": 55
+            }
+          ],
+          "attachment_id": "orders-review",
+          "filename": "orders-review.txt",
+          "result_version": 1,
+          "score": 0.5567735225525093
+        },
+        {
+          "ordinal": 0,
+          "text": "订单复盘材料：同一订单接口的成功请求吞吐写为每秒三千次，未给出并发数和测试时长；这与原记录每秒一千次不同，需要核对测试条件。",
+          "text_hash": "01853975e1cd14cdd9d087d8d64ffa95b17795d4938b846da6bdf37a6438ff84",
+          "sources": [
+            {
+              "segment_id": "r1",
+              "ordinal": 0,
+              "page": null,
+              "section": "合成段落 1",
+              "start": 0,
+              "end": 62
+            }
+          ],
+          "attachment_id": "orders-review",
+          "filename": "orders-review.txt",
+          "result_version": 1,
+          "score": 0.47544211885990945
+        },
+        {
+          "ordinal": 2,
+          "text": "订单复盘更新流程：图示写成数据库提交后直接更新缓存内容；原实现记录写成删除缓存并等待下次读取回填，需要核对是否为不同版本。",
+          "text_hash": "f907019fd5b8ec11d336d27214278ac4846c982ba569a8bf2f83953d86bb7e28",
+          "sources": [
+            {
+              "segment_id": "r3",
+              "ordinal": 2,
+              "page": null,
+              "section": "合成段落 3",
+              "start": 0,
+              "end": 61
+            }
+          ],
+          "attachment_id": "orders-review",
+          "filename": "orders-review.txt",
+          "result_version": 1,
+          "score": 0.4740550433114227
+        }
+      ],
+      "candidates": [
+        {
+          "attachment_id": "orders-review",
+          "ordinal": 1,
+          "score": 0.8174141321096885
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 0,
+          "score": 0.649773189977408
+        },
+        {
+          "attachment_id": "orders-review",
+          "ordinal": 3,
+          "score": 0.5567735225525093
+        },
+        {
+          "attachment_id": "orders-review",
+          "ordinal": 0,
+          "score": 0.47544211885990945
+        },
+        {
+          "attachment_id": "orders-review",
+          "ordinal": 2,
+          "score": 0.4740550433114227
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 3,
+          "score": 0.4665219768048381
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 7,
+          "score": 0.4456442485688999
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 4,
+          "score": 0.445548928795613
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 1,
+          "score": 0.40618836401164554
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 6,
+          "score": 0.40551480467624296
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 5,
+          "score": 0.400353106941449
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 2,
+          "score": 0.3855521164118451
+        }
+      ],
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4575,
+        "output_reserved": 2048,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "excluded_by_budget": []
+    },
+    {
+      "id": "DEV23",
+      "category": "conflict",
+      "project": "订单",
+      "scope": [
+        "orders",
+        "orders-review"
+      ],
+      "focus": "写入数据库后是删除缓存还是更新缓存，核对版本差异",
+      "gold": [
+        {
+          "segment_id": "o3",
+          "quote": "数据库事务提交后删除缓存键",
+          "start": 7,
+          "end": 20
+        },
+        {
+          "segment_id": "r3",
+          "quote": "数据库提交后直接更新缓存内容",
+          "start": 13,
+          "end": 27
+        }
+      ],
+      "query": {
+        "project": "订单",
+        "focus": "写入数据库后是删除缓存还是更新缓存，核对版本差异",
+        "jd": null,
+        "previous_question": null,
+        "answer": null,
+        "asked_topics": []
+      },
+      "gold_count": 2,
+      "hits_before_budget": 2,
+      "hits_after_budget": 2,
+      "recall": 1.0,
+      "top5": [
+        {
+          "ordinal": 2,
+          "text": "订单复盘更新流程：图示写成数据库提交后直接更新缓存内容；原实现记录写成删除缓存并等待下次读取回填，需要核对是否为不同版本。",
+          "text_hash": "f907019fd5b8ec11d336d27214278ac4846c982ba569a8bf2f83953d86bb7e28",
+          "sources": [
+            {
+              "segment_id": "r3",
+              "ordinal": 2,
+              "page": null,
+              "section": "合成段落 3",
+              "start": 0,
+              "end": 61
+            }
+          ],
+          "attachment_id": "orders-review",
+          "filename": "orders-review.txt",
+          "result_version": 1,
+          "score": 0.794364797972366
+        },
+        {
+          "ordinal": 2,
+          "text": "订单更新链路：数据库事务提交后删除缓存键，下次读取时再回填新值。缓存删除失败不回滚已经提交的数据库事务。",
+          "text_hash": "fdadb83c1fd35de321e83129ac3894bb8ff9e644d1eb9e723eb4abcccb11b4c7",
+          "sources": [
+            {
+              "segment_id": "o3",
+              "ordinal": 2,
+              "page": null,
+              "section": "合成段落 3",
+              "start": 0,
+              "end": 52
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.7842989715078109
+        },
+        {
+          "ordinal": 6,
+          "text": "订单方案取舍：对比写后更新缓存和写后删除缓存，团队采用删除策略以减少写路径耦合；代价是删除失败到补偿完成间可能读到旧值，并增加回源读取。",
+          "text_hash": "526262651298b385b71c2d3f65b26bf6ca95d9700e23d7cb832ef8c72b60cdf1",
+          "sources": [
+            {
+              "segment_id": "o7",
+              "ordinal": 6,
+              "page": null,
+              "section": "合成段落 7",
+              "start": 0,
+              "end": 68
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.7696235250446605
+        },
+        {
+          "ordinal": 4,
+          "text": "订单验证：集成测试先写入旧值并预热缓存，再更新数据库并读取新值。另用故障注入模拟 Redis 删除失败，检查补偿消息和重试后读取结果。",
+          "text_hash": "c46c185786e7e09b901c95f859f356b85f241b928f154723137d741b3e599ceb",
+          "sources": [
+            {
+              "segment_id": "o5",
+              "ordinal": 4,
+              "page": null,
+              "section": "合成段落 5",
+              "start": 0,
+              "end": 67
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.6851072321024557
+        },
+        {
+          "ordinal": 3,
+          "text": "订单失败补偿：缓存删除失败后发送 Kafka 消息，由团队补偿消费者再次删除缓存。最多重试三次，每次间隔十秒；仍失败时告警并交由人工处理。",
+          "text_hash": "3f09c7df42cb25e2bae8955617c563891814a92d40953b88aac241df215a2815",
+          "sources": [
+            {
+              "segment_id": "o4",
+              "ordinal": 3,
+              "page": null,
+              "section": "合成段落 4",
+              "start": 0,
+              "end": 69
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.6561612592173859
+        }
+      ],
+      "candidates": [
+        {
+          "attachment_id": "orders-review",
+          "ordinal": 2,
+          "score": 0.794364797972366
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 2,
+          "score": 0.7842989715078109
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 6,
+          "score": 0.7696235250446605
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 4,
+          "score": 0.6851072321024557
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 3,
+          "score": 0.6561612592173859
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 1,
+          "score": 0.6356618961254265
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 0,
+          "score": 0.597651294301167
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 7,
+          "score": 0.5722350690363163
+        },
+        {
+          "attachment_id": "orders-review",
+          "ordinal": 3,
+          "score": 0.5455307806864209
+        },
+        {
+          "attachment_id": "orders-review",
+          "ordinal": 0,
+          "score": 0.5268882955491823
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 5,
+          "score": 0.46335415130379526
+        },
+        {
+          "attachment_id": "orders-review",
+          "ordinal": 1,
+          "score": 0.4543792097915167
+        }
+      ],
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4561,
+        "output_reserved": 2048,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "excluded_by_budget": []
+    },
+    {
+      "id": "DEV24",
+      "category": "conflict",
+      "project": "订单",
+      "scope": [
+        "orders",
+        "orders-review"
+      ],
+      "focus": "是否做过删除失败的故障注入测试，核对两份验证记录",
+      "gold": [
+        {
+          "segment_id": "o5",
+          "quote": "故障注入模拟 Redis 删除失败",
+          "start": 34,
+          "end": 51
+        },
+        {
+          "segment_id": "r4",
+          "quote": "没有故障注入",
+          "start": 20,
+          "end": 26
+        }
+      ],
+      "query": {
+        "project": "订单",
+        "focus": "是否做过删除失败的故障注入测试，核对两份验证记录",
+        "jd": null,
+        "previous_question": null,
+        "answer": null,
+        "asked_topics": []
+      },
+      "gold_count": 2,
+      "hits_before_budget": 2,
+      "hits_after_budget": 2,
+      "recall": 1.0,
+      "top5": [
+        {
+          "ordinal": 3,
+          "text": "订单复盘验证：材料称只执行正常读写测试、没有故障注入；原验证记录包含模拟删除失败的补偿检查，需要确认覆盖范围。",
+          "text_hash": "b60f0fc56c32868e981dfc9395c37812518dc59aa607e05e2fb67ccc38a5889a",
+          "sources": [
+            {
+              "segment_id": "r4",
+              "ordinal": 3,
+              "page": null,
+              "section": "合成段落 4",
+              "start": 0,
+              "end": 55
+            }
+          ],
+          "attachment_id": "orders-review",
+          "filename": "orders-review.txt",
+          "result_version": 1,
+          "score": 0.7612404536662235
+        },
+        {
+          "ordinal": 4,
+          "text": "订单验证：集成测试先写入旧值并预热缓存，再更新数据库并读取新值。另用故障注入模拟 Redis 删除失败，检查补偿消息和重试后读取结果。",
+          "text_hash": "c46c185786e7e09b901c95f859f356b85f241b928f154723137d741b3e599ceb",
+          "sources": [
+            {
+              "segment_id": "o5",
+              "ordinal": 4,
+              "page": null,
+              "section": "合成段落 5",
+              "start": 0,
+              "end": 67
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.6292725444811573
+        },
+        {
+          "ordinal": 0,
+          "text": "订单复盘材料：同一订单接口的成功请求吞吐写为每秒三千次，未给出并发数和测试时长；这与原记录每秒一千次不同，需要核对测试条件。",
+          "text_hash": "01853975e1cd14cdd9d087d8d64ffa95b17795d4938b846da6bdf37a6438ff84",
+          "sources": [
+            {
+              "segment_id": "r1",
+              "ordinal": 0,
+              "page": null,
+              "section": "合成段落 1",
+              "start": 0,
+              "end": 62
+            }
+          ],
+          "attachment_id": "orders-review",
+          "filename": "orders-review.txt",
+          "result_version": 1,
+          "score": 0.5999859975969973
+        },
+        {
+          "ordinal": 0,
+          "text": "订单项目职责：候选人个人实现缓存读取接口和集成测试。数据库写入接口与补偿任务由团队其他成员负责，候选人没有参与补偿设计。",
+          "text_hash": "1d49e129b06a7b66e89b3171503fdf6b25c42a471cd3e57f2036b62b2ec9464c",
+          "sources": [
+            {
+              "segment_id": "o1",
+              "ordinal": 0,
+              "page": null,
+              "section": "合成段落 1",
+              "start": 0,
+              "end": 60
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.5741477958222206
+        },
+        {
+          "ordinal": 7,
+          "text": "订单能力边界：现有实现没有分布式锁、锁租约续期或 Kubernetes 自动扩缩容，资料只记录缓存读取、失效和团队补偿。",
+          "text_hash": "12400adf1570baeb686f4eeaa23e7ffd36ba73794b8a646698618d408067ddb3",
+          "sources": [
+            {
+              "segment_id": "o8",
+              "ordinal": 7,
+              "page": null,
+              "section": "合成段落 8",
+              "start": 0,
+              "end": 60
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.5266589049847754
+        }
+      ],
+      "candidates": [
+        {
+          "attachment_id": "orders-review",
+          "ordinal": 3,
+          "score": 0.7612404536662235
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 4,
+          "score": 0.6292725444811573
+        },
+        {
+          "attachment_id": "orders-review",
+          "ordinal": 0,
+          "score": 0.5999859975969973
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 0,
+          "score": 0.5741477958222206
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 7,
+          "score": 0.5266589049847754
+        },
+        {
+          "attachment_id": "orders-review",
+          "ordinal": 2,
+          "score": 0.5212849220766708
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 5,
+          "score": 0.5205438873428984
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 6,
+          "score": 0.519821428938193
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 3,
+          "score": 0.5118315048789235
+        },
+        {
+          "attachment_id": "orders-review",
+          "ordinal": 1,
+          "score": 0.5101972874873077
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 2,
+          "score": 0.4984037837771606
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 1,
+          "score": 0.44374003862582523
+        }
+      ],
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4527,
+        "output_reserved": 2048,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "excluded_by_budget": []
+    },
+    {
+      "id": "DEV25",
+      "category": "absent",
+      "project": "订单",
+      "scope": [
+        "orders"
+      ],
+      "focus": "项目采用的 GPU 显存优化算法及 CUDA 内核参数",
+      "gold": [],
+      "query": {
+        "project": "订单",
+        "focus": "项目采用的 GPU 显存优化算法及 CUDA 内核参数",
+        "jd": null,
+        "previous_question": null,
+        "answer": null,
+        "asked_topics": []
+      },
+      "gold_count": 0,
+      "hits_before_budget": 0,
+      "hits_after_budget": 0,
+      "recall": null,
+      "top5": [
+        {
+          "ordinal": 0,
+          "text": "订单项目职责：候选人个人实现缓存读取接口和集成测试。数据库写入接口与补偿任务由团队其他成员负责，候选人没有参与补偿设计。",
+          "text_hash": "1d49e129b06a7b66e89b3171503fdf6b25c42a471cd3e57f2036b62b2ec9464c",
+          "sources": [
+            {
+              "segment_id": "o1",
+              "ordinal": 0,
+              "page": null,
+              "section": "合成段落 1",
+              "start": 0,
+              "end": 60
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.48204572494313785
+        },
+        {
+          "ordinal": 5,
+          "text": "订单性能记录：在二百并发、持续十分钟的环境下，成功请求吞吐为每秒一千次，P95 延迟九十毫秒。记录不包含搜索项目的测试结果。",
+          "text_hash": "7212879fb1cd25169d0b7018129e659799eb12be4360adb8ed1f7c2cecca912c",
+          "sources": [
+            {
+              "segment_id": "o6",
+              "ordinal": 5,
+              "page": null,
+              "section": "合成段落 6",
+              "start": 0,
+              "end": 62
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.4717314546411989
+        },
+        {
+          "ordinal": 6,
+          "text": "订单方案取舍：对比写后更新缓存和写后删除缓存，团队采用删除策略以减少写路径耦合；代价是删除失败到补偿完成间可能读到旧值，并增加回源读取。",
+          "text_hash": "526262651298b385b71c2d3f65b26bf6ca95d9700e23d7cb832ef8c72b60cdf1",
+          "sources": [
+            {
+              "segment_id": "o7",
+              "ordinal": 6,
+              "page": null,
+              "section": "合成段落 7",
+              "start": 0,
+              "end": 68
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.45946804771132627
+        },
+        {
+          "ordinal": 7,
+          "text": "订单能力边界：现有实现没有分布式锁、锁租约续期或 Kubernetes 自动扩缩容，资料只记录缓存读取、失效和团队补偿。",
+          "text_hash": "12400adf1570baeb686f4eeaa23e7ffd36ba73794b8a646698618d408067ddb3",
+          "sources": [
+            {
+              "segment_id": "o8",
+              "ordinal": 7,
+              "page": null,
+              "section": "合成段落 8",
+              "start": 0,
+              "end": 60
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.4548976617106469
+        },
+        {
+          "ordinal": 3,
+          "text": "订单失败补偿：缓存删除失败后发送 Kafka 消息，由团队补偿消费者再次删除缓存。最多重试三次，每次间隔十秒；仍失败时告警并交由人工处理。",
+          "text_hash": "3f09c7df42cb25e2bae8955617c563891814a92d40953b88aac241df215a2815",
+          "sources": [
+            {
+              "segment_id": "o4",
+              "ordinal": 3,
+              "page": null,
+              "section": "合成段落 4",
+              "start": 0,
+              "end": 69
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.41454762885852453
+        }
+      ],
+      "candidates": [
+        {
+          "attachment_id": "orders",
+          "ordinal": 0,
+          "score": 0.48204572494313785
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 5,
+          "score": 0.4717314546411989
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 6,
+          "score": 0.45946804771132627
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 7,
+          "score": 0.4548976617106469
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 3,
+          "score": 0.41454762885852453
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 2,
+          "score": 0.4139033218304067
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 1,
+          "score": 0.3915038612021415
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 4,
+          "score": 0.38741908997620333
+        }
+      ],
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4526,
+        "output_reserved": 2048,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "excluded_by_budget": []
+    },
+    {
+      "id": "DEV26",
+      "category": "absent",
+      "project": "搜索",
+      "scope": [
+        "search"
+      ],
+      "focus": "项目采用的无人机飞行控制算法和电机转速参数",
+      "gold": [],
+      "query": {
+        "project": "搜索",
+        "focus": "项目采用的无人机飞行控制算法和电机转速参数",
+        "jd": null,
+        "previous_question": null,
+        "answer": null,
+        "asked_topics": []
+      },
+      "gold_count": 0,
+      "hits_before_budget": 0,
+      "hits_after_budget": 0,
+      "recall": null,
+      "top5": [
+        {
+          "ordinal": 0,
+          "text": "搜索项目职责：候选人负责商品搜索接口和中文分词配置，团队其他成员维护数据同步服务。该职责不属于订单缓存项目。",
+          "text_hash": "5f69c4e67543e9981094decc909782488dc7c3838e1482f380a3a332af76d1f4",
+          "sources": [
+            {
+              "segment_id": "s1",
+              "ordinal": 0,
+              "page": null,
+              "section": "合成段落 1",
+              "start": 0,
+              "end": 54
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.4845599353441951
+        },
+        {
+          "ordinal": 7,
+          "text": "搜索技术选择：对比 MySQL LIKE 和 Elasticsearch，后者支持中文分词与相关性排序，但要维护索引同步并接受短暂延迟。",
+          "text_hash": "b87a6576502d86e5b50d610995d84801808a7bb87e6bb9ce2eb478f70ffaaacc",
+          "sources": [
+            {
+              "segment_id": "s8",
+              "ordinal": 7,
+              "page": null,
+              "section": "合成段落 8",
+              "start": 0,
+              "end": 68
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.38906669151986906
+        },
+        {
+          "ordinal": 4,
+          "text": "搜索性能记录：在五十并发下，关键词查询吞吐每秒五百次，P95 延迟一百二十毫秒。此数字不代表订单服务性能。",
+          "text_hash": "12590f8b1a760bf696f411e43e207078c656b5b275f451179bf9da5aa2a4f5d1",
+          "sources": [
+            {
+              "segment_id": "s5",
+              "ordinal": 4,
+              "page": null,
+              "section": "合成段落 5",
+              "start": 0,
+              "end": 53
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.38275053190387576
+        },
+        {
+          "ordinal": 1,
+          "text": "搜索查询链路：商品标题写入 Elasticsearch 倒排索引，使用中文分词匹配关键词，按相关性排序返回商品列表。",
+          "text_hash": "420092aebfae69c1de373fb9120dd8ef767be4f958a40c69e07d47d1aa31b2d6",
+          "sources": [
+            {
+              "segment_id": "s2",
+              "ordinal": 1,
+              "page": null,
+              "section": "合成段落 2",
+              "start": 0,
+              "end": 58
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.37148079859730443
+        },
+        {
+          "ordinal": 5,
+          "text": "搜索一致性：商品数据库更新到搜索结果可见最多允许五秒延迟，通过积压长度告警和定时对账发现漏同步。",
+          "text_hash": "31cf4f993cc8d592274ef05abdcc1ebb0c76e78138340b62e870dc7e6248774a",
+          "sources": [
+            {
+              "segment_id": "s6",
+              "ordinal": 5,
+              "page": null,
+              "section": "合成段落 6",
+              "start": 0,
+              "end": 48
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.35523602275329885
+        }
+      ],
+      "candidates": [
+        {
+          "attachment_id": "search",
+          "ordinal": 0,
+          "score": 0.4845599353441951
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 7,
+          "score": 0.38906669151986906
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 4,
+          "score": 0.38275053190387576
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 1,
+          "score": 0.37148079859730443
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 5,
+          "score": 0.35523602275329885
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 6,
+          "score": 0.353762487631563
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 2,
+          "score": 0.2967091700757287
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 3,
+          "score": 0.2797363024205768
+        }
+      ],
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4373,
+        "output_reserved": 2048,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "excluded_by_budget": []
+    },
+    {
+      "id": "DEV27",
+      "category": "absent",
+      "project": "支付",
+      "scope": [
+        "payments"
+      ],
+      "focus": "项目使用的医学图像分割模型和肺部病灶标注方法",
+      "gold": [],
+      "query": {
+        "project": "支付",
+        "focus": "项目使用的医学图像分割模型和肺部病灶标注方法",
+        "jd": null,
+        "previous_question": null,
+        "answer": null,
+        "asked_topics": []
+      },
+      "gold_count": 0,
+      "hits_before_budget": 0,
+      "hits_after_budget": 0,
+      "recall": null,
+      "top5": [
+        {
+          "ordinal": 0,
+          "text": "支付职责：候选人实现支付回调接收和校验，资金清算由独立团队维护，不能将清算成果归为候选人个人实现。",
+          "text_hash": "214fcf47a7647a8002af1d23b5cd2bee8c31236c22eb634d5de0eb515acef57a",
+          "sources": [
+            {
+              "segment_id": "p1",
+              "ordinal": 0,
+              "page": null,
+              "section": "合成段落 1",
+              "start": 0,
+              "end": 49
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.38544118160244945
+        },
+        {
+          "ordinal": 4,
+          "text": "支付退款：按原支付流水创建退款申请，提交支付渠道后轮询退款状态，失败申请需要人工复核。",
+          "text_hash": "716fc4b6725350391be660b3a731e96fdf0d0eb3cf23bf9cd76b40b17a1d92b8",
+          "sources": [
+            {
+              "segment_id": "p5",
+              "ordinal": 4,
+              "page": null,
+              "section": "合成段落 5",
+              "start": 0,
+              "end": 43
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.35143444805783525
+        },
+        {
+          "ordinal": 6,
+          "text": "支付测试：重复发送同一支付通知两次，断言数据库只有一条有效流水和一次状态变更；另测试金额错误、签名错误与事务回滚。",
+          "text_hash": "5d98a9df82a5d0fff26fc57525a641dce1346d4010d245c407443927ceef5bb4",
+          "sources": [
+            {
+              "segment_id": "p7",
+              "ordinal": 6,
+              "page": null,
+              "section": "合成段落 7",
+              "start": 0,
+              "end": 57
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.3418179515752938
+        },
+        {
+          "ordinal": 3,
+          "text": "支付补偿：上游超时会再次发送回调；本服务将处理失败记录到本地任务表，人工核对资金状态，不使用订单项目的 Kafka 删除缓存队列。",
+          "text_hash": "5866d7e52bc8096e08201e1e22a4d7d7a04c7f9681f41764a1960b08cba1855c",
+          "sources": [
+            {
+              "segment_id": "p4",
+              "ordinal": 3,
+              "page": null,
+              "section": "合成段落 4",
+              "start": 0,
+              "end": 65
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.3417899979311114
+        },
+        {
+          "ordinal": 1,
+          "text": "支付幂等：回调以支付流水号作为唯一键，数据库唯一约束阻止重复入账，同一通知重复到达不会再次扣款。",
+          "text_hash": "fe0aa6d55e3d0ae33c59ca3a583a34575f57d569148845ddb6ba9eeefe86311c",
+          "sources": [
+            {
+              "segment_id": "p2",
+              "ordinal": 1,
+              "page": null,
+              "section": "合成段落 2",
+              "start": 0,
+              "end": 48
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.3383723713651129
+        }
+      ],
+      "candidates": [
+        {
+          "attachment_id": "payments",
+          "ordinal": 0,
+          "score": 0.38544118160244945
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 4,
+          "score": 0.35143444805783525
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 6,
+          "score": 0.3418179515752938
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 3,
+          "score": 0.3417899979311114
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 1,
+          "score": 0.3383723713651129
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 2,
+          "score": 0.33530570761899153
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 7,
+          "score": 0.31858971230621874
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 5,
+          "score": 0.30781399642805957
+        }
+      ],
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4413,
+        "output_reserved": 2048,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "excluded_by_budget": []
+    },
+    {
+      "id": "DEV28",
+      "category": "absent",
+      "project": "订单",
+      "scope": [
+        "orders",
+        "search",
+        "payments"
+      ],
+      "focus": "卫星轨道计算和火箭燃料配比实现细节",
+      "gold": [],
+      "query": {
+        "project": "订单",
+        "focus": "卫星轨道计算和火箭燃料配比实现细节",
+        "jd": null,
+        "previous_question": null,
+        "answer": null,
+        "asked_topics": []
+      },
+      "gold_count": 0,
+      "hits_before_budget": 0,
+      "hits_after_budget": 0,
+      "recall": null,
+      "top5": [
+        {
+          "ordinal": 3,
+          "text": "支付补偿：上游超时会再次发送回调；本服务将处理失败记录到本地任务表，人工核对资金状态，不使用订单项目的 Kafka 删除缓存队列。",
+          "text_hash": "5866d7e52bc8096e08201e1e22a4d7d7a04c7f9681f41764a1960b08cba1855c",
+          "sources": [
+            {
+              "segment_id": "p4",
+              "ordinal": 3,
+              "page": null,
+              "section": "合成段落 4",
+              "start": 0,
+              "end": 65
+            }
+          ],
+          "attachment_id": "payments",
+          "filename": "payments.txt",
+          "result_version": 1,
+          "score": 0.4268368912415233
+        },
+        {
+          "ordinal": 0,
+          "text": "订单项目职责：候选人个人实现缓存读取接口和集成测试。数据库写入接口与补偿任务由团队其他成员负责，候选人没有参与补偿设计。",
+          "text_hash": "1d49e129b06a7b66e89b3171503fdf6b25c42a471cd3e57f2036b62b2ec9464c",
+          "sources": [
+            {
+              "segment_id": "o1",
+              "ordinal": 0,
+              "page": null,
+              "section": "合成段落 1",
+              "start": 0,
+              "end": 60
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.413252243316238
+        },
+        {
+          "ordinal": 7,
+          "text": "订单能力边界：现有实现没有分布式锁、锁租约续期或 Kubernetes 自动扩缩容，资料只记录缓存读取、失效和团队补偿。",
+          "text_hash": "12400adf1570baeb686f4eeaa23e7ffd36ba73794b8a646698618d408067ddb3",
+          "sources": [
+            {
+              "segment_id": "o8",
+              "ordinal": 7,
+              "page": null,
+              "section": "合成段落 8",
+              "start": 0,
+              "end": 60
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.40152795492311705
+        },
+        {
+          "ordinal": 4,
+          "text": "订单验证：集成测试先写入旧值并预热缓存，再更新数据库并读取新值。另用故障注入模拟 Redis 删除失败，检查补偿消息和重试后读取结果。",
+          "text_hash": "c46c185786e7e09b901c95f859f356b85f241b928f154723137d741b3e599ceb",
+          "sources": [
+            {
+              "segment_id": "o5",
+              "ordinal": 4,
+              "page": null,
+              "section": "合成段落 5",
+              "start": 0,
+              "end": 67
+            }
+          ],
+          "attachment_id": "orders",
+          "filename": "orders.txt",
+          "result_version": 1,
+          "score": 0.3946536077769588
+        },
+        {
+          "ordinal": 0,
+          "text": "搜索项目职责：候选人负责商品搜索接口和中文分词配置，团队其他成员维护数据同步服务。该职责不属于订单缓存项目。",
+          "text_hash": "5f69c4e67543e9981094decc909782488dc7c3838e1482f380a3a332af76d1f4",
+          "sources": [
+            {
+              "segment_id": "s1",
+              "ordinal": 0,
+              "page": null,
+              "section": "合成段落 1",
+              "start": 0,
+              "end": 54
+            }
+          ],
+          "attachment_id": "search",
+          "filename": "search.txt",
+          "result_version": 1,
+          "score": 0.3885237461489922
+        }
+      ],
+      "candidates": [
+        {
+          "attachment_id": "payments",
+          "ordinal": 3,
+          "score": 0.4268368912415233
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 0,
+          "score": 0.413252243316238
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 7,
+          "score": 0.40152795492311705
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 4,
+          "score": 0.3946536077769588
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 0,
+          "score": 0.3885237461489922
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 6,
+          "score": 0.3765982700602449
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 2,
+          "score": 0.37222927741302486
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 1,
+          "score": 0.3663196134137167
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 2,
+          "score": 0.35814487012497975
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 3,
+          "score": 0.35807541518787295
+        },
+        {
+          "attachment_id": "orders",
+          "ordinal": 5,
+          "score": 0.35316412533926816
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 0,
+          "score": 0.3530211379384495
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 2,
+          "score": 0.35186713683232174
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 5,
+          "score": 0.34371994955423874
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 4,
+          "score": 0.3411018562103407
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 1,
+          "score": 0.34021528534767304
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 7,
+          "score": 0.327358729018126
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 7,
+          "score": 0.32640720064384493
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 1,
+          "score": 0.32413845485843523
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 6,
+          "score": 0.3196069660015805
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 6,
+          "score": 0.30883610363353764
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 5,
+          "score": 0.30360870939245294
+        },
+        {
+          "attachment_id": "payments",
+          "ordinal": 4,
+          "score": 0.3027093671480614
+        },
+        {
+          "attachment_id": "search",
+          "ordinal": 3,
+          "score": 0.2594357156466591
+        }
+      ],
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 4474,
+        "output_reserved": 2048,
+        "context_tokens": 32000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "excluded_by_budget": []
+    }
+  ],
+  "limitations": [
+    "Development set, not independent held-out evaluation",
+    "Scope is fixture supplied; this script does not exercise database authorization or version invalidation",
+    "Production splitter/embed/cosine/budget; selection loop reproduces current ranking rules",
+    "Absent-query nonempty retrieval is not itself proof of hallucinated model output"
+  ],
+  "baseline": {
+    "positive_cases": 24,
+    "macro_recall": 1.0,
+    "micro_recall": 1.0,
+    "gold_groups": 34,
+    "covered_groups": 34,
+    "by_category": {
+      "term": {
+        "n": 6,
+        "macro_recall": 1.0
+      },
+      "paraphrase": {
+        "n": 6,
+        "macro_recall": 1.0
+      },
+      "history": {
+        "n": 4,
+        "macro_recall": 1.0
+      },
+      "cross_project": {
+        "n": 4,
+        "macro_recall": 1.0
+      },
+      "conflict": {
+        "n": 4,
+        "macro_recall": 1.0
+      }
+    },
+    "absent_cases": 4,
+    "absent_nonempty": 4,
+    "failed_case_ids": []
+  },
+  "threshold_development_grid": [
+    {
+      "threshold": 0.0,
+      "macro_recall": 1.0,
+      "absent_empty": 0
+    },
+    {
+      "threshold": 0.3,
+      "macro_recall": 1.0,
+      "absent_empty": 0
+    },
+    {
+      "threshold": 0.45,
+      "macro_recall": 1.0,
+      "absent_empty": 2
+    },
+    {
+      "threshold": 0.55,
+      "macro_recall": 0.9166666666666666,
+      "absent_empty": 4
+    },
+    {
+      "threshold": 0.65,
+      "macro_recall": 0.7291666666666666,
+      "absent_empty": 4
+    }
+  ],
+  "completed": true
+}

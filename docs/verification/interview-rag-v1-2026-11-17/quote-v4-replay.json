@@ -1,0 +1,669 @@
+{
+  "model": "deepseek-flash",
+  "synthetic_only": true,
+  "calls": [
+    {
+      "stage": "score",
+      "seconds": 20.846,
+      "usage": {
+        "completion_tokens": 3760,
+        "prompt_tokens": 1239,
+        "total_tokens": 4999,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 2905,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1239
+      },
+      "finish_reason": "stop",
+      "output": {
+        "items": [
+          {
+            "question_id": "e4fd855773304c669128e8bc57e2b031",
+            "answer_id": "2c1a4a98c08f4f3bb8dbe0b571b3c241",
+            "status": "insufficient",
+            "score": null,
+            "reason": "回答只笼统说明自己负责缓存接口，没有说明与补偿任务的具体工作边界，无法评价个人职责与贡献。",
+            "spans": [
+              {
+                "quote": "第 2 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。"
+              }
+            ]
+          },
+          {
+            "question_id": "90770c5763144a538cfa52033b6a1af4",
+            "answer_id": "68d172cf306b4b658f63201648810954",
+            "status": "assessed",
+            "score": 2,
+            "reason": "只复述了更新数据库后删除缓存这一选择，没有解释为什么不直接更新缓存，缺少架构选择理由与过程。",
+            "spans": [
+              {
+                "quote": "第 3 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。"
+              }
+            ]
+          },
+          {
+            "question_id": "f96a2b2ffd4d437da569133020f63edf",
+            "answer_id": "731561c85b3748cda62dafb3c9bcfdbd",
+            "status": "insufficient",
+            "score": null,
+            "reason": "回答只描述正常写后删除和集成测试，没有说明删除失败发生时个人在缓存接口侧如何处理，无法评价异常处理与可靠性。",
+            "spans": [
+              {
+                "quote": "第 4 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。"
+              }
+            ]
+          },
+          {
+            "question_id": "4dde01c04af34849b07f7a026de4cd47",
+            "answer_id": "7c66d647d897456985be681b14228886",
+            "status": "insufficient",
+            "score": null,
+            "reason": "回答未提及异步重试或替代团队补偿任务，也没有说明收益与代价，无法评价方案权衡。",
+            "spans": [
+              {
+                "quote": "第 5 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。"
+              }
+            ]
+          },
+          {
+            "question_id": "a6c084b7941f4329b693032b23d935d5",
+            "answer_id": "c708629f5d7942f2a32541beedc9420a",
+            "status": "assessed",
+            "score": 2,
+            "reason": "只有“使用集成测试验证读到新值”的结论，没有说明测试如何执行、以什么断言或指标判定读到新值，验证过程不足。",
+            "spans": [
+              {
+                "quote": "第 6 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。"
+              }
+            ]
+          },
+          {
+            "question_id": "7a6a232827054769b8270927802eb882",
+            "answer_id": "77bb96f0cf504ea89248ed0c0a7eeb40",
+            "status": "assessed",
+            "score": 4,
+            "reason": "明确了自己负责缓存接口并使用集成测试验证，但没有逐项确认缓存读取、缓存接口和集成测试三项中哪些是本人实际完成并交付，职责边界仍不清楚。",
+            "spans": [
+              {
+                "quote": "第 7 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。"
+              }
+            ]
+          },
+          {
+            "question_id": "3b5b0372e66e4856a81af1d870dfe580",
+            "answer_id": "73cc0c96a92b4851a1b3282f5d4cce45",
+            "status": "insufficient",
+            "score": null,
+            "reason": "回答仅说用集成测试检查缓存读写、补偿任务由团队负责，未说明缓存读取与数据库写后失效分开处理是基于什么考虑形成的，无法评价架构设计。",
+            "spans": [
+              {
+                "quote": "最后回答：我用集成测试检查缓存读写，补偿任务由团队负责。FINAL_ANSWER_TAIL"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "advice",
+      "seconds": 12.216,
+      "usage": {
+        "completion_tokens": 2166,
+        "prompt_tokens": 4011,
+        "total_tokens": 6177,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 1398,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 4011
+      },
+      "finish_reason": "stop",
+      "output": {
+        "suggestions": [
+          {
+            "question_id": "e4fd855773304c669128e8bc57e2b031",
+            "evidence_ids": [
+              "835ba794bbc04f2db1824cee1c275350"
+            ],
+            "advice": "建议核对个人与团队补偿任务的具体边界：缓存删除失败时，个人在缓存接口侧是否负责上报、重试、告警或兜底，以及团队补偿的触发条件和验收责任。现有资料只说明“个人负责缓存读取，团队负责补偿”，缺少交接细节。"
+          },
+          {
+            "question_id": "90770c5763144a538cfa52033b6a1af4",
+            "evidence_ids": [
+              "7d21f7d1ec9843afa2b1e378cca9f134"
+            ],
+            "advice": "建议补充核对写后失效与直接更新缓存的方案取舍依据，例如并发更新、一致性要求、吞吐 1000 的约束，以及“没有分布式锁经历”对方案选择的影响。现有资料只描述采用写后失效，未体现当时方案对比和决策理由。"
+          },
+          {
+            "question_id": "f96a2b2ffd4d437da569133020f63edf",
+            "evidence_ids": [
+              "146f11037b7748b591d34d32d6cb0409"
+            ],
+            "advice": "建议核对删除失败发生时个人在缓存接口侧的具体处理动作，以及这些动作与团队补偿任务的边界。现有资料仅说明失败进入团队补偿任务，未体现个人侧如何避免后续请求读到旧数据。"
+          },
+          {
+            "question_id": "4dde01c04af34849b07f7a026de4cd47",
+            "evidence_ids": [
+              "fa298cf88a0e40a99b64725b783abf3a"
+            ],
+            "advice": "建议结合吞吐 1000 的背景核对异步重试替代团队补偿的收益与代价，包括重试队列、退避策略、幂等、积压监控和一致性验收。现有资料只有团队补偿和吞吐信息，未提供异步重试方案的依据。"
+          },
+          {
+            "question_id": "a6c084b7941f4329b693032b23d935d5",
+            "evidence_ids": [
+              "a4f05483ac664ce8b0dd0cca3ee3448d"
+            ],
+            "advice": "建议核对集成测试的具体执行方式、测试数据和断言指标，特别是如何判定读到的是新值。现有资料只说明使用集成测试验证缓存更新，未包含执行步骤或新值判定依据。"
+          },
+          {
+            "question_id": "7a6a232827054769b8270927802eb882",
+            "evidence_ids": [
+              "ab099f216fca40d8927532e2acc98739",
+              "504fdde67f7d474ea9b7d2e891226f42"
+            ],
+            "advice": "建议把个人交付项按缓存读取、缓存接口、集成测试分别列出可核验产出，并核对“负责缓存读取”和“负责缓存接口”的范围口径，明确哪些由本人完成、哪些属于团队补偿任务。"
+          },
+          {
+            "question_id": "3b5b0372e66e4856a81af1d870dfe580",
+            "evidence_ids": [
+              "9090cdd5f53c4d8d9ef24d58d9692bf1",
+              "5b0c1253c134444bbac2423905eb2479"
+            ],
+            "advice": "建议补充核对缓存读取与数据库写后失效分开处理这一结构形成时的约束和取舍，例如读多写少、吞吐 1000、一致性要求、无分布式锁经历及团队补偿机制的影响。现有资料描述了结构，但未体现决策依据。"
+          }
+        ]
+      }
+    }
+  ],
+  "automatic_pass": true,
+  "output_tokens": 8192,
+  "question_count": 8,
+  "semantic_review": "pending; exact quote validation is not semantic acceptance",
+  "report": {
+    "schema_version": "interview-report-v1",
+    "prompt_version": "answer-only-report-v4",
+    "model": "deepseek-flash",
+    "rubric": {
+      "0": "明确表示不会或没有作答该考察点",
+      "2": "仅给结论，缺少过程",
+      "4": "说明部分步骤，关键解释不足",
+      "6": "过程与理由基本清楚",
+      "8": "有具体过程、理由及局限",
+      "10": "过程、理由、局限和验证均有具体说明"
+    },
+    "overall_score": 2.7,
+    "coverage": {
+      "questions": 8,
+      "answered": 8,
+      "assessed": 3,
+      "dimensions": 3
+    },
+    "dimensions": [
+      {
+        "id": "ownership",
+        "name": "个人职责与贡献",
+        "score": 4.0,
+        "reason": null
+      },
+      {
+        "id": "design",
+        "name": "架构与技术选择",
+        "score": 2.0,
+        "reason": null
+      },
+      {
+        "id": "reliability",
+        "name": "异常处理与可靠性",
+        "score": null,
+        "reason": "未考察或回答依据不足"
+      },
+      {
+        "id": "tradeoffs",
+        "name": "方案权衡与改进",
+        "score": null,
+        "reason": "未考察或回答依据不足"
+      },
+      {
+        "id": "validation",
+        "name": "验证与效果",
+        "score": 2.0,
+        "reason": null
+      }
+    ],
+    "items": [
+      {
+        "answer": "第 1 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。",
+        "answer_id": "54c68d73e75e4faab145b4be9ad8f36f",
+        "dimension": null,
+        "question": "请先做一个自我介绍，重点说明你在订单相关项目中的角色和职责？",
+        "question_id": "c1650a0163224067a8f82322af79a3c7",
+        "turn_number": 1,
+        "status": "not_assessed",
+        "score": null,
+        "reason": "本轮未考察固定评分维度",
+        "spans": []
+      },
+      {
+        "answer": "第 2 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。",
+        "answer_id": "2c1a4a98c08f4f3bb8dbe0b571b3c241",
+        "dimension": "ownership",
+        "question": "资料显示团队负责补偿任务，你个人与补偿任务的具体工作边界是什么？",
+        "question_id": "e4fd855773304c669128e8bc57e2b031",
+        "turn_number": 2,
+        "status": "insufficient",
+        "score": null,
+        "reason": "回答只笼统说明自己负责缓存接口，没有说明与补偿任务的具体工作边界，无法评价个人职责与贡献。",
+        "spans": [
+          {
+            "start": 0,
+            "end": 40,
+            "quote": "第 2 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。"
+          }
+        ]
+      },
+      {
+        "answer": "第 3 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。",
+        "answer_id": "68d172cf306b4b658f63201648810954",
+        "dimension": "design",
+        "question": "你提到更新数据库后删除缓存，当时为什么不选择直接更新缓存而采用写后失效的策略呢？",
+        "question_id": "90770c5763144a538cfa52033b6a1af4",
+        "turn_number": 3,
+        "status": "assessed",
+        "score": 2,
+        "reason": "只复述了更新数据库后删除缓存这一选择，没有解释为什么不直接更新缓存，缺少架构选择理由与过程。",
+        "spans": [
+          {
+            "start": 0,
+            "end": 40,
+            "quote": "第 3 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。"
+          }
+        ]
+      },
+      {
+        "answer": "第 4 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。",
+        "answer_id": "731561c85b3748cda62dafb3c9bcfdbd",
+        "dimension": "reliability",
+        "question": "资料显示数据库写后缓存删除失败会进入团队补偿任务，那么删除失败发生时，你个人在缓存接口侧会如何处理，以避免后续请求读到旧数据？",
+        "question_id": "f96a2b2ffd4d437da569133020f63edf",
+        "turn_number": 4,
+        "status": "insufficient",
+        "score": null,
+        "reason": "回答只描述正常写后删除和集成测试，没有说明删除失败发生时个人在缓存接口侧如何处理，无法评价异常处理与可靠性。",
+        "spans": [
+          {
+            "start": 0,
+            "end": 40,
+            "quote": "第 4 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。"
+          }
+        ]
+      },
+      {
+        "answer": "第 5 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。",
+        "answer_id": "7c66d647d897456985be681b14228886",
+        "dimension": "tradeoffs",
+        "question": "在吞吐 1000 的场景下，用异步重试替代团队补偿任务来处理数据库写后缓存删除失败，这个替代方案的收益和需要承担的代价分别是什么？",
+        "question_id": "4dde01c04af34849b07f7a026de4cd47",
+        "turn_number": 5,
+        "status": "insufficient",
+        "score": null,
+        "reason": "回答未提及异步重试或替代团队补偿任务，也没有说明收益与代价，无法评价方案权衡。",
+        "spans": [
+          {
+            "start": 0,
+            "end": 40,
+            "quote": "第 5 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。"
+          }
+        ]
+      },
+      {
+        "answer": "第 6 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。",
+        "answer_id": "c708629f5d7942f2a32541beedc9420a",
+        "dimension": "validation",
+        "question": "资料显示你用集成测试验证缓存更新，能否具体说明这个测试是如何执行的、又以什么断言或指标判定读到的是新值？",
+        "question_id": "a6c084b7941f4329b693032b23d935d5",
+        "turn_number": 6,
+        "status": "assessed",
+        "score": 2,
+        "reason": "只有“使用集成测试验证读到新值”的结论，没有说明测试如何执行、以什么断言或指标判定读到新值，验证过程不足。",
+        "spans": [
+          {
+            "start": 0,
+            "end": 40,
+            "quote": "第 6 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。"
+          }
+        ]
+      },
+      {
+        "answer": "第 7 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。",
+        "answer_id": "77bb96f0cf504ea89248ed0c0a7eeb40",
+        "dimension": "ownership",
+        "question": "资料里一处写你个人负责缓存读取，另一处写你负责缓存接口和集成测试，这三项中哪些是你本人实际完成并交付的？",
+        "question_id": "7a6a232827054769b8270927802eb882",
+        "turn_number": 7,
+        "status": "assessed",
+        "score": 4,
+        "reason": "明确了自己负责缓存接口并使用集成测试验证，但没有逐项确认缓存读取、缓存接口和集成测试三项中哪些是本人实际完成并交付，职责边界仍不清楚。",
+        "spans": [
+          {
+            "start": 0,
+            "end": 40,
+            "quote": "第 7 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。"
+          }
+        ]
+      },
+      {
+        "answer": "最后回答：我用集成测试检查缓存读写，补偿任务由团队负责。FINAL_ANSWER_TAIL",
+        "answer_id": "73cc0c96a92b4851a1b3282f5d4cce45",
+        "dimension": "design",
+        "question": "在吞吐 1000 的订单项目中，缓存读取与数据库写后失效分开处理这一结构，当时是基于什么考虑形成的？",
+        "question_id": "3b5b0372e66e4856a81af1d870dfe580",
+        "turn_number": 8,
+        "status": "insufficient",
+        "score": null,
+        "reason": "回答仅说用集成测试检查缓存读写、补偿任务由团队负责，未说明缓存读取与数据库写后失效分开处理是基于什么考虑形成的，无法评价架构设计。",
+        "spans": [
+          {
+            "start": 0,
+            "end": 45,
+            "quote": "最后回答：我用集成测试检查缓存读写，补偿任务由团队负责。FINAL_ANSWER_TAIL"
+          }
+        ]
+      }
+    ],
+    "suggestions": [
+      {
+        "question_id": "e4fd855773304c669128e8bc57e2b031",
+        "evidence_ids": [
+          "835ba794bbc04f2db1824cee1c275350"
+        ],
+        "advice": "建议核对个人与团队补偿任务的具体边界：缓存删除失败时，个人在缓存接口侧是否负责上报、重试、告警或兜底，以及团队补偿的触发条件和验收责任。现有资料只说明“个人负责缓存读取，团队负责补偿”，缺少交接细节。"
+      },
+      {
+        "question_id": "90770c5763144a538cfa52033b6a1af4",
+        "evidence_ids": [
+          "7d21f7d1ec9843afa2b1e378cca9f134"
+        ],
+        "advice": "建议补充核对写后失效与直接更新缓存的方案取舍依据，例如并发更新、一致性要求、吞吐 1000 的约束，以及“没有分布式锁经历”对方案选择的影响。现有资料只描述采用写后失效，未体现当时方案对比和决策理由。"
+      },
+      {
+        "question_id": "f96a2b2ffd4d437da569133020f63edf",
+        "evidence_ids": [
+          "146f11037b7748b591d34d32d6cb0409"
+        ],
+        "advice": "建议核对删除失败发生时个人在缓存接口侧的具体处理动作，以及这些动作与团队补偿任务的边界。现有资料仅说明失败进入团队补偿任务，未体现个人侧如何避免后续请求读到旧数据。"
+      },
+      {
+        "question_id": "4dde01c04af34849b07f7a026de4cd47",
+        "evidence_ids": [
+          "fa298cf88a0e40a99b64725b783abf3a"
+        ],
+        "advice": "建议结合吞吐 1000 的背景核对异步重试替代团队补偿的收益与代价，包括重试队列、退避策略、幂等、积压监控和一致性验收。现有资料只有团队补偿和吞吐信息，未提供异步重试方案的依据。"
+      },
+      {
+        "question_id": "a6c084b7941f4329b693032b23d935d5",
+        "evidence_ids": [
+          "a4f05483ac664ce8b0dd0cca3ee3448d"
+        ],
+        "advice": "建议核对集成测试的具体执行方式、测试数据和断言指标，特别是如何判定读到的是新值。现有资料只说明使用集成测试验证缓存更新，未包含执行步骤或新值判定依据。"
+      },
+      {
+        "question_id": "7a6a232827054769b8270927802eb882",
+        "evidence_ids": [
+          "ab099f216fca40d8927532e2acc98739",
+          "504fdde67f7d474ea9b7d2e891226f42"
+        ],
+        "advice": "建议把个人交付项按缓存读取、缓存接口、集成测试分别列出可核验产出，并核对“负责缓存读取”和“负责缓存接口”的范围口径，明确哪些由本人完成、哪些属于团队补偿任务。"
+      },
+      {
+        "question_id": "3b5b0372e66e4856a81af1d870dfe580",
+        "evidence_ids": [
+          "9090cdd5f53c4d8d9ef24d58d9692bf1",
+          "5b0c1253c134444bbac2423905eb2479"
+        ],
+        "advice": "建议补充核对缓存读取与数据库写后失效分开处理这一结构形成时的约束和取舍，例如读多写少、吞吐 1000、一致性要求、无分布式锁经历及团队补偿机制的影响。现有资料描述了结构，但未体现决策依据。"
+      }
+    ],
+    "evidence": [
+      {
+        "attachment_id": "e96a5cdba59a4a4a879b8db5f9f8ef90",
+        "evidence_id": "835ba794bbc04f2db1824cee1c275350",
+        "filename": "验证.txt",
+        "index_config_hash": "a9ee079a6bee051482f1100f64ad02f7d1091bc5407757563925ee9650018a0a",
+        "index_id": "f06b62ff2c324f699b0ac7974b769aaf",
+        "ordinal": 0,
+        "question_id": "e4fd855773304c669128e8bc57e2b031",
+        "result_version": 1,
+        "score": 0.7519091953308219,
+        "sources": [
+          {
+            "end": 46,
+            "ordinal": 0,
+            "page": null,
+            "section": "字符 1 起",
+            "segment_id": "330c30cf40ca4151a7e62d6f16e2163a",
+            "start": 0
+          }
+        ],
+        "state": "submitted",
+        "text": "订单项目使用集成测试验证缓存更新。个人负责缓存读取，团队负责补偿。TAIL_EVIDENCE",
+        "text_hash": "9cd93f163bc6078d06ec5ace49f643bbc8af684506f192a63e7435616549167e"
+      },
+      {
+        "attachment_id": "087c11e6606e4c938796488831905c2e",
+        "evidence_id": "7d21f7d1ec9843afa2b1e378cca9f134",
+        "filename": "订单.md",
+        "index_config_hash": "a9ee079a6bee051482f1100f64ad02f7d1091bc5407757563925ee9650018a0a",
+        "index_id": "b7c377b78c8f43af88d17f972c93a90f",
+        "ordinal": 0,
+        "question_id": "90770c5763144a538cfa52033b6a1af4",
+        "result_version": 1,
+        "score": 0.7659328120543824,
+        "sources": [
+          {
+            "end": 50,
+            "ordinal": 0,
+            "page": null,
+            "section": "字符 1 起",
+            "segment_id": "1b5c4f09ad5b405bb5d15b9a681ba5df",
+            "start": 0
+          }
+        ],
+        "state": "submitted",
+        "text": "# 订单\n个人负责缓存接口；数据库写后失效，失败进入团队补偿任务。吞吐 1000。没有分布式锁经历。",
+        "text_hash": "b504a9e2e1a4c2d04989e23a07fa1e0da93da64b142c7a7919278bb28f6fe7b0"
+      },
+      {
+        "attachment_id": "087c11e6606e4c938796488831905c2e",
+        "evidence_id": "146f11037b7748b591d34d32d6cb0409",
+        "filename": "订单.md",
+        "index_config_hash": "a9ee079a6bee051482f1100f64ad02f7d1091bc5407757563925ee9650018a0a",
+        "index_id": "b7c377b78c8f43af88d17f972c93a90f",
+        "ordinal": 0,
+        "question_id": "f96a2b2ffd4d437da569133020f63edf",
+        "result_version": 1,
+        "score": 0.7477166243845648,
+        "sources": [
+          {
+            "end": 50,
+            "ordinal": 0,
+            "page": null,
+            "section": "字符 1 起",
+            "segment_id": "1b5c4f09ad5b405bb5d15b9a681ba5df",
+            "start": 0
+          }
+        ],
+        "state": "submitted",
+        "text": "# 订单\n个人负责缓存接口；数据库写后失效，失败进入团队补偿任务。吞吐 1000。没有分布式锁经历。",
+        "text_hash": "b504a9e2e1a4c2d04989e23a07fa1e0da93da64b142c7a7919278bb28f6fe7b0"
+      },
+      {
+        "attachment_id": "087c11e6606e4c938796488831905c2e",
+        "evidence_id": "fa298cf88a0e40a99b64725b783abf3a",
+        "filename": "订单.md",
+        "index_config_hash": "a9ee079a6bee051482f1100f64ad02f7d1091bc5407757563925ee9650018a0a",
+        "index_id": "b7c377b78c8f43af88d17f972c93a90f",
+        "ordinal": 0,
+        "question_id": "4dde01c04af34849b07f7a026de4cd47",
+        "result_version": 1,
+        "score": 0.7702657916854423,
+        "sources": [
+          {
+            "end": 50,
+            "ordinal": 0,
+            "page": null,
+            "section": "字符 1 起",
+            "segment_id": "1b5c4f09ad5b405bb5d15b9a681ba5df",
+            "start": 0
+          }
+        ],
+        "state": "submitted",
+        "text": "# 订单\n个人负责缓存接口；数据库写后失效，失败进入团队补偿任务。吞吐 1000。没有分布式锁经历。",
+        "text_hash": "b504a9e2e1a4c2d04989e23a07fa1e0da93da64b142c7a7919278bb28f6fe7b0"
+      },
+      {
+        "attachment_id": "e96a5cdba59a4a4a879b8db5f9f8ef90",
+        "evidence_id": "a4f05483ac664ce8b0dd0cca3ee3448d",
+        "filename": "验证.txt",
+        "index_config_hash": "a9ee079a6bee051482f1100f64ad02f7d1091bc5407757563925ee9650018a0a",
+        "index_id": "f06b62ff2c324f699b0ac7974b769aaf",
+        "ordinal": 0,
+        "question_id": "a6c084b7941f4329b693032b23d935d5",
+        "result_version": 1,
+        "score": 0.7856614530255714,
+        "sources": [
+          {
+            "end": 46,
+            "ordinal": 0,
+            "page": null,
+            "section": "字符 1 起",
+            "segment_id": "330c30cf40ca4151a7e62d6f16e2163a",
+            "start": 0
+          }
+        ],
+        "state": "submitted",
+        "text": "订单项目使用集成测试验证缓存更新。个人负责缓存读取，团队负责补偿。TAIL_EVIDENCE",
+        "text_hash": "9cd93f163bc6078d06ec5ace49f643bbc8af684506f192a63e7435616549167e"
+      },
+      {
+        "attachment_id": "e96a5cdba59a4a4a879b8db5f9f8ef90",
+        "evidence_id": "ab099f216fca40d8927532e2acc98739",
+        "filename": "验证.txt",
+        "index_config_hash": "a9ee079a6bee051482f1100f64ad02f7d1091bc5407757563925ee9650018a0a",
+        "index_id": "f06b62ff2c324f699b0ac7974b769aaf",
+        "ordinal": 0,
+        "question_id": "7a6a232827054769b8270927802eb882",
+        "result_version": 1,
+        "score": 0.8071377992411481,
+        "sources": [
+          {
+            "end": 46,
+            "ordinal": 0,
+            "page": null,
+            "section": "字符 1 起",
+            "segment_id": "330c30cf40ca4151a7e62d6f16e2163a",
+            "start": 0
+          }
+        ],
+        "state": "submitted",
+        "text": "订单项目使用集成测试验证缓存更新。个人负责缓存读取，团队负责补偿。TAIL_EVIDENCE",
+        "text_hash": "9cd93f163bc6078d06ec5ace49f643bbc8af684506f192a63e7435616549167e"
+      },
+      {
+        "attachment_id": "087c11e6606e4c938796488831905c2e",
+        "evidence_id": "504fdde67f7d474ea9b7d2e891226f42",
+        "filename": "订单.md",
+        "index_config_hash": "a9ee079a6bee051482f1100f64ad02f7d1091bc5407757563925ee9650018a0a",
+        "index_id": "b7c377b78c8f43af88d17f972c93a90f",
+        "ordinal": 0,
+        "question_id": "7a6a232827054769b8270927802eb882",
+        "result_version": 1,
+        "score": 0.7394232483414223,
+        "sources": [
+          {
+            "end": 50,
+            "ordinal": 0,
+            "page": null,
+            "section": "字符 1 起",
+            "segment_id": "1b5c4f09ad5b405bb5d15b9a681ba5df",
+            "start": 0
+          }
+        ],
+        "state": "submitted",
+        "text": "# 订单\n个人负责缓存接口；数据库写后失效，失败进入团队补偿任务。吞吐 1000。没有分布式锁经历。",
+        "text_hash": "b504a9e2e1a4c2d04989e23a07fa1e0da93da64b142c7a7919278bb28f6fe7b0"
+      },
+      {
+        "attachment_id": "e96a5cdba59a4a4a879b8db5f9f8ef90",
+        "evidence_id": "9090cdd5f53c4d8d9ef24d58d9692bf1",
+        "filename": "验证.txt",
+        "index_config_hash": "a9ee079a6bee051482f1100f64ad02f7d1091bc5407757563925ee9650018a0a",
+        "index_id": "f06b62ff2c324f699b0ac7974b769aaf",
+        "ordinal": 0,
+        "question_id": "3b5b0372e66e4856a81af1d870dfe580",
+        "result_version": 1,
+        "score": 0.7984383283473538,
+        "sources": [
+          {
+            "end": 46,
+            "ordinal": 0,
+            "page": null,
+            "section": "字符 1 起",
+            "segment_id": "330c30cf40ca4151a7e62d6f16e2163a",
+            "start": 0
+          }
+        ],
+        "state": "submitted",
+        "text": "订单项目使用集成测试验证缓存更新。个人负责缓存读取，团队负责补偿。TAIL_EVIDENCE",
+        "text_hash": "9cd93f163bc6078d06ec5ace49f643bbc8af684506f192a63e7435616549167e"
+      },
+      {
+        "attachment_id": "087c11e6606e4c938796488831905c2e",
+        "evidence_id": "5b0c1253c134444bbac2423905eb2479",
+        "filename": "订单.md",
+        "index_config_hash": "a9ee079a6bee051482f1100f64ad02f7d1091bc5407757563925ee9650018a0a",
+        "index_id": "b7c377b78c8f43af88d17f972c93a90f",
+        "ordinal": 0,
+        "question_id": "3b5b0372e66e4856a81af1d870dfe580",
+        "result_version": 1,
+        "score": 0.7567509745952348,
+        "sources": [
+          {
+            "end": 50,
+            "ordinal": 0,
+            "page": null,
+            "section": "字符 1 起",
+            "segment_id": "1b5c4f09ad5b405bb5d15b9a681ba5df",
+            "start": 0
+          }
+        ],
+        "state": "submitted",
+        "text": "# 订单\n个人负责缓存接口；数据库写后失效，失败进入团队补偿任务。吞吐 1000。没有分布式锁经历。",
+        "text_hash": "b504a9e2e1a4c2d04989e23a07fa1e0da93da64b142c7a7919278bb28f6fe7b0"
+      }
+    ],
+    "limitation": "仅评价实际回答的表达与论证，不提供权威技术判分；资料建议不参与评分。"
+  }
+}

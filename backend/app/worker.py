@@ -1,4 +1,4 @@
-"""Independent bounded JD worker: python -m app.worker (from backend)."""
+"""Independent bounded chat worker: python -m app.worker (from backend)."""
 import asyncio
 import json
 import logging
@@ -9,13 +9,17 @@ from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import select, text, update
 from sqlalchemy.exc import OperationalError
-from app.agents import stream_agent_response, extract_jd_structured
+from app.agents import stream_agent_response, extract_jd_structured, extract_interview_feedback
 from app.config import get_settings
 from app.database import async_session_factory
-from app.models.chat import ChatMessage, ChatSession
+from app.models.chat import ChatMessage, ChatSession, SessionStatus
 from app.models.chat_run import ChatRun
 from app.services.run_events import RunEvents
 from app.services.sqlite_errors import is_sqlite_busy
+from app.agents import stream_attachment_response
+from app.services.attachments.context import ContextPlan
+from app.services.attachments.uploads import UploadError
+from langchain_core.messages import messages_from_dict
 
 log = logging.getLogger(__name__)
 
@@ -38,6 +42,8 @@ async def claim(worker_id):
         await db.execute(update(ChatRun).where(ChatRun.status == 'queued',
             ChatRun.created_at < datetime.now(timezone.utc) - timedelta(seconds=settings.run_queue_timeout))
             .values(status='failed', error_code='queue_timeout'))
+        from app.services.interview_execution import reconcile
+        await reconcile(db)
         run = await db.scalar(select(ChatRun).where(ChatRun.status == 'queued').order_by(ChatRun.created_at).limit(1))
         if run:
             run.status = 'running'
@@ -76,9 +82,15 @@ async def _persist_once(run, status=None, error=None):
         current.error_code = error
         message = await db.get(ChatMessage, current.assistant_message_id)
         message.content = run.result_text
+        session = await db.get(ChatSession, current.session_id)
+        session.updated_at = datetime.now(timezone.utc)
         if status == 'succeeded' and run.structured_json:
-            session = await db.get(ChatSession, current.session_id)
-            session.jd_content = run.structured_json
+            context = json.loads(run.input_json)
+            if context.get('agent_type', 'jd') == 'jd':
+                session.jd_content = run.structured_json
+            elif context.get('end_interview'):
+                session.feedback = run.structured_json
+                session.status = SessionStatus.COMPLETED
         await db.commit()
         run.status, run.error_code = current.status, error
         run.cancel_requested = current.cancel_requested
@@ -86,6 +98,11 @@ async def _persist_once(run, status=None, error=None):
 
 async def execute(run, events):
     settings = get_settings()
+    frozen = json.loads(run.input_json)
+    if (frozen.get('interview_mode') == 'project' or frozen.get('interview_snapshot_id')
+            or frozen.get('request', {}).get('interview_mode') == 'project'):
+        from app.services.interview_execution import execute as execute_interview
+        return await execute_interview(run, events, settings)
     phase = 'analysis'
     pending_model_call = None
     response_iterator = None
@@ -95,7 +112,43 @@ async def execute(run, events):
         context = json.loads(run.input_json)
         request_data = context['request']
         history = context['history'] + [{'role': 'user', 'content': request_data['content']}]
-        response_iterator = stream_agent_response('jd', history, jd_context=json.loads(context['jd_context']) if context['jd_context'] else None).__aiter__()
+        agent_type = context.get('agent_type', 'jd')
+        jd_context = json.loads(context['jd_context']) if context['jd_context'] else None
+        if context.get('end_interview'):
+            phase = run.phase = 'feedback'
+            await persist(run)
+            await events.publish(run, 'status', {'phase': phase})
+            started = time.monotonic()
+            pending_model_call = asyncio.create_task(extract_interview_feedback(
+                history=history, resume_context=context.get('resume_context'), jd_context=jd_context))
+            while not pending_model_call.done():
+                await asyncio.wait({pending_model_call}, timeout=settings.run_snapshot_seconds)
+                await persist(run)
+                if time.monotonic() - started > settings.run_timeout:
+                    raise TimeoutError('feedback timeout')
+            feedback = pending_model_call.result()
+            pending_model_call = None
+            from app.routers.chat import _format_interview_feedback_summary
+            run.result_text = _format_interview_feedback_summary(feedback)
+            run.structured_json = json.dumps(feedback, ensure_ascii=False)
+            await persist(run, 'succeeded')
+            try:
+                await events.publish(run, 'completed', {'status': 'succeeded'}, terminal=True)
+            except Exception:
+                log.warning('Feedback completion event unavailable for run %s', run.id)
+            return
+        if 'attachment_messages' in context:
+            usage = context['attachment_usage']
+            if (not settings.chat_attachments_enabled or
+                    context['verified_model'] != settings.openai_model or settings.openai_model != settings.attachment_verified_model or
+                    context['verified_endpoint'] != settings.openai_base_url or
+                    settings.openai_base_url.rstrip('/') != settings.attachment_verified_base_url.rstrip('/') or
+                    usage['estimated_input_tokens'] + usage['reserved_output_tokens'] > settings.attachment_context_tokens):
+                raise ValueError('Attachment model configuration changed')
+            plan = ContextPlan(messages_from_dict(context['attachment_messages']), usage, usage['reserved_output_tokens'])
+            response_iterator = stream_attachment_response(plan).__aiter__()
+        else:
+            response_iterator = stream_agent_response(agent_type, history, resume_context=context.get('resume_context'), jd_context=jd_context).__aiter__()
         last_checkpoint_at = last_event_at = time.monotonic()
         generation_started_at = last_checkpoint_at
         buffered_text = ''
@@ -127,11 +180,20 @@ async def execute(run, events):
             if stream_finished:
                 break
         # 追问只生成回复；只有新分析和修正才更新结构化 JD。
-        if request_data['mode'] != 'followup':
+        if agent_type == 'jd' and request_data['mode'] != 'followup':
             phase = run.phase = 'structured'
             await persist(run)
             await events.publish(run, 'status', {'phase': phase})
-            pending_model_call = asyncio.create_task(extract_jd_structured(context.get('raw_jd', request_data['content'])))
+            kwargs = {}
+            profile = context.get("attachment_extraction")
+            if profile:
+                if (not settings.chat_attachments_enabled or profile["model"] != settings.openai_model
+                        or profile["model"] != settings.attachment_verified_model or profile["endpoint"] != settings.openai_base_url
+                        or profile["endpoint"].rstrip("/") != settings.attachment_verified_base_url.rstrip("/")
+                        or profile["input_tokens"] + profile["output_tokens"] > settings.attachment_context_tokens):
+                    raise ValueError("Attachment extraction configuration changed")
+                kwargs["output_tokens"] = profile["output_tokens"]
+            pending_model_call = asyncio.create_task(extract_jd_structured(context.get('raw_jd', request_data['content']), **kwargs))
             while not pending_model_call.done():
                 await asyncio.wait({pending_model_call}, timeout=settings.run_snapshot_seconds)
                 await persist(run)
@@ -151,7 +213,7 @@ async def execute(run, events):
         return
     except (Exception, asyncio.CancelledError) as exc:
         state = 'cancelled' if isinstance(exc, CancelledRun) else 'failed'
-        code = None if state == 'cancelled' else f'{phase}_failed'
+        code = None if state == 'cancelled' else exc.code if isinstance(exc, UploadError) else f'{phase}_failed'
         try:
             await persist(run, state, code)
         except CancelledRun:

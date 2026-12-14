@@ -1,0 +1,40 @@
+[
+  {
+    "run": "interview-ce3b0e1b-f42f-46f8-b860-b3e21461ccd6",
+    "seconds": 20.626,
+    "usage": {
+      "prompt_tokens": 1134,
+      "completion_tokens": 4096,
+      "total_tokens": 5230,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 4096
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 1006
+    },
+    "finish_reason": "length",
+    "content": ""
+  },
+  {
+    "run": "interview-aab83441-43d9-40fc-b484-f69ca86aeb3e",
+    "seconds": 11.718,
+    "usage": {
+      "prompt_tokens": 3469,
+      "completion_tokens": 2118,
+      "total_tokens": 5587,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1218
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 3469
+    },
+    "finish_reason": "stop",
+    "content": "{\"suggestions\":[{\"question_id\":\"6dc86df5b4ea4d2790b1da25d7226aef\",\"evidence_ids\":[],\"advice\":\"自我介绍回答与后续技术回答高度重复，未提供个人背景、项目角色或职责范围。建议核对并补充简短自我介绍，例如当前岗位、主要项目、个人负责模块和范围；本题未提供可直接引用的历史证据。\"},{\"question_id\":\"9928e8700eb54aa7a81bfb0ab4985914\",\"evidence_ids\":[\"25b4ec91f5e74c59b1982f9b962ff4fd\"],\"advice\":\"历史资料仅支持“个人负责缓存接口；数据库写后失效，失败进入团队补偿任务”。回答未说明个人在补偿链路中的具体职责、与团队的边界、交接方式或验证动作。建议核对：个人负责接口的哪些部分、失败如何通知团队、是否有监控/告警/重试/人工介入，以及“没有分布式锁经历”是否影响该链路。\"},{\"question_id\":\"64d5e2f9563846fa802cd9e81bc3b275\",\"evidence_ids\":[\"cb03ec11cb124733a3544bd567089050\"],\"advice\":\"历史资料只说明采用“数据库写后失效”，回答没有展开选择该策略的原因。建议核对：为何不直接更新缓存，如何权衡一致性、延迟、并发覆盖和实现复杂度，以及删除失败时的兜底考虑。\"},{\"question_id\":\"a4ccc52416c64655aaa90640c99dae02\",\"evidence_ids\":[\"aebbac92900947428e2a5f508ebf83f5\"],\"advice\":\"历史资料提到“失败进入团队补偿任务”，回答未说明个人如何确认失败链路被触发并被接住。建议核对：是否有失败日志、监控指标、告警、补偿任务记录、集成测试或人工核对；个人负责观察/上报还是仅负责接口部分。\"},{\"question_id\":\"bc9a8a5c21c542c5b1ffa7d70a3989f7\",\"evidence_ids\":[\"4a2584c4c5954a2195e14a99a575ffa3\"],\"advice\":\"历史资料仅记录“吞吐 1000”，回答未说明测量方法。建议核对：测试环境、工具、并发数、请求/数据大小、缓存命中率、持续时间、统计口径（QPS/TPS）以及是否包含失败请求。\"},{\"question_id\":\"51e2c08914b04d7a924278764830c4bb\",\"evidence_ids\":[\"410c54df60344fa59ac8ecb6d112eadf\"],\"advice\":\"历史资料仅说明“订单项目使用集成测试验证缓存更新；个人负责缓存读取，团队负责补偿”。回答未列出具体用例。建议核对：是否覆盖写后删除缓存再读新值、删除失败、并发读写、缓存未命中、补偿前后读取等场景，以及个人设计或执行了哪些部分。\"},{\"question_id\":\"1496f6b87a8c4493831aa776e7e2dcd6\",\"evidence_ids\":[\"e7a59e7aeed449d18bcadab7877c5b55\",\"7a895c12d474409c8cc5cf855639d2c6\"],\"advice\":\"历史资料一处写“个人负责缓存读取”，另一处写“个人负责缓存接口”，回答未区分两者。建议核对：实际工作是读取路径实现、接口层开发、缓存更新触发、补偿交接中的哪些部分，避免把团队职责混入个人职责。\"},{\"question_id\":\"d3c03d9525bd4e2b8952c2d3d93828db\",\"evidence_ids\":[\"66fedac82ad445de8183790674187483\"],\"advice\":\"历史资料说明“数据库写后失效，失败进入团队补偿任务”，但回答未说明补偿前缓存读取会读到什么数据。建议核对：删除失败到补偿完成之间的脏读窗口、缓存 TTL、重试机制、读请求是否校验版本/时间戳，以及集成测试是否覆盖该窗口。\"}]}"
+  }
+]

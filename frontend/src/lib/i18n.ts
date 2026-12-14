@@ -123,6 +123,9 @@ const messages: Record<string, string> = {
   'InterviewEndPage.emptyImprovements': '暂无改进建议',
 
   'ChatInput.placeholder': '输入消息…',
+  'ChatInput.attach': '选择附件',
+  'ChatInput.send': '发送',
+  'ChatInput.checkCapabilities': '正在查询附件能力',
   'ChatInput.recordingTitle': '松开结束并转写',
   'ChatInput.startRecordTitle': '按住说话',
   'ChatInput.unsupportedVoiceTitle': '当前浏览器不支持语音输入',

@@ -3,11 +3,14 @@
 from collections.abc import AsyncGenerator
 import json
 
-from langchain_core.messages import AIMessageChunk, HumanMessage, SystemMessage
+from langchain_core.messages import AIMessage, AIMessageChunk, BaseMessage, HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
+from openai import BadRequestError
 
 from app.config import get_settings
 from app.prompts import AGENT_SYSTEM_PROMPTS, INTERVIEW_EVALUATOR_SYSTEM
+from app.services.attachments.context import ContextPlan
+from app.services.attachments.uploads import UploadError
 
 
 def _build_llm(streaming: bool = True) -> ChatOpenAI:
@@ -40,7 +43,13 @@ async def stream_agent_response(
         yield f"未知的 Agent 类型: {agent_type}"
         return
 
-    messages = [SystemMessage(content=system_prompt)]
+    messages = build_agent_messages(agent_type, history, resume_context, jd_context)
+    async for token in _stream_messages(_build_llm(streaming=True), messages):
+        yield token
+
+
+def build_agent_messages(agent_type, history, resume_context=None, jd_context=None) -> list[BaseMessage]:
+    messages = [SystemMessage(content=AGENT_SYSTEM_PROMPTS[agent_type])]
     if resume_context:
         messages.append(
             SystemMessage(
@@ -63,21 +72,29 @@ async def stream_agent_response(
         if msg["role"] == "user":
             messages.append(HumanMessage(content=msg["content"]))
         else:
-            from langchain_core.messages import AIMessage
-
             messages.append(AIMessage(content=msg["content"]))
+    return messages
 
-    llm = _build_llm(streaming=True)
+async def stream_attachment_response(plan: ContextPlan) -> AsyncGenerator[str, None]:
+    llm = _build_llm(streaming=True).bind(max_tokens=plan.output_tokens)
+    try:
+        async for token in _stream_messages(llm, plan.messages):
+            yield token
+    except BadRequestError as exc:
+        if exc.code in {"context_length_exceeded", "context_window_exceeded"}:
+            raise UploadError(422, "CONTEXT_BUDGET_EXCEEDED", "模型拒绝超长上下文，请缩小内容") from exc
+        raise
+
+
+async def _stream_messages(llm, messages):
 
     async for chunk in llm.astream(messages):
         if isinstance(chunk, AIMessageChunk) and isinstance(chunk.content, str):
             yield chunk.content
 
 
-async def extract_jd_structured(jd_text: str) -> dict[str, object]:
-    """提取并校验 JD；错误交给 Worker 记录，避免空结果覆盖已有分析。"""
-    llm = _build_llm(streaming=False)
-    messages = [
+def jd_extraction_messages(jd_text):
+    return [
         SystemMessage(content=(
             "你是 JD 结构化抽取器。请把输入 JD 解析为 JSON，且仅输出 JSON。"
             '字段固定为: "skills", "responsibilities", "hard_requirements", "summary"。'
@@ -85,7 +102,14 @@ async def extract_jd_structured(jd_text: str) -> dict[str, object]:
         )),
         HumanMessage(content=jd_text),
     ]
-    response = await llm.ainvoke(messages)
+
+
+async def extract_jd_structured(jd_text: str, *, output_tokens=None) -> dict[str, object]:
+    """提取并校验 JD；错误交给 Worker 记录，避免空结果覆盖已有分析。"""
+    llm = _build_llm(streaming=False)
+    if output_tokens is not None:
+        llm = llm.bind(max_tokens=output_tokens)
+    response = await llm.ainvoke(jd_extraction_messages(jd_text))
     content = response.content if isinstance(response.content, str) else str(response.content)
     result = json.loads(content)
     if not isinstance(result, dict) or not isinstance(result.get('summary'), str):

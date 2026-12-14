@@ -8,7 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.auth import create_access_token, hash_password, verify_password
+from app.auth import ACCESS_TOKEN_TTL_SECONDS, create_access_token, hash_password, verify_password
 from app.database import get_db
 from app.config import get_settings
 from app.deps import get_current_user
@@ -47,7 +47,7 @@ def token_response(user_id: str, session_id: str, response: Response):
     return TokenResponse(
         access_token=create_access_token(user_id, session_id),
         session_id=session_id,
-        expires_in=get_settings().jwt_expire_minutes * 60,
+        expires_in=ACCESS_TOKEN_TTL_SECONDS,
     )
 
 

@@ -1,0 +1,170 @@
+{
+  "timestamp": "2026-11-17T09:09:46.686970+00:00",
+  "synthetic_only": true,
+  "database_writes": false,
+  "steps": [
+    {
+      "stage": "documents",
+      "input_count": 10,
+      "seconds": 4.285,
+      "count": 10,
+      "dimensions": [
+        1024
+      ],
+      "finite_nonzero": true
+    },
+    {
+      "stage": "queries",
+      "input_count": 4,
+      "seconds": 0.275,
+      "count": 4,
+      "dimensions": [
+        1024
+      ],
+      "finite_nonzero": true
+    },
+    {
+      "stage": "grounded_question",
+      "seconds": 1.807,
+      "output": {
+        "question": "资料提到“删除缓存失败由团队的补偿任务重试”，请具体说明这个补偿任务中你个人负责哪些部分，以及你是否参与它的设计与实现？",
+        "evidence_ids": [
+          "ba720a77916540f2a56dad079607c1ab"
+        ],
+        "kind": "grounded"
+      },
+      "budget": {
+        "method": "utf8-bytes-plus-message-overhead-v1",
+        "input_estimate": 1365,
+        "output_reserved": 2048,
+        "context_tokens": 12000,
+        "model": "deepseek-flash",
+        "config_version": "interview-v1"
+      },
+      "evidence": [
+        {
+          "attachment_id": "synthetic-orders",
+          "ordinal": 0,
+          "text": "订单缓存项目：我负责 Redis 缓存读取接口。数据库提交后删除缓存，删除失败由团队的补偿任务重试。",
+          "filename": "synthetic.md",
+          "evidence_id": "ba720a77916540f2a56dad079607c1ab",
+          "state": "submitted"
+        }
+      ],
+      "valid": true
+    },
+    {
+      "stage": "no_evidence_question"
+    }
+  ],
+  "automatic_pass": false,
+  "configuration": {
+    "embedding_model": "",
+    "dimensions": 0,
+    "batch_size": 10,
+    "embedding_ready": true,
+    "independent_embedding": true,
+    "chat_key_present": true,
+    "chat_model": "deepseek-flash",
+    "interview_model": "",
+    "interview_context_tokens": 0
+  },
+  "embedding_probe_override": {
+    "model": "text-embedding-v4",
+    "dimensions": 1024,
+    "note": "explicit CLI override only; local .env unchanged"
+  },
+  "retrieval": [
+    {
+      "query": "数据库更新后，缓存删除失败怎么处理？",
+      "expected": 0,
+      "top1": 0,
+      "passed": true,
+      "top3": [
+        {
+          "document": 0,
+          "cosine": 0.69431
+        },
+        {
+          "document": 6,
+          "cosine": 0.527573
+        },
+        {
+          "document": 9,
+          "cosine": 0.486971
+        }
+      ]
+    },
+    {
+      "query": "怎样提取 PDF 文字并处理扫描件？",
+      "expected": 1,
+      "top1": 1,
+      "passed": true,
+      "top3": [
+        {
+          "document": 1,
+          "cosine": 0.754783
+        },
+        {
+          "document": 3,
+          "cosine": 0.462128
+        },
+        {
+          "document": 8,
+          "cosine": 0.393427
+        }
+      ]
+    },
+    {
+      "query": "如何避免多个浏览器标签页共享登录身份？",
+      "expected": 2,
+      "top1": 2,
+      "passed": true,
+      "top3": [
+        {
+          "document": 2,
+          "cosine": 0.725206
+        },
+        {
+          "document": 8,
+          "cosine": 0.377453
+        },
+        {
+          "document": 3,
+          "cosine": 0.361504
+        }
+      ]
+    },
+    {
+      "query": "录音格式如何转换后进行转文字？",
+      "expected": 3,
+      "top1": 3,
+      "passed": true,
+      "top3": [
+        {
+          "document": 3,
+          "cosine": 0.692053
+        },
+        {
+          "document": 1,
+          "cosine": 0.410555
+        },
+        {
+          "document": 8,
+          "cosine": 0.320201
+        }
+      ]
+    }
+  ],
+  "embedding_pass": true,
+  "retrieval_pass": true,
+  "probe_profile": {
+    "model": "deepseek-flash",
+    "context_tokens": 12000,
+    "output_tokens": 2048,
+    "note": "probe-only request budget; local .env unchanged, not model capacity verification"
+  },
+  "error_type": "HTTPException",
+  "http_status": 422,
+  "failure_code": "INTERVIEW_INVALID_QUESTION"
+}

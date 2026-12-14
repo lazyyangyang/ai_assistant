@@ -9,7 +9,7 @@ def test_auth_migration_upgrade_and_downgrade(tmp_path, monkeypatch):
     path = tmp_path / 'migration-test.db'
     monkeypatch.setenv('DATABASE_URL', f'sqlite+aiosqlite:///{path.as_posix()}')
     config = Config('alembic.ini')
-    command.upgrade(config, 'head')
+    command.upgrade(config, 'a013_chat_runs')
     with sqlite3.connect(path) as connection:
         assert connection.execute('SELECT version_num FROM alembic_version').fetchone()[0] == 'a013_chat_runs'
         run_columns = {row[1] for row in connection.execute('PRAGMA table_info(chat_runs)')}

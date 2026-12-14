@@ -1,6 +1,6 @@
 # 通用聊天附件详细设计
 
-日期：2026-10-30。状态：拟实施方案，尚未实现、压测或验收。关联：[模块待办](chat-attachments-tasks.md)、[测试方案](chat-attachments-test-plan.md)。
+日期：2026-10-30。状态：分模块实施中，实际进度见[模块待办](chat-attachments-tasks.md)，端到端验收见[测试方案](chat-attachments-test-plan.md)。
 
 ## 1. 目标与边界
 

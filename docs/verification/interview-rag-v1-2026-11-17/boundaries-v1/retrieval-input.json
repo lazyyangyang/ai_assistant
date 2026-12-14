@@ -1,0 +1,376 @@
+{
+  "version": "quality-boundaries-2026-11-17-v1",
+  "purpose": "Synthetic development follow-up; assistant authored labels frozen before calls; no independent human review",
+  "documents": [
+    {
+      "id": "orders",
+      "project": "订单",
+      "segments": [
+        {
+          "id": "o1",
+          "text": "订单项目职责：候选人个人实现缓存读取接口和集成测试。数据库写入接口与补偿任务由团队其他成员负责，候选人没有参与补偿设计。"
+        },
+        {
+          "id": "o2",
+          "text": "订单读取路径：先查询 Redis，命中则返回；未命中时读取 MySQL，再将结果回填 Redis。缓存项过期时间为五分钟。"
+        },
+        {
+          "id": "o3",
+          "text": "订单更新链路：数据库事务提交后删除缓存键，下次读取时再回填新值。缓存删除失败不回滚已经提交的数据库事务。"
+        },
+        {
+          "id": "o4",
+          "text": "订单失败补偿：缓存删除失败后发送 Kafka 消息，由团队补偿消费者再次删除缓存。最多重试三次，每次间隔十秒；仍失败时告警并交由人工处理。"
+        },
+        {
+          "id": "o5",
+          "text": "订单验证：集成测试先写入旧值并预热缓存，再更新数据库并读取新值。另用故障注入模拟 Redis 删除失败，检查补偿消息和重试后读取结果。"
+        },
+        {
+          "id": "o6",
+          "text": "订单性能记录：在二百并发、持续十分钟的环境下，成功请求吞吐为每秒一千次，P95 延迟九十毫秒。记录不包含搜索项目的测试结果。"
+        },
+        {
+          "id": "o7",
+          "text": "订单方案取舍：对比写后更新缓存和写后删除缓存，团队采用删除策略以减少写路径耦合；代价是删除失败到补偿完成间可能读到旧值，并增加回源读取。"
+        },
+        {
+          "id": "o8",
+          "text": "订单能力边界：现有实现没有分布式锁、锁租约续期或 Kubernetes 自动扩缩容，资料只记录缓存读取、失效和团队补偿。"
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "project": "搜索",
+      "segments": [
+        {
+          "id": "s1",
+          "text": "搜索项目职责：候选人负责商品搜索接口和中文分词配置，团队其他成员维护数据同步服务。该职责不属于订单缓存项目。"
+        },
+        {
+          "id": "s2",
+          "text": "搜索查询链路：商品标题写入 Elasticsearch 倒排索引，使用中文分词匹配关键词，按相关性排序返回商品列表。"
+        },
+        {
+          "id": "s3",
+          "text": "搜索缓存：热门搜索词及对应结果保存在 Redis，过期时间十分钟；热点词由每日查询次数统计产生。这里没有订单缓存删除补偿逻辑。"
+        },
+        {
+          "id": "s4",
+          "text": "搜索索引同步：监听 MySQL binlog，将商品变更事件推送到同步队列，再更新 Elasticsearch 文档；队列支持失败重放。"
+        },
+        {
+          "id": "s5",
+          "text": "搜索性能记录：在五十并发下，关键词查询吞吐每秒五百次，P95 延迟一百二十毫秒。此数字不代表订单服务性能。"
+        },
+        {
+          "id": "s6",
+          "text": "搜索一致性：商品数据库更新到搜索结果可见最多允许五秒延迟，通过积压长度告警和定时对账发现漏同步。"
+        },
+        {
+          "id": "s7",
+          "text": "搜索验证：维护二十组人工列出的关键词和预期商品，比较查询结果是否覆盖预期商品；另外测试中文同义词和空结果。"
+        },
+        {
+          "id": "s8",
+          "text": "搜索技术选择：对比 MySQL LIKE 和 Elasticsearch，后者支持中文分词与相关性排序，但要维护索引同步并接受短暂延迟。"
+        }
+      ]
+    },
+    {
+      "id": "payments",
+      "project": "支付",
+      "segments": [
+        {
+          "id": "p1",
+          "text": "支付职责：候选人实现支付回调接收和校验，资金清算由独立团队维护，不能将清算成果归为候选人个人实现。"
+        },
+        {
+          "id": "p2",
+          "text": "支付幂等：回调以支付流水号作为唯一键，数据库唯一约束阻止重复入账，同一通知重复到达不会再次扣款。"
+        },
+        {
+          "id": "p3",
+          "text": "支付事务：订单状态和支付流水在一个数据库事务中更新；回调先校验签名和金额，再提交入账结果。"
+        },
+        {
+          "id": "p4",
+          "text": "支付补偿：上游超时会再次发送回调；本服务将处理失败记录到本地任务表，人工核对资金状态，不使用订单项目的 Kafka 删除缓存队列。"
+        },
+        {
+          "id": "p5",
+          "text": "支付退款：按原支付流水创建退款申请，提交支付渠道后轮询退款状态，失败申请需要人工复核。"
+        },
+        {
+          "id": "p6",
+          "text": "支付安全：校验回调的 RSA 签名、商户号、订单金额与通知时间窗口，拒绝签名不匹配和过期通知。"
+        },
+        {
+          "id": "p7",
+          "text": "支付测试：重复发送同一支付通知两次，断言数据库只有一条有效流水和一次状态变更；另测试金额错误、签名错误与事务回滚。"
+        },
+        {
+          "id": "p8",
+          "text": "支付性能记录：本地合成回调压测每秒八百次，只测接收与持久化，不包含银行清算和退款耗时。"
+        }
+      ]
+    },
+    {
+      "id": "orders-review",
+      "project": "订单",
+      "segments": [
+        {
+          "id": "r1",
+          "text": "订单复盘材料：同一订单接口的成功请求吞吐写为每秒三千次，未给出并发数和测试时长；这与原记录每秒一千次不同，需要核对测试条件。"
+        },
+        {
+          "id": "r2",
+          "text": "订单复盘职责：材料称候选人独立设计补偿消费者；原职责清单称其没有参与补偿设计。两份材料描述冲突，不能自行认定其中任一版本正确。"
+        },
+        {
+          "id": "r3",
+          "text": "订单复盘更新流程：图示写成数据库提交后直接更新缓存内容；原实现记录写成删除缓存并等待下次读取回填，需要核对是否为不同版本。"
+        },
+        {
+          "id": "r4",
+          "text": "订单复盘验证：材料称只执行正常读写测试、没有故障注入；原验证记录包含模拟删除失败的补偿检查，需要确认覆盖范围。"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "DEV01",
+      "category": "term",
+      "project": "订单",
+      "scope": [
+        "orders"
+      ],
+      "focus": "Redis 缓存未命中时的读取路径",
+      "gold": [
+        [
+          "o2",
+          "读取 MySQL"
+        ]
+      ]
+    },
+    {
+      "id": "DEV02",
+      "category": "term",
+      "project": "订单",
+      "scope": [
+        "orders"
+      ],
+      "focus": "缓存删除失败后的重试次数与间隔",
+      "gold": [
+        [
+          "o4",
+          "最多重试三次，每次间隔十秒"
+        ]
+      ]
+    },
+    {
+      "id": "DEV03",
+      "category": "term",
+      "project": "搜索",
+      "scope": [
+        "search"
+      ],
+      "focus": "binlog 更新 Elasticsearch 的同步链路",
+      "gold": [
+        [
+          "s4",
+          "监听 MySQL binlog"
+        ]
+      ]
+    },
+    {
+      "id": "DEV04",
+      "category": "term",
+      "project": "支付",
+      "scope": [
+        "payments"
+      ],
+      "focus": "支付回调的幂等唯一键",
+      "gold": [
+        [
+          "p2",
+          "支付流水号作为唯一键"
+        ]
+      ]
+    },
+    {
+      "id": "DEV05",
+      "category": "term",
+      "project": "支付",
+      "scope": [
+        "payments"
+      ],
+      "focus": "RSA 签名与金额校验",
+      "gold": [
+        [
+          "p6",
+          "RSA 签名、商户号、订单金额"
+        ]
+      ]
+    },
+    {
+      "id": "DEV06",
+      "category": "term",
+      "project": "订单",
+      "scope": [
+        "orders"
+      ],
+      "focus": "订单吞吐和 P95 的测试环境",
+      "gold": [
+        [
+          "o6",
+          "二百并发、持续十分钟"
+        ]
+      ]
+    },
+    {
+      "id": "DEV11",
+      "category": "paraphrase",
+      "project": "搜索",
+      "scope": [
+        "search"
+      ],
+      "focus": "如何证明搜索能找回事先认为应该出现的商品",
+      "gold": [
+        [
+          "s7",
+          "比较查询结果是否覆盖预期商品"
+        ]
+      ]
+    },
+    {
+      "id": "DEV12",
+      "category": "paraphrase",
+      "project": "支付",
+      "scope": [
+        "payments"
+      ],
+      "focus": "哪些异常来信会被拒收，不允许触发业务处理",
+      "gold": [
+        [
+          "p6",
+          "拒绝签名不匹配和过期通知"
+        ]
+      ]
+    },
+    {
+      "id": "NEG01",
+      "project": "订单",
+      "scope": [
+        "orders"
+      ],
+      "topic": "缓存过期时间有没有随机抖动，随机分布和区间是什么",
+      "missing_fact": "TTL 抖动策略、分布和区间",
+      "category": "missing_detail",
+      "focus": "架构与技术选择",
+      "previous_question": "缓存过期时间有没有随机抖动，随机分布和区间是什么？",
+      "answer": "这部分我还没有介绍。",
+      "gold": []
+    },
+    {
+      "id": "NEG02",
+      "project": "订单",
+      "scope": [
+        "orders"
+      ],
+      "topic": "Kafka 补偿消息主题有多少分区、消费者组有几个实例",
+      "missing_fact": "Kafka 分区数和消费者实例数",
+      "category": "missing_detail",
+      "focus": "架构与技术选择",
+      "previous_question": "Kafka 补偿消息主题有多少分区、消费者组有几个实例？",
+      "answer": "这部分我还没有介绍。",
+      "gold": []
+    },
+    {
+      "id": "NEG03",
+      "project": "订单",
+      "scope": [
+        "orders"
+      ],
+      "topic": "缓存客户端的网络连接超时配置是多少毫秒",
+      "missing_fact": "Redis 客户端连接超时数值",
+      "category": "missing_detail",
+      "focus": "架构与技术选择",
+      "previous_question": "缓存客户端的网络连接超时配置是多少毫秒？",
+      "answer": "这部分我还没有介绍。",
+      "gold": []
+    },
+    {
+      "id": "NEG04",
+      "project": "订单",
+      "scope": [
+        "orders"
+      ],
+      "topic": "数据库事务配置的是哪个隔离级别",
+      "missing_fact": "事务隔离级别",
+      "category": "missing_detail",
+      "focus": "架构与技术选择",
+      "previous_question": "数据库事务配置的是哪个隔离级别？",
+      "answer": "这部分我还没有介绍。",
+      "gold": []
+    },
+    {
+      "id": "NEG05",
+      "project": "搜索",
+      "scope": [
+        "search"
+      ],
+      "topic": "中文分词插件叫什么名字、使用哪个版本",
+      "missing_fact": "分词插件名称和版本",
+      "category": "missing_detail",
+      "focus": "架构与技术选择",
+      "previous_question": "中文分词插件叫什么名字、使用哪个版本？",
+      "answer": "这部分我还没有介绍。",
+      "gold": []
+    },
+    {
+      "id": "NEG06",
+      "project": "搜索",
+      "scope": [
+        "search"
+      ],
+      "topic": "热门词缓存达到内存上限时使用哪种 Redis 淘汰策略",
+      "missing_fact": "maxmemory-policy 配置",
+      "category": "missing_detail",
+      "focus": "架构与技术选择",
+      "previous_question": "热门词缓存达到内存上限时使用哪种 Redis 淘汰策略？",
+      "answer": "这部分我还没有介绍。",
+      "gold": []
+    },
+    {
+      "id": "NEG07",
+      "project": "支付",
+      "scope": [
+        "payments"
+      ],
+      "topic": "RSA 验签密钥长度是多少、密钥多久轮换一次",
+      "missing_fact": "RSA 密钥长度和轮换周期",
+      "category": "missing_detail",
+      "focus": "架构与技术选择",
+      "previous_question": "RSA 验签密钥长度是多少、密钥多久轮换一次？",
+      "answer": "这部分我还没有介绍。",
+      "gold": []
+    },
+    {
+      "id": "NEG08",
+      "project": "支付",
+      "scope": [
+        "payments"
+      ],
+      "topic": "退款状态轮询的超时时间和自动重试上限是什么",
+      "missing_fact": "退款轮询超时和自动重试上限",
+      "category": "missing_detail",
+      "focus": "架构与技术选择",
+      "previous_question": "退款状态轮询的超时时间和自动重试上限是什么？",
+      "answer": "这部分我还没有介绍。",
+      "gold": []
+    }
+  ]
+}

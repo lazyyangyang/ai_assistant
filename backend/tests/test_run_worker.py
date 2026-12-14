@@ -23,12 +23,12 @@ class Events:
         self.events.append(event)
 
 
-async def queued(mode='new'):
+async def queued(mode='new', agent_type='jd', ending=False):
     async with async_session_factory() as db:
         user = User(username=uuid.uuid4().hex, email=uuid.uuid4().hex+'@example.com', hashed_password='unused')
         db.add(user)
         await db.flush()
-        session = ChatSession(user_id=user.id, agent_type=AgentType.JD, jd_content='{"summary":"old"}')
+        session = ChatSession(user_id=user.id, agent_type=AgentType(agent_type), jd_content='{"summary":"old"}')
         db.add(session)
         await db.flush()
         question = ChatMessage(session_id=session.id, role='user', content='JD')
@@ -36,7 +36,7 @@ async def queued(mode='new'):
         db.add_all([question, answer])
         await db.flush()
         run = ChatRun(user_id=user.id, session_id=session.id, client_request_id=uuid.uuid4().hex,
-            request_hash='hash', input_json=json.dumps({'request': {'content': 'JD', 'mode': mode}, 'history': [], 'jd_context': None}),
+            request_hash='hash', input_json=json.dumps({'request': {'content': 'JD', 'mode': mode}, 'history': [], 'jd_context': None, 'agent_type': agent_type, 'end_interview': ending, 'resume_context': 'frozen resume'}),
             user_message_id=question.id, assistant_message_id=answer.id)
         db.add(run)
         await db.commit()
@@ -128,3 +128,53 @@ async def test_cancellation_is_confirmed_before_success(monkeypatch):
     await worker.execute(run, Events())
     async with async_session_factory() as db:
         assert (await db.get(ChatRun, run.id)).status == 'cancelled'
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('agent_type', ['resume', 'interview'])
+async def test_non_jd_uses_frozen_context_without_jd_extraction(monkeypatch, agent_type):
+    await queued(agent_type=agent_type)
+    async def generate(kind, history, resume_context=None, jd_context=None):
+        assert kind == agent_type
+        assert resume_context == 'frozen resume'
+        yield 'answer'
+    async def forbidden(*args, **kwargs):
+        raise AssertionError('non-JD must not extract JD')
+    monkeypatch.setattr(worker, 'stream_agent_response', generate)
+    monkeypatch.setattr(worker, 'extract_jd_structured', forbidden)
+    run = await worker.claim('generic')
+    await worker.execute(run, Events())
+    async with async_session_factory() as db:
+        saved = await db.get(ChatRun, run.id)
+        assert saved.status == 'succeeded'
+        assert saved.result_text == 'answer'
+        assert saved.structured_json is None
+        assert json.loads((await db.get(ChatSession, run.session_id)).jd_content)['summary'] == 'old'
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('outcome', ['success', 'failure', 'cancel'])
+async def test_interview_feedback_commits_only_on_success(monkeypatch, outcome):
+    await queued(agent_type='interview', ending=True)
+    run = await worker.claim('feedback')
+    async def feedback(**kwargs):
+        assert kwargs['resume_context'] == 'frozen resume'
+        if outcome == 'failure':
+            raise ValueError('model unavailable')
+        if outcome == 'cancel':
+            async with async_session_factory() as db:
+                (await db.get(ChatRun, run.id)).cancel_requested = True
+                await db.commit()
+        return {'overallScore': 8, 'overallSummary': 'good', 'aspects': [], 'improvements': []}
+    monkeypatch.setattr(worker, 'extract_interview_feedback', feedback)
+    await worker.execute(run, Events())
+    async with async_session_factory() as db:
+        saved = await db.get(ChatRun, run.id)
+        session = await db.get(ChatSession, run.session_id)
+        assert saved.status == {'success': 'succeeded', 'failure': 'failed', 'cancel': 'cancelled'}[outcome]
+        assert session.status.value == ('completed' if outcome == 'success' else 'active')
+        assert bool(session.feedback) == (outcome == 'success')
+        assert json.loads(session.jd_content)['summary'] == 'old'
+        if outcome == 'success':
+            assert json.loads(session.feedback)['overallScore'] == 8
+            assert (await db.get(ChatMessage, run.assistant_message_id)).content == saved.result_text

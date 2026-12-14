@@ -1,0 +1,209 @@
+{
+  "model": "deepseek-flash",
+  "synthetic_only": true,
+  "calls": [
+    {
+      "stage": "score",
+      "seconds": 16.909,
+      "usage": {
+        "completion_tokens": 2012,
+        "prompt_tokens": 426,
+        "total_tokens": 2438,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 1827,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 426
+      },
+      "finish_reason": "stop",
+      "output": {
+        "items": [
+          {
+            "question_id": "synthetic-q1",
+            "answer_id": "synthetic-a1",
+            "status": "assessed",
+            "score": 8,
+            "reason": "明确说明个人负责的缓存读取与更新接口、数据库更新后删缓存的流程，并划清补偿任务不由本人负责的边界；也说明用集成测试验证更新后可读到新值。职责与局限清楚，但贡献细节和验证设计较简略，未到10分。",
+            "spans": [
+              {
+                "start": 0,
+                "end": 13,
+                "quote": "我负责缓存读取和更新接口。"
+              },
+              {
+                "start": 13,
+                "end": 23,
+                "quote": "数据库更新后删除缓存"
+              },
+              {
+                "start": 24,
+                "end": 48,
+                "quote": "删除失败由团队补偿任务重试，我没有负责补偿任务。"
+              },
+              {
+                "start": 48,
+                "end": 66,
+                "quote": "我使用集成测试验证更新后能读到新值。"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "advice",
+      "seconds": 4.172,
+      "usage": {
+        "completion_tokens": 587,
+        "prompt_tokens": 328,
+        "total_tokens": 915,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 442,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 328
+      },
+      "finish_reason": "stop",
+      "output": {
+        "suggestions": [
+          {
+            "question_id": "synthetic-q1",
+            "evidence_ids": [
+              "synthetic-e1"
+            ],
+            "advice": "回答与简历、证据在“团队负责补偿任务、个人负责缓存接口”上基本一致。建议进一步核对：1）缓存删除逻辑及删除失败后的重试触发是否由候选人实现，还是仅依赖团队补偿任务；2）集成测试具体覆盖了哪些场景（正常更新、缓存删除失败、补偿后最终一致）；3）证据中的测试吞吐 3000 属于团队成果，需确认与候选人个人职责和验证方法的边界，避免将团队成果归为个人。以上仅为补充确认建议，不断言存在错误。"
+          }
+        ]
+      }
+    }
+  ],
+  "automatic_pass": true,
+  "semantic_review": "pending; exact quote validation is not semantic acceptance",
+  "report": {
+    "schema_version": "interview-report-v1",
+    "prompt_version": "answer-only-report-v1",
+    "model": "deepseek-flash",
+    "rubric": {
+      "0": "明确表示不会或没有作答该考察点",
+      "2": "仅给结论，缺少过程",
+      "4": "说明部分步骤，关键解释不足",
+      "6": "过程与理由基本清楚",
+      "8": "有具体过程、理由及局限",
+      "10": "过程、理由、局限和验证均有具体说明"
+    },
+    "overall_score": 8.0,
+    "coverage": {
+      "questions": 1,
+      "answered": 1,
+      "assessed": 1,
+      "dimensions": 1
+    },
+    "dimensions": [
+      {
+        "id": "ownership",
+        "name": "个人职责与贡献",
+        "score": 8.0,
+        "reason": null
+      },
+      {
+        "id": "design",
+        "name": "架构与技术选择",
+        "score": null,
+        "reason": "未考察或回答依据不足"
+      },
+      {
+        "id": "reliability",
+        "name": "异常处理与可靠性",
+        "score": null,
+        "reason": "未考察或回答依据不足"
+      },
+      {
+        "id": "tradeoffs",
+        "name": "方案权衡与改进",
+        "score": null,
+        "reason": "未考察或回答依据不足"
+      },
+      {
+        "id": "validation",
+        "name": "验证与效果",
+        "score": null,
+        "reason": "未考察或回答依据不足"
+      }
+    ],
+    "items": [
+      {
+        "question_id": "synthetic-q1",
+        "answer_id": "synthetic-a1",
+        "turn_number": 1,
+        "dimension": "ownership",
+        "question": "在订单缓存项目中，你个人负责什么，如何验证？",
+        "answer": "我负责缓存读取和更新接口。数据库更新后删除缓存；删除失败由团队补偿任务重试，我没有负责补偿任务。我使用集成测试验证更新后能读到新值。",
+        "status": "assessed",
+        "score": 8,
+        "reason": "明确说明个人负责的缓存读取与更新接口、数据库更新后删缓存的流程，并划清补偿任务不由本人负责的边界；也说明用集成测试验证更新后可读到新值。职责与局限清楚，但贡献细节和验证设计较简略，未到10分。",
+        "spans": [
+          {
+            "start": 0,
+            "end": 13,
+            "quote": "我负责缓存读取和更新接口。"
+          },
+          {
+            "start": 13,
+            "end": 23,
+            "quote": "数据库更新后删除缓存"
+          },
+          {
+            "start": 24,
+            "end": 48,
+            "quote": "删除失败由团队补偿任务重试，我没有负责补偿任务。"
+          },
+          {
+            "start": 48,
+            "end": 66,
+            "quote": "我使用集成测试验证更新后能读到新值。"
+          }
+        ]
+      }
+    ],
+    "suggestions": [
+      {
+        "question_id": "synthetic-q1",
+        "evidence_ids": [
+          "synthetic-e1"
+        ],
+        "advice": "回答与简历、证据在“团队负责补偿任务、个人负责缓存接口”上基本一致。建议进一步核对：1）缓存删除逻辑及删除失败后的重试触发是否由候选人实现，还是仅依赖团队补偿任务；2）集成测试具体覆盖了哪些场景（正常更新、缓存删除失败、补偿后最终一致）；3）证据中的测试吞吐 3000 属于团队成果，需确认与候选人个人职责和验证方法的边界，避免将团队成果归为个人。以上仅为补充确认建议，不断言存在错误。"
+      }
+    ],
+    "evidence": [
+      {
+        "evidence_id": "synthetic-e1",
+        "question_id": "synthetic-q1",
+        "filename": "synthetic.md",
+        "text": "订单项目团队实现补偿任务。测试吞吐为 3000，候选人个人负责缓存接口。"
+      }
+    ],
+    "limitation": "仅评价实际回答的表达与论证，不提供权威技术判分；资料建议不参与评分。"
+  }
+}

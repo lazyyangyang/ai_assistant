@@ -73,7 +73,18 @@ export function ChatMessageBubble({ message }: Props) {
         )}
       >
         {isUser ? (
-          <p className="whitespace-pre-wrap">{message.content}</p>
+          <div className="min-w-0 break-words"><p className="whitespace-pre-wrap">{message.content}</p>
+            {message.attachments?.map(s => <details key={s.attachment_id}>
+              <summary>{s.filename} · 版本 {s.result_version} · {s.characters} 个已提取字符</summary>
+              <p>本轮准备的范围：{s.segments.length} 个片段</p>
+              {s.segments.map(segment => <span key={segment.ordinal} className="mr-2">
+                {segment.section || (segment.page ? '第 ' + segment.page + ' 页' : '片段 ' + (segment.ordinal + 1))}
+              </span>)}
+              {s.warnings.map(w => <p key={w}>{w}</p>)}
+            </details>)}
+            {message.attachments?.length && ['failed','interrupted','cancelled'].includes(message.generationStatus ?? '')
+              ? <p role="status">附件上下文已准备，本轮回答未完成。</p> : null}
+          </div>
         ) : (
           <div>
             <div className="mb-2 flex justify-end">

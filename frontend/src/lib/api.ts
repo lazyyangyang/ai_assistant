@@ -34,6 +34,8 @@ export interface ChatSessionDTO {
 }
 
 export interface ChatMessageDTO {
+  attachments?: import('@/types/chat').AttachmentSource[]
+  generation_status?: string | null
   id: string
   session_id: string
   role: 'user' | 'assistant'
@@ -66,6 +68,10 @@ export async function apiGetMe(options: RequestOptions = {}) {
 
 export async function apiGetChatSessions(options: RequestOptions = {}) {
   return request<ChatSessionDTO[]>('/chat/sessions', options)
+}
+
+export function apiDeleteChatSession(id: string, options: RequestOptions = {}) {
+  return request<void>(`/chat/sessions/${id}`, { ...options, method: 'DELETE' })
 }
 
 export async function apiGetChatSessionMessages(sessionId: string, options: RequestOptions = {}) {

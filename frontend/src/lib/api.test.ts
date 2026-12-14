@@ -11,7 +11,8 @@ import {
 } from './api'
 
 const fetchMock = vi.fn<typeof fetch>()
-const token = tokenResponse().access_token
+const loginFixture = tokenResponse()
+const token = loginFixture.access_token
 const getAccessToken = authSession.getToken
 const clearAccessToken = () => authSession.invalidate()
 
@@ -22,7 +23,7 @@ beforeEach(async () => {
   http.defaults.env = { ...http.defaults.env, fetch: fetchMock }
   publicHttp.defaults.baseURL = 'http://localhost/api'
   publicHttp.defaults.env = { ...publicHttp.defaults.env, fetch: fetchMock }
-  const spy = vi.spyOn(authTransport, 'login').mockResolvedValue(tokenResponse())
+  const spy = vi.spyOn(authTransport, 'login').mockResolvedValue(loginFixture)
   await authSession.login({ email: 'test@example.com', password: 'password' })
   authSession.identityLoaded(authSession.captureIdentity(), 'user')
   spy.mockRestore()
@@ -45,7 +46,7 @@ describe('Axios API transport', () => {
 
   it('serializes login and attaches the current token to later requests', async () => {
     clearAccessToken()
-    fetchMock.mockResolvedValueOnce(Response.json(tokenResponse()))
+    fetchMock.mockResolvedValueOnce(Response.json(loginFixture))
     expect((await apiLogin('user@example.com', 'password')).access_token).toBe(token)
     const login = fetchMock.mock.calls[0][0] as Request
     expect(login.url).toBe('http://localhost/api/auth/login')

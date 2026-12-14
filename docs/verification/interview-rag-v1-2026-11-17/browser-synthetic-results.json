@@ -1,0 +1,901 @@
+{
+  "runs": [
+    {
+      "id": "6abd38b7c7084654a6914cafc0895f3e",
+      "session_id": "449f76d152e646b2b50d43d69b0592ef",
+      "status": "succeeded",
+      "phase": "completed",
+      "cancel_requested": false,
+      "result_text": "模拟第 1 题：请说明本项目中你的具体实践与验证过程？",
+      "structured_json": null,
+      "error_code": null,
+      "attempt": 1,
+      "assistant_message_id": "24367dc0822742ce824131e41915730e"
+    },
+    {
+      "id": "b0e20ba2f8ad473299515fdda666a1ac",
+      "session_id": "449f76d152e646b2b50d43d69b0592ef",
+      "status": "succeeded",
+      "phase": "completed",
+      "cancel_requested": false,
+      "result_text": "模拟第 2 题：请说明本项目中你的具体实践与验证过程？",
+      "structured_json": null,
+      "error_code": null,
+      "attempt": 1,
+      "assistant_message_id": "1d11910086ea434e8c81bcacf4a257fd"
+    },
+    {
+      "id": "ac8643e51db24761b3fc0c4d4bed01ca",
+      "session_id": "449f76d152e646b2b50d43d69b0592ef",
+      "status": "succeeded",
+      "phase": "completed",
+      "cancel_requested": false,
+      "result_text": "模拟第 3 题：请说明本项目中你的具体实践与验证过程？",
+      "structured_json": null,
+      "error_code": null,
+      "attempt": 1,
+      "assistant_message_id": "1d8830ba7fbe4b72b4b809fbc066be52"
+    },
+    {
+      "id": "1a8a09d545c1406e8472ac82e8ecae3d",
+      "session_id": "449f76d152e646b2b50d43d69b0592ef",
+      "status": "succeeded",
+      "phase": "completed",
+      "cancel_requested": false,
+      "result_text": "模拟第 4 题：请说明本项目中你的具体实践与验证过程？",
+      "structured_json": null,
+      "error_code": null,
+      "attempt": 1,
+      "assistant_message_id": "0a1039d17adc410b9e77224375da19b0"
+    },
+    {
+      "id": "96699dc6bf7447fcbde3ca27065d10a1",
+      "session_id": "449f76d152e646b2b50d43d69b0592ef",
+      "status": "succeeded",
+      "phase": "completed",
+      "cancel_requested": false,
+      "result_text": "模拟第 5 题：请说明本项目中你的具体实践与验证过程？",
+      "structured_json": null,
+      "error_code": null,
+      "attempt": 1,
+      "assistant_message_id": "ff098604bd0f415fa283b69234c7757a"
+    },
+    {
+      "id": "249d77d060fa41128a1dc35b400f6968",
+      "session_id": "449f76d152e646b2b50d43d69b0592ef",
+      "status": "succeeded",
+      "phase": "completed",
+      "cancel_requested": false,
+      "result_text": "模拟第 6 题：请说明本项目中你的具体实践与验证过程？",
+      "structured_json": null,
+      "error_code": null,
+      "attempt": 1,
+      "assistant_message_id": "e469d83873624560851b5a9f9589a7f8"
+    },
+    {
+      "id": "a77381fa15ad4083add6cfa8612116e6",
+      "session_id": "449f76d152e646b2b50d43d69b0592ef",
+      "status": "succeeded",
+      "phase": "completed",
+      "cancel_requested": false,
+      "result_text": "模拟第 7 题：请说明本项目中你的具体实践与验证过程？",
+      "structured_json": null,
+      "error_code": null,
+      "attempt": 1,
+      "assistant_message_id": "491598f9154548768ae66c37fdc35f53"
+    },
+    {
+      "id": "90080beb0d8149cea2bf2239d7750406",
+      "session_id": "449f76d152e646b2b50d43d69b0592ef",
+      "status": "succeeded",
+      "phase": "completed",
+      "cancel_requested": false,
+      "result_text": "模拟第 8 题：请说明本项目中你的具体实践与验证过程？",
+      "structured_json": null,
+      "error_code": null,
+      "attempt": 1,
+      "assistant_message_id": "50838328f25145ae8d24479991926cdc"
+    }
+  ],
+  "report": {
+    "status": "succeeded",
+    "run_id": "1c3487ae74bb46d98361ae846cc6913f",
+    "error_code": null,
+    "report_id": "9346e7c2607f4c7081a353d6eb737bf6",
+    "result": {
+      "schema_version": "interview-report-v1",
+      "prompt_version": "answer-only-report-v1",
+      "model": "http-fixture",
+      "rubric": {
+        "0": "明确表示不会或没有作答该考察点",
+        "2": "仅给结论，缺少过程",
+        "4": "说明部分步骤，关键解释不足",
+        "6": "过程与理由基本清楚",
+        "8": "有具体过程、理由及局限",
+        "10": "过程、理由、局限和验证均有具体说明"
+      },
+      "overall_score": 6,
+      "coverage": {
+        "questions": 8,
+        "answered": 8,
+        "assessed": 7,
+        "dimensions": 5
+      },
+      "dimensions": [
+        {
+          "id": "ownership",
+          "name": "个人职责与贡献",
+          "score": 6,
+          "reason": null
+        },
+        {
+          "id": "design",
+          "name": "架构与技术选择",
+          "score": 6,
+          "reason": null
+        },
+        {
+          "id": "reliability",
+          "name": "异常处理与可靠性",
+          "score": 6,
+          "reason": null
+        },
+        {
+          "id": "tradeoffs",
+          "name": "方案权衡与改进",
+          "score": 6,
+          "reason": null
+        },
+        {
+          "id": "validation",
+          "name": "验证与效果",
+          "score": 6,
+          "reason": null
+        }
+      ],
+      "items": [
+        {
+          "answer": "第 1 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。",
+          "answer_id": "41d251d59e234bef9ea433473e11d5ec",
+          "dimension": null,
+          "question": "模拟第 1 题：请说明本项目中你的具体实践与验证过程？",
+          "question_id": "24367dc0822742ce824131e41915730e",
+          "turn_number": 1,
+          "status": "not_assessed",
+          "score": null,
+          "reason": "本轮未考察固定评分维度",
+          "spans": []
+        },
+        {
+          "answer": "第 2 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。",
+          "answer_id": "2b34994deaf44c4dbf768608661c4167",
+          "dimension": "ownership",
+          "question": "模拟第 2 题：请说明本项目中你的具体实践与验证过程？",
+          "question_id": "1d11910086ea434e8c81bcacf4a257fd",
+          "turn_number": 2,
+          "status": "assessed",
+          "score": 6,
+          "reason": "模拟评分：回答描述了具体实践。",
+          "spans": [
+            {
+              "start": 0,
+              "end": 40,
+              "quote": "第 2 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。"
+            }
+          ]
+        },
+        {
+          "answer": "第 3 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。",
+          "answer_id": "c7ac613a8ffb400d9af3f8f558c10f95",
+          "dimension": "design",
+          "question": "模拟第 3 题：请说明本项目中你的具体实践与验证过程？",
+          "question_id": "1d8830ba7fbe4b72b4b809fbc066be52",
+          "turn_number": 3,
+          "status": "assessed",
+          "score": 6,
+          "reason": "模拟评分：回答描述了具体实践。",
+          "spans": [
+            {
+              "start": 0,
+              "end": 40,
+              "quote": "第 3 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。"
+            }
+          ]
+        },
+        {
+          "answer": "第 4 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。",
+          "answer_id": "178207afa3d4462db4b8c0fd5c2068c2",
+          "dimension": "reliability",
+          "question": "模拟第 4 题：请说明本项目中你的具体实践与验证过程？",
+          "question_id": "0a1039d17adc410b9e77224375da19b0",
+          "turn_number": 4,
+          "status": "assessed",
+          "score": 6,
+          "reason": "模拟评分：回答描述了具体实践。",
+          "spans": [
+            {
+              "start": 0,
+              "end": 40,
+              "quote": "第 4 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。"
+            }
+          ]
+        },
+        {
+          "answer": "第 5 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。",
+          "answer_id": "791205ff497f4015b08f3b780375f2f4",
+          "dimension": "tradeoffs",
+          "question": "模拟第 5 题：请说明本项目中你的具体实践与验证过程？",
+          "question_id": "ff098604bd0f415fa283b69234c7757a",
+          "turn_number": 5,
+          "status": "assessed",
+          "score": 6,
+          "reason": "模拟评分：回答描述了具体实践。",
+          "spans": [
+            {
+              "start": 0,
+              "end": 40,
+              "quote": "第 5 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。"
+            }
+          ]
+        },
+        {
+          "answer": "第 6 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。",
+          "answer_id": "09bab30365de45df959da854d7207ceb",
+          "dimension": "validation",
+          "question": "模拟第 6 题：请说明本项目中你的具体实践与验证过程？",
+          "question_id": "e469d83873624560851b5a9f9589a7f8",
+          "turn_number": 6,
+          "status": "assessed",
+          "score": 6,
+          "reason": "模拟评分：回答描述了具体实践。",
+          "spans": [
+            {
+              "start": 0,
+              "end": 40,
+              "quote": "第 6 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。"
+            }
+          ]
+        },
+        {
+          "answer": "第 7 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。",
+          "answer_id": "4d6759cafec64b0da0639a0a01c5d6eb",
+          "dimension": "ownership",
+          "question": "模拟第 7 题：请说明本项目中你的具体实践与验证过程？",
+          "question_id": "491598f9154548768ae66c37fdc35f53",
+          "turn_number": 7,
+          "status": "assessed",
+          "score": 6,
+          "reason": "模拟评分：回答描述了具体实践。",
+          "spans": [
+            {
+              "start": 0,
+              "end": 40,
+              "quote": "第 7 题回答：我负责缓存接口，更新数据库后删除缓存，使用集成测试验证读到新值。"
+            }
+          ]
+        },
+        {
+          "answer": "最后回答：我用集成测试检查缓存读写，补偿任务由团队负责。FINAL_ANSWER_TAIL",
+          "answer_id": "b1231a5c496f42e68966b3f7c16d3c7c",
+          "dimension": "design",
+          "question": "模拟第 8 题：请说明本项目中你的具体实践与验证过程？",
+          "question_id": "50838328f25145ae8d24479991926cdc",
+          "turn_number": 8,
+          "status": "assessed",
+          "score": 6,
+          "reason": "模拟评分：回答描述了具体实践。",
+          "spans": [
+            {
+              "start": 0,
+              "end": 45,
+              "quote": "最后回答：我用集成测试检查缓存读写，补偿任务由团队负责。FINAL_ANSWER_TAIL"
+            }
+          ]
+        }
+      ],
+      "suggestions": [
+        {
+          "question_id": "1d11910086ea434e8c81bcacf4a257fd",
+          "evidence_ids": [
+            "a9093edfff324e13aef2cbb3096d09dd"
+          ],
+          "advice": "模拟建议：核对团队资料与自己的职责。"
+        }
+      ],
+      "evidence": [
+        {
+          "attachment_id": "04883ca6d9a3498b9e2d0f59edded9fb",
+          "evidence_id": "a9093edfff324e13aef2cbb3096d09dd",
+          "filename": "订单.md",
+          "index_config_hash": "5f35531303d9ffa839cbda230a53ad73cdce420fd9dc1a363d4d392032ca9b19",
+          "index_id": "343f45ac8ad1457eae9fb467f25414c7",
+          "ordinal": 0,
+          "question_id": "1d11910086ea434e8c81bcacf4a257fd",
+          "result_version": 1,
+          "score": 1,
+          "sources": [
+            {
+              "end": 50,
+              "ordinal": 0,
+              "page": null,
+              "section": "字符 1 起",
+              "segment_id": "e1d3b8ccb4d6430e83bde56976398c8d",
+              "start": 0
+            }
+          ],
+          "state": "submitted",
+          "text": "# 订单\n个人负责缓存接口；数据库写后失效，失败进入团队补偿任务。吞吐 1000。没有分布式锁经历。",
+          "text_hash": "b504a9e2e1a4c2d04989e23a07fa1e0da93da64b142c7a7919278bb28f6fe7b0"
+        },
+        {
+          "attachment_id": "04883ca6d9a3498b9e2d0f59edded9fb",
+          "evidence_id": "4e6173d15d264c05afaddfdc5d92e3f2",
+          "filename": "订单.md",
+          "index_config_hash": "5f35531303d9ffa839cbda230a53ad73cdce420fd9dc1a363d4d392032ca9b19",
+          "index_id": "343f45ac8ad1457eae9fb467f25414c7",
+          "ordinal": 0,
+          "question_id": "1d8830ba7fbe4b72b4b809fbc066be52",
+          "result_version": 1,
+          "score": 1,
+          "sources": [
+            {
+              "end": 50,
+              "ordinal": 0,
+              "page": null,
+              "section": "字符 1 起",
+              "segment_id": "e1d3b8ccb4d6430e83bde56976398c8d",
+              "start": 0
+            }
+          ],
+          "state": "submitted",
+          "text": "# 订单\n个人负责缓存接口；数据库写后失效，失败进入团队补偿任务。吞吐 1000。没有分布式锁经历。",
+          "text_hash": "b504a9e2e1a4c2d04989e23a07fa1e0da93da64b142c7a7919278bb28f6fe7b0"
+        },
+        {
+          "attachment_id": "04883ca6d9a3498b9e2d0f59edded9fb",
+          "evidence_id": "ce8b33417fc14f72b2bf4e3537320017",
+          "filename": "订单.md",
+          "index_config_hash": "5f35531303d9ffa839cbda230a53ad73cdce420fd9dc1a363d4d392032ca9b19",
+          "index_id": "343f45ac8ad1457eae9fb467f25414c7",
+          "ordinal": 0,
+          "question_id": "0a1039d17adc410b9e77224375da19b0",
+          "result_version": 1,
+          "score": 1,
+          "sources": [
+            {
+              "end": 50,
+              "ordinal": 0,
+              "page": null,
+              "section": "字符 1 起",
+              "segment_id": "e1d3b8ccb4d6430e83bde56976398c8d",
+              "start": 0
+            }
+          ],
+          "state": "submitted",
+          "text": "# 订单\n个人负责缓存接口；数据库写后失效，失败进入团队补偿任务。吞吐 1000。没有分布式锁经历。",
+          "text_hash": "b504a9e2e1a4c2d04989e23a07fa1e0da93da64b142c7a7919278bb28f6fe7b0"
+        },
+        {
+          "attachment_id": "04883ca6d9a3498b9e2d0f59edded9fb",
+          "evidence_id": "12fc5da8af974164870e7eedb17bbfcd",
+          "filename": "订单.md",
+          "index_config_hash": "5f35531303d9ffa839cbda230a53ad73cdce420fd9dc1a363d4d392032ca9b19",
+          "index_id": "343f45ac8ad1457eae9fb467f25414c7",
+          "ordinal": 0,
+          "question_id": "ff098604bd0f415fa283b69234c7757a",
+          "result_version": 1,
+          "score": 1,
+          "sources": [
+            {
+              "end": 50,
+              "ordinal": 0,
+              "page": null,
+              "section": "字符 1 起",
+              "segment_id": "e1d3b8ccb4d6430e83bde56976398c8d",
+              "start": 0
+            }
+          ],
+          "state": "submitted",
+          "text": "# 订单\n个人负责缓存接口；数据库写后失效，失败进入团队补偿任务。吞吐 1000。没有分布式锁经历。",
+          "text_hash": "b504a9e2e1a4c2d04989e23a07fa1e0da93da64b142c7a7919278bb28f6fe7b0"
+        },
+        {
+          "attachment_id": "04883ca6d9a3498b9e2d0f59edded9fb",
+          "evidence_id": "88db03f194404f9eb873f17f540a5178",
+          "filename": "订单.md",
+          "index_config_hash": "5f35531303d9ffa839cbda230a53ad73cdce420fd9dc1a363d4d392032ca9b19",
+          "index_id": "343f45ac8ad1457eae9fb467f25414c7",
+          "ordinal": 0,
+          "question_id": "e469d83873624560851b5a9f9589a7f8",
+          "result_version": 1,
+          "score": 1,
+          "sources": [
+            {
+              "end": 50,
+              "ordinal": 0,
+              "page": null,
+              "section": "字符 1 起",
+              "segment_id": "e1d3b8ccb4d6430e83bde56976398c8d",
+              "start": 0
+            }
+          ],
+          "state": "submitted",
+          "text": "# 订单\n个人负责缓存接口；数据库写后失效，失败进入团队补偿任务。吞吐 1000。没有分布式锁经历。",
+          "text_hash": "b504a9e2e1a4c2d04989e23a07fa1e0da93da64b142c7a7919278bb28f6fe7b0"
+        },
+        {
+          "attachment_id": "04883ca6d9a3498b9e2d0f59edded9fb",
+          "evidence_id": "a4105c645fe74234ac5c4d79f7a18f2d",
+          "filename": "订单.md",
+          "index_config_hash": "5f35531303d9ffa839cbda230a53ad73cdce420fd9dc1a363d4d392032ca9b19",
+          "index_id": "343f45ac8ad1457eae9fb467f25414c7",
+          "ordinal": 0,
+          "question_id": "491598f9154548768ae66c37fdc35f53",
+          "result_version": 1,
+          "score": 1,
+          "sources": [
+            {
+              "end": 50,
+              "ordinal": 0,
+              "page": null,
+              "section": "字符 1 起",
+              "segment_id": "e1d3b8ccb4d6430e83bde56976398c8d",
+              "start": 0
+            }
+          ],
+          "state": "submitted",
+          "text": "# 订单\n个人负责缓存接口；数据库写后失效，失败进入团队补偿任务。吞吐 1000。没有分布式锁经历。",
+          "text_hash": "b504a9e2e1a4c2d04989e23a07fa1e0da93da64b142c7a7919278bb28f6fe7b0"
+        },
+        {
+          "attachment_id": "04883ca6d9a3498b9e2d0f59edded9fb",
+          "evidence_id": "f2360343a4c64acd8a1490d55e46ffcc",
+          "filename": "订单.md",
+          "index_config_hash": "5f35531303d9ffa839cbda230a53ad73cdce420fd9dc1a363d4d392032ca9b19",
+          "index_id": "343f45ac8ad1457eae9fb467f25414c7",
+          "ordinal": 0,
+          "question_id": "50838328f25145ae8d24479991926cdc",
+          "result_version": 1,
+          "score": 1,
+          "sources": [
+            {
+              "end": 50,
+              "ordinal": 0,
+              "page": null,
+              "section": "字符 1 起",
+              "segment_id": "e1d3b8ccb4d6430e83bde56976398c8d",
+              "start": 0
+            }
+          ],
+          "state": "submitted",
+          "text": "# 订单\n个人负责缓存接口；数据库写后失效，失败进入团队补偿任务。吞吐 1000。没有分布式锁经历。",
+          "text_hash": "b504a9e2e1a4c2d04989e23a07fa1e0da93da64b142c7a7919278bb28f6fe7b0"
+        }
+      ],
+      "limitation": "仅评价实际回答的表达与论证，不提供权威技术判分；资料建议不参与评分。"
+    },
+    "invalid_material_ids": []
+  },
+  "history": {
+    "items": [
+      {
+        "id": "7ada3ceb59714180b8239fa0bbea2825",
+        "run_id": "6abd38b7c7084654a6914cafc0895f3e",
+        "attempt": 1,
+        "status": "completed",
+        "turn_number": 1,
+        "question_id": "24367dc0822742ce824131e41915730e",
+        "created_at": "2026-11-17T07:02:02",
+        "error_code": null,
+        "retrieval_state": "retrieval_skipped_introduction",
+        "sources": [],
+        "result": {
+          "question": "模拟第 1 题：请说明本项目中你的具体实践与验证过程？",
+          "evidence_ids": [],
+          "kind": "introduction"
+        },
+        "invalid_material_ids": []
+      },
+      {
+        "id": "eacefa0986a94a5eba8efed4e2108a90",
+        "run_id": "b0e20ba2f8ad473299515fdda666a1ac",
+        "attempt": 1,
+        "status": "completed",
+        "turn_number": 2,
+        "question_id": "1d11910086ea434e8c81bcacf4a257fd",
+        "created_at": "2026-11-17T07:02:04",
+        "error_code": null,
+        "retrieval_state": "evidence_ready",
+        "sources": [
+          {
+            "evidence_id": "a9093edfff324e13aef2cbb3096d09dd",
+            "attachment_id": "04883ca6d9a3498b9e2d0f59edded9fb",
+            "filename": "订单.md",
+            "result_version": 1,
+            "sources": [
+              {
+                "segment_id": "e1d3b8ccb4d6430e83bde56976398c8d",
+                "ordinal": 0,
+                "page": null,
+                "section": "字符 1 起",
+                "start": 0,
+                "end": 50
+              }
+            ],
+            "state": "submitted",
+            "cited": true
+          },
+          {
+            "evidence_id": "eeef055a29fb4efc8298960f06a70126",
+            "attachment_id": "a109f0793c91445087bbb9abb193fc1d",
+            "filename": "验证.txt",
+            "result_version": 1,
+            "sources": [
+              {
+                "segment_id": "f7e7cc09091f4ef8a8cb8cef5075bcfa",
+                "ordinal": 0,
+                "page": null,
+                "section": "字符 1 起",
+                "start": 0,
+                "end": 46
+              }
+            ],
+            "state": "submitted",
+            "cited": false
+          }
+        ],
+        "result": {
+          "question": "模拟第 2 题：请说明本项目中你的具体实践与验证过程？",
+          "evidence_ids": [
+            "a9093edfff324e13aef2cbb3096d09dd"
+          ],
+          "kind": "grounded"
+        },
+        "invalid_material_ids": []
+      },
+      {
+        "id": "5c6ebac072004f86af8b43959e37e591",
+        "run_id": "ac8643e51db24761b3fc0c4d4bed01ca",
+        "attempt": 1,
+        "status": "completed",
+        "turn_number": 3,
+        "question_id": "1d8830ba7fbe4b72b4b809fbc066be52",
+        "created_at": "2026-11-17T07:02:06",
+        "error_code": null,
+        "retrieval_state": "evidence_ready",
+        "sources": [
+          {
+            "evidence_id": "4e6173d15d264c05afaddfdc5d92e3f2",
+            "attachment_id": "04883ca6d9a3498b9e2d0f59edded9fb",
+            "filename": "订单.md",
+            "result_version": 1,
+            "sources": [
+              {
+                "segment_id": "e1d3b8ccb4d6430e83bde56976398c8d",
+                "ordinal": 0,
+                "page": null,
+                "section": "字符 1 起",
+                "start": 0,
+                "end": 50
+              }
+            ],
+            "state": "submitted",
+            "cited": true
+          },
+          {
+            "evidence_id": "14e2fc11b7c24eda88d7c9416ed21bf5",
+            "attachment_id": "a109f0793c91445087bbb9abb193fc1d",
+            "filename": "验证.txt",
+            "result_version": 1,
+            "sources": [
+              {
+                "segment_id": "f7e7cc09091f4ef8a8cb8cef5075bcfa",
+                "ordinal": 0,
+                "page": null,
+                "section": "字符 1 起",
+                "start": 0,
+                "end": 46
+              }
+            ],
+            "state": "submitted",
+            "cited": false
+          }
+        ],
+        "result": {
+          "question": "模拟第 3 题：请说明本项目中你的具体实践与验证过程？",
+          "evidence_ids": [
+            "4e6173d15d264c05afaddfdc5d92e3f2"
+          ],
+          "kind": "grounded"
+        },
+        "invalid_material_ids": []
+      },
+      {
+        "id": "4c93edeb5ad0403591bd806c497b2ef0",
+        "run_id": "1a8a09d545c1406e8472ac82e8ecae3d",
+        "attempt": 1,
+        "status": "completed",
+        "turn_number": 4,
+        "question_id": "0a1039d17adc410b9e77224375da19b0",
+        "created_at": "2026-11-17T07:02:08",
+        "error_code": null,
+        "retrieval_state": "evidence_ready",
+        "sources": [
+          {
+            "evidence_id": "ce8b33417fc14f72b2bf4e3537320017",
+            "attachment_id": "04883ca6d9a3498b9e2d0f59edded9fb",
+            "filename": "订单.md",
+            "result_version": 1,
+            "sources": [
+              {
+                "segment_id": "e1d3b8ccb4d6430e83bde56976398c8d",
+                "ordinal": 0,
+                "page": null,
+                "section": "字符 1 起",
+                "start": 0,
+                "end": 50
+              }
+            ],
+            "state": "submitted",
+            "cited": true
+          },
+          {
+            "evidence_id": "96a9e04a86ae4eaabfa2b50828188495",
+            "attachment_id": "a109f0793c91445087bbb9abb193fc1d",
+            "filename": "验证.txt",
+            "result_version": 1,
+            "sources": [
+              {
+                "segment_id": "f7e7cc09091f4ef8a8cb8cef5075bcfa",
+                "ordinal": 0,
+                "page": null,
+                "section": "字符 1 起",
+                "start": 0,
+                "end": 46
+              }
+            ],
+            "state": "submitted",
+            "cited": false
+          }
+        ],
+        "result": {
+          "question": "模拟第 4 题：请说明本项目中你的具体实践与验证过程？",
+          "evidence_ids": [
+            "ce8b33417fc14f72b2bf4e3537320017"
+          ],
+          "kind": "grounded"
+        },
+        "invalid_material_ids": []
+      },
+      {
+        "id": "26cd0f40bd2943b992e9643202d3c0af",
+        "run_id": "96699dc6bf7447fcbde3ca27065d10a1",
+        "attempt": 1,
+        "status": "completed",
+        "turn_number": 5,
+        "question_id": "ff098604bd0f415fa283b69234c7757a",
+        "created_at": "2026-11-17T07:02:10",
+        "error_code": null,
+        "retrieval_state": "evidence_ready",
+        "sources": [
+          {
+            "evidence_id": "12fc5da8af974164870e7eedb17bbfcd",
+            "attachment_id": "04883ca6d9a3498b9e2d0f59edded9fb",
+            "filename": "订单.md",
+            "result_version": 1,
+            "sources": [
+              {
+                "segment_id": "e1d3b8ccb4d6430e83bde56976398c8d",
+                "ordinal": 0,
+                "page": null,
+                "section": "字符 1 起",
+                "start": 0,
+                "end": 50
+              }
+            ],
+            "state": "submitted",
+            "cited": true
+          },
+          {
+            "evidence_id": "0a8b0f69309a450398d8796609e74abf",
+            "attachment_id": "a109f0793c91445087bbb9abb193fc1d",
+            "filename": "验证.txt",
+            "result_version": 1,
+            "sources": [
+              {
+                "segment_id": "f7e7cc09091f4ef8a8cb8cef5075bcfa",
+                "ordinal": 0,
+                "page": null,
+                "section": "字符 1 起",
+                "start": 0,
+                "end": 46
+              }
+            ],
+            "state": "submitted",
+            "cited": false
+          }
+        ],
+        "result": {
+          "question": "模拟第 5 题：请说明本项目中你的具体实践与验证过程？",
+          "evidence_ids": [
+            "12fc5da8af974164870e7eedb17bbfcd"
+          ],
+          "kind": "grounded"
+        },
+        "invalid_material_ids": []
+      },
+      {
+        "id": "711e66ac07e646ff83b2d641072c0b4f",
+        "run_id": "249d77d060fa41128a1dc35b400f6968",
+        "attempt": 1,
+        "status": "completed",
+        "turn_number": 6,
+        "question_id": "e469d83873624560851b5a9f9589a7f8",
+        "created_at": "2026-11-17T07:02:12",
+        "error_code": null,
+        "retrieval_state": "evidence_ready",
+        "sources": [
+          {
+            "evidence_id": "88db03f194404f9eb873f17f540a5178",
+            "attachment_id": "04883ca6d9a3498b9e2d0f59edded9fb",
+            "filename": "订单.md",
+            "result_version": 1,
+            "sources": [
+              {
+                "segment_id": "e1d3b8ccb4d6430e83bde56976398c8d",
+                "ordinal": 0,
+                "page": null,
+                "section": "字符 1 起",
+                "start": 0,
+                "end": 50
+              }
+            ],
+            "state": "submitted",
+            "cited": true
+          },
+          {
+            "evidence_id": "50689aeafb524548a567f90ea4a627b0",
+            "attachment_id": "a109f0793c91445087bbb9abb193fc1d",
+            "filename": "验证.txt",
+            "result_version": 1,
+            "sources": [
+              {
+                "segment_id": "f7e7cc09091f4ef8a8cb8cef5075bcfa",
+                "ordinal": 0,
+                "page": null,
+                "section": "字符 1 起",
+                "start": 0,
+                "end": 46
+              }
+            ],
+            "state": "submitted",
+            "cited": false
+          }
+        ],
+        "result": {
+          "question": "模拟第 6 题：请说明本项目中你的具体实践与验证过程？",
+          "evidence_ids": [
+            "88db03f194404f9eb873f17f540a5178"
+          ],
+          "kind": "grounded"
+        },
+        "invalid_material_ids": []
+      },
+      {
+        "id": "c1b295bbed3e479183739a4ebc62f3bd",
+        "run_id": "a77381fa15ad4083add6cfa8612116e6",
+        "attempt": 1,
+        "status": "completed",
+        "turn_number": 7,
+        "question_id": "491598f9154548768ae66c37fdc35f53",
+        "created_at": "2026-11-17T07:02:14",
+        "error_code": null,
+        "retrieval_state": "evidence_ready",
+        "sources": [
+          {
+            "evidence_id": "a4105c645fe74234ac5c4d79f7a18f2d",
+            "attachment_id": "04883ca6d9a3498b9e2d0f59edded9fb",
+            "filename": "订单.md",
+            "result_version": 1,
+            "sources": [
+              {
+                "segment_id": "e1d3b8ccb4d6430e83bde56976398c8d",
+                "ordinal": 0,
+                "page": null,
+                "section": "字符 1 起",
+                "start": 0,
+                "end": 50
+              }
+            ],
+            "state": "submitted",
+            "cited": true
+          },
+          {
+            "evidence_id": "0cd5ae77c2984bc8b47b9c9682deb106",
+            "attachment_id": "a109f0793c91445087bbb9abb193fc1d",
+            "filename": "验证.txt",
+            "result_version": 1,
+            "sources": [
+              {
+                "segment_id": "f7e7cc09091f4ef8a8cb8cef5075bcfa",
+                "ordinal": 0,
+                "page": null,
+                "section": "字符 1 起",
+                "start": 0,
+                "end": 46
+              }
+            ],
+            "state": "submitted",
+            "cited": false
+          }
+        ],
+        "result": {
+          "question": "模拟第 7 题：请说明本项目中你的具体实践与验证过程？",
+          "evidence_ids": [
+            "a4105c645fe74234ac5c4d79f7a18f2d"
+          ],
+          "kind": "grounded"
+        },
+        "invalid_material_ids": []
+      },
+      {
+        "id": "3bcfe97a5ef445d6870921a611a44141",
+        "run_id": "90080beb0d8149cea2bf2239d7750406",
+        "attempt": 1,
+        "status": "completed",
+        "turn_number": 8,
+        "question_id": "50838328f25145ae8d24479991926cdc",
+        "created_at": "2026-11-17T07:02:16",
+        "error_code": null,
+        "retrieval_state": "evidence_ready",
+        "sources": [
+          {
+            "evidence_id": "f2360343a4c64acd8a1490d55e46ffcc",
+            "attachment_id": "04883ca6d9a3498b9e2d0f59edded9fb",
+            "filename": "订单.md",
+            "result_version": 1,
+            "sources": [
+              {
+                "segment_id": "e1d3b8ccb4d6430e83bde56976398c8d",
+                "ordinal": 0,
+                "page": null,
+                "section": "字符 1 起",
+                "start": 0,
+                "end": 50
+              }
+            ],
+            "state": "submitted",
+            "cited": true
+          },
+          {
+            "evidence_id": "9ca1fb3752e840bca0b93e56d9191fca",
+            "attachment_id": "a109f0793c91445087bbb9abb193fc1d",
+            "filename": "验证.txt",
+            "result_version": 1,
+            "sources": [
+              {
+                "segment_id": "f7e7cc09091f4ef8a8cb8cef5075bcfa",
+                "ordinal": 0,
+                "page": null,
+                "section": "字符 1 起",
+                "start": 0,
+                "end": 46
+              }
+            ],
+            "state": "submitted",
+            "cited": false
+          }
+        ],
+        "result": {
+          "question": "模拟第 8 题：请说明本项目中你的具体实践与验证过程？",
+          "evidence_ids": [
+            "f2360343a4c64acd8a1490d55e46ffcc"
+          ],
+          "kind": "grounded"
+        },
+        "invalid_material_ids": []
+      }
+    ],
+    "next_offset": null
+  }
+}
